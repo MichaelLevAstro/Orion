@@ -121,10 +121,15 @@ pub(super) fn tool_span(tool_name: &str, tool_call_id: &str, session_id: &str) -
     )
 }
 
-fn with_telemetry(result: ToolCallResult, span: tracing::Span) -> ToolCallResult {
+fn with_telemetry(result: ToolCallResult, span: tracing::Span, trim: bool) -> ToolCallResult {
     let future = async move {
         let result =
             crate::agents::large_response_handler::process_tool_response(result.result.await);
+        let result = if trim {
+            super::tool_result_trim::trim_tool_response(result)
+        } else {
+            result
+        };
         crate::agents::gen_ai_telemetry::record_tool_result(&tracing::Span::current(), &result);
         match &result {
             Ok(result) if result.is_error == Some(true) => {
@@ -302,7 +307,11 @@ pub(super) fn traced(
         .expect("selected calls are parsed");
     let span = tool_span(&tool_call.name, &request.id, &session.id);
     crate::agents::gen_ai_telemetry::record_tool_arguments(&span, tool_call);
-    with_telemetry(result, span)
+    let trim = !matches!(
+        super::tool_hooks::categorize_tool(&tool_call.name),
+        super::tool_hooks::ToolCategory::Read
+    );
+    with_telemetry(result, span, trim)
 }
 
 /// Whether MCP tools are listed in the prompt instead of advertised, until

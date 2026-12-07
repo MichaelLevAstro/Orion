@@ -30,6 +30,7 @@ pub(crate) use session::run as run_goose;
 mod tool_approval;
 mod tool_confirmation;
 mod tool_hooks;
+mod tool_result_trim;
 mod usage;
 
 #[cfg(test)]

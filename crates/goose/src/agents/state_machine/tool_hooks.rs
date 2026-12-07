@@ -310,14 +310,14 @@ async fn emit_post_tool_use(
 }
 
 #[derive(Clone, Copy)]
-enum ToolCategory {
+pub(super) enum ToolCategory {
     Shell,
     Read,
     Write,
     Other,
 }
 
-fn categorize_tool(tool_name: &str) -> ToolCategory {
+pub(super) fn categorize_tool(tool_name: &str) -> ToolCategory {
     match tool_name.rsplit("__").next().unwrap_or(tool_name) {
         "shell" | "bash" | "exec" | "run" => ToolCategory::Shell,
         "read" | "view" | "cat" | "read_file" => ToolCategory::Read,
