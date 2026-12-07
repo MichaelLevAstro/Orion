@@ -5,10 +5,10 @@ use std::sync::Arc;
 
 use anyhow::{anyhow, Result};
 use async_trait::async_trait;
-use goose_acp_types::custom_requests::{SourceEntry, SourceType};
 use oi_kit_provider_types::conversation::message::{Message, ToolRequest};
 use oi_kit_provider_types::conversation::Conversation;
 use oi_kit_provider_types::maybe_send::{MaybeSend, MaybeSync};
+use orion_acp_types::custom_requests::{SourceEntry, SourceType};
 use rmcp::handler::server::common::schema_for_type;
 use rmcp::model::{CallToolResult, ContentBlock, JsonObject, Tool};
 use rmcp::schemars::JsonSchema;

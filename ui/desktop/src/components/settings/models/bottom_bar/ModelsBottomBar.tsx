@@ -20,7 +20,6 @@ import { defineMessages, useIntl } from '../../../../i18n';
 import type { Message } from '../../../../types/message';
 import type { RecentModel } from '../../../../utils/settings';
 import { addToRecentModels } from '../../../../utils/recentModels';
-import { trackModelChanged } from '../../../../utils/analytics';
 
 const i18n = defineMessages({
   selectModel: {
@@ -210,7 +209,6 @@ export default function ModelsBottomBar({
       : { name: recent.model, provider: recent.provider };
     const success = await changeModel(sessionId, modelArg);
     if (success) {
-      trackModelChanged(recent.provider, recent.model);
       if (previousModel && previousProvider) {
         const updated = addToRecentModels(recentModels, previousProvider, previousModel);
         await window.electron.setSetting('recentModels', updated);

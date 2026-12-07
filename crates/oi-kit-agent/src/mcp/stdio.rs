@@ -8,7 +8,6 @@ use super::ExtensionHost;
 use crate::extension::{ExtensionError, ExtensionResult, ProcessExit};
 use crate::mcp::client::{ConnectContext, McpClient};
 use crate::mcp::container::Container;
-use crate::mcp::malware_check;
 use crate::subprocess::spawn_long_lived_mcp_subprocess;
 
 pub(super) async fn connect<C: super::ExtensionSpec>(
@@ -19,8 +18,6 @@ pub(super) async fn connect<C: super::ExtensionSpec>(
     container: Option<&Container>,
     mut ctx: ConnectContext,
 ) -> ExtensionResult<McpClient> {
-    malware_check::deny_if_malicious_cmd_args(cmd, args).await?;
-
     let mut command = match container {
         Some(container) => {
             ctx.docker_container = Some(container.id().to_string());

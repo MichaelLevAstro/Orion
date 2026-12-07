@@ -22,7 +22,7 @@ or let you drive individual steps. Events stream out while work is running,
 and cancellation finalizes interrupted steps and unanswered tool requests.
 
 Use this crate when you want to assemble your own agent rather than run the
-complete goose application. `InferenceRunner` connects the machine to a model
+complete orion application. `InferenceRunner` connects the machine to a model
 provider, and `ToolOperation` exposes and executes your typed tools. You supply
 the session type, a `SessionLoader`, and an `EffectHandler`, so storage and
 application-specific behavior stay under your control. Persistence is supplied
@@ -112,17 +112,17 @@ destination paths. Model discovery and cache inventory belong to the
 `hf-hub` layer in `oi-kit-local-inference`; the download manager itself does not
 choose a model or load it for inference.
 
-### [goose-acp-types](https://docs.rs/goose-acp-types/latest/goose_acp_types/)
+### [orion-acp-types](https://docs.rs/orion-acp-types/latest/orion_acp_types/)
 
-The shared wire types for goose's additions to ACP. Its request, response, and
-notification types describe methods under `_goose/*`, including extension and
+The shared wire types for orion's additions to ACP. Its request, response, and
+notification types describe methods under `_orion/*`, including extension and
 tool management, provider configuration, recipes, and local-model management.
 Custom notifications carry information such as session usage, status messages,
 per-message timing, and provider authentication updates alongside standard ACP
 events.
 
-Use this crate in Rust code that needs to exchange those goose-specific
-messages without depending on the goose application. The types include
+Use this crate in Rust code that needs to exchange those orion-specific
+messages without depending on the orion application. The types include
 serialization and JSON-schema definitions, keeping the wire format in one place
 for the server, clients, and generated documentation. It does not start an agent
 or establish a connection: use an ACP client library for transport and standard
@@ -140,7 +140,7 @@ bindings let you construct providers, list models, send typed message and tool
 content, stream or collect completions, and compact conversations. They also
 include typed decision requests and observability hooks for provider calls.
 This is in-process access to the native library, not a connection to a running
-goose process. The full agent state machine is not exposed through these
+orion process. The full agent state machine is not exposed through these
 bindings; see the generated language references below for the available API.
 
 ## API documentation
@@ -163,7 +163,7 @@ APIs may change between releases.
 
 ## ACP
 
-For apps that connect to the pre-built goose agent, see the
+For apps that connect to the pre-built orion agent, see the
 [ACP walkthrough](/docs/oi-kit/acp), the
 [standard protocol reference](https://agentclientprotocol.com/protocol/v1/overview),
 and the generated reference for [ACP extensions reference](/docs/oi-kit/acp/reference).

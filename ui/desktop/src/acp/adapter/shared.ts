@@ -15,7 +15,7 @@ export type AcpChatStateChange =
       type: 'sessionInfo';
       name?: string;
       activeRunId?: string | null;
-      gooseMode?: string;
+      orionMode?: string;
     }
   | { type: 'localSteerConfirmed'; messageId: string }
   | { type: 'notification'; notification: NotificationEvent };
@@ -28,7 +28,7 @@ export interface AdapterState {
 
 export type ToolCallState = Omit<ToolCallUpdate, '_meta'>;
 
-export interface GooseMessageMeta {
+export interface OrionMessageMeta {
   messageId?: string;
   created?: number;
   outputTokenLimitReached?: boolean;
@@ -67,30 +67,30 @@ export function cloneMessage(message: Message): Message {
 
 const OUTPUT_TOKEN_LIMIT_KINDS: readonly OutputTokenLimitKind[] = ['partial', 'empty', 'reasoning'];
 
-export function getGooseMessageMeta(update: { _meta?: unknown }): GooseMessageMeta {
+export function getOrionMessageMeta(update: { _meta?: unknown }): OrionMessageMeta {
   if (!isRecord(update._meta)) {
     return {};
   }
 
-  const goose = update._meta.goose;
-  if (!isRecord(goose)) {
+  const orion = update._meta.orion;
+  if (!isRecord(orion)) {
     return {};
   }
 
-  const outputTokenLimitReached = goose.outputTokenLimitReached === true;
-  const operationLogs = Array.isArray(goose.operationLogs)
-    ? goose.operationLogs.filter((line): line is string => typeof line === 'string')
+  const outputTokenLimitReached = orion.outputTokenLimitReached === true;
+  const operationLogs = Array.isArray(orion.operationLogs)
+    ? orion.operationLogs.filter((line): line is string => typeof line === 'string')
     : undefined;
 
   return {
-    created: typeof goose.created === 'number' ? goose.created : undefined,
-    messageId: typeof goose.messageId === 'string' ? goose.messageId : undefined,
+    created: typeof orion.created === 'number' ? orion.created : undefined,
+    messageId: typeof orion.messageId === 'string' ? orion.messageId : undefined,
     outputTokenLimitReached: outputTokenLimitReached ? true : undefined,
-    fallbackContent: goose.fallbackContent === true ? true : undefined,
-    outputTokenLimitKind: OUTPUT_TOKEN_LIMIT_KINDS.find((kind) => kind === goose.outputTokenLimitKind),
+    fallbackContent: orion.fallbackContent === true ? true : undefined,
+    outputTokenLimitKind: OUTPUT_TOKEN_LIMIT_KINDS.find((kind) => kind === orion.outputTokenLimitKind),
     operationLogs,
-    steer: goose.steer === true ? true : undefined,
-    inference: getInferenceMeta(goose.inference),
+    steer: orion.steer === true ? true : undefined,
+    inference: getInferenceMeta(orion.inference),
   };
 }
 
@@ -112,32 +112,32 @@ function getInferenceMeta(inference: unknown): InferenceMetadata | undefined {
   };
 }
 
-export function applyInferenceMeta(message: Message, gooseMeta: GooseMessageMeta): void {
-  if (message.role === 'assistant' && gooseMeta.inference) {
-    message.metadata.inference = gooseMeta.inference;
+export function applyInferenceMeta(message: Message, orionMeta: OrionMessageMeta): void {
+  if (message.role === 'assistant' && orionMeta.inference) {
+    message.metadata.inference = orionMeta.inference;
   }
 }
 
-export function getGooseActiveRunId(update: { _meta?: unknown }): string | null | undefined {
+export function getOrionActiveRunId(update: { _meta?: unknown }): string | null | undefined {
   if (!isRecord(update._meta)) {
     return undefined;
   }
 
-  const goose = update._meta.goose;
-  if (!isRecord(goose) || !('activeRunId' in goose)) {
+  const orion = update._meta.orion;
+  if (!isRecord(orion) || !('activeRunId' in orion)) {
     return undefined;
   }
 
-  return typeof goose.activeRunId === 'string' || goose.activeRunId === null
-    ? goose.activeRunId
+  return typeof orion.activeRunId === 'string' || orion.activeRunId === null
+    ? orion.activeRunId
     : undefined;
 }
 
-export function getGooseQueuedSteer(update: { _meta?: unknown }): string | undefined {
+export function getOrionQueuedSteer(update: { _meta?: unknown }): string | undefined {
   if (!isRecord(update._meta)) return undefined;
-  const goose = update._meta.goose;
-  if (!isRecord(goose) || !isRecord(goose.queuedSteer)) return undefined;
-  return typeof goose.queuedSteer.messageId === 'string' ? goose.queuedSteer.messageId : undefined;
+  const orion = update._meta.orion;
+  if (!isRecord(orion) || !isRecord(orion.queuedSteer)) return undefined;
+  return typeof orion.queuedSteer.messageId === 'string' ? orion.queuedSteer.messageId : undefined;
 }
 
 export function rawInputToArguments(rawInput: unknown): Record<string, unknown> {
@@ -149,15 +149,15 @@ export function toolIdentity(update: ToolCall | ToolCallUpdate): ToolIdentity {
     return {};
   }
 
-  const goose = update._meta.goose;
-  if (!isRecord(goose) || !isRecord(goose.toolCall)) {
+  const orion = update._meta.orion;
+  if (!isRecord(orion) || !isRecord(orion.toolCall)) {
     return {};
   }
 
   return {
-    toolName: typeof goose.toolCall.toolName === 'string' ? goose.toolCall.toolName : undefined,
+    toolName: typeof orion.toolCall.toolName === 'string' ? orion.toolCall.toolName : undefined,
     extensionName:
-      typeof goose.toolCall.extensionName === 'string' ? goose.toolCall.extensionName : undefined,
+      typeof orion.toolCall.extensionName === 'string' ? orion.toolCall.extensionName : undefined,
   };
 }
 

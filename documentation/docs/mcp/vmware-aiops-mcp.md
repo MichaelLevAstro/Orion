@@ -1,28 +1,28 @@
 ---
 title: VMware AIops Extension
-description: Add vmware-aiops MCP Server as a goose Extension for natural language VMware vCenter/ESXi operations
+description: Add vmware-aiops MCP Server as an orion Extension for natural language VMware vCenter/ESXi operations
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import OrionDesktopInstaller from '@site/src/components/OrionDesktopInstaller';
 
-This tutorial covers how to add [vmware-aiops](https://github.com/zw008/VMware-AIops) as a goose extension, enabling natural language management of VMware vCenter and ESXi infrastructure. With this extension, goose can list VMs, check health, power on/off machines, deploy from templates, run commands inside VMs, and orchestrate multi-step operations with automatic rollback.
+This tutorial covers how to add [vmware-aiops](https://github.com/zw008/VMware-AIops) as an orion extension, enabling natural language management of VMware vCenter and ESXi infrastructure. With this extension, orion can list VMs, check health, power on/off machines, deploy from templates, run commands inside VMs, and orchestrate multi-step operations with automatic rollback.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     Install vmware-aiops first:
     ```sh
     uv tool install vmware-aiops
-    vmware-aiops mcp-config install --agent goose
+    vmware-aiops mcp-config install --agent orion
     ```
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     ```sh
     uv tool install vmware-aiops
-    vmware-aiops mcp-config install --agent goose
+    vmware-aiops mcp-config install --agent orion
     ```
   </TabItem>
 </Tabs>
@@ -59,11 +59,11 @@ chmod 600 ~/.vmware-aiops/.env
 vmware-aiops doctor
 ```
 
-**Step 3: Add to goose**
+**Step 3: Add to orion**
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="orion Desktop" default>
+    <OrionDesktopInstaller
       extensionId="vmware-aiops"
       extensionName="VMware AIops"
       description="Natural language VMware vCenter/ESXi monitoring and operations"
@@ -75,7 +75,7 @@ vmware-aiops doctor
       ]}
     />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     <CLIExtensionInstructions
       name="vmware-aiops"
       description="Natural language VMware vCenter/ESXi monitoring and operations"
@@ -96,9 +96,9 @@ vmware-aiops doctor
 
 ## Example Usage
 
-In this example, I'll use goose to perform a daily health check across my vCenter environment and remediate a disk space issue on a VM — all via natural language.
+In this example, I'll use orion to perform a daily health check across my vCenter environment and remediate a disk space issue on a VM — all via natural language.
 
-### goose Prompt
+### orion Prompt
 
 ```
 Check the health of my vCenter environment. Show any active alarms and
@@ -106,7 +106,7 @@ powered-off VMs that haven't been used recently. If datastore usage is
 above 85%, tell me which VMs are using the most space.
 ```
 
-### goose Output
+### orion Output
 
 ```
 I'll start with a full health check of your vCenter environment.

@@ -3,11 +3,11 @@ import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ElicitationRequest from '../../components/ElicitationRequest';
 import {
-  GOOSE_SERVE_EXITED_USER_MESSAGE,
-  GooseServeLeaseRegistry,
-} from '../../gooseServeLeaseRegistry';
+  ORION_SERVE_EXITED_USER_MESSAGE,
+  OrionServeLeaseRegistry,
+} from '../../orionServeLeaseRegistry';
 import { IntlTestWrapper } from '../../i18n/test-utils';
-import type { GooseAcpCallbacks } from '../gooseAcpClient';
+import type { OrionAcpCallbacks } from '../orionAcpClient';
 
 const mockClientFactory = vi.hoisted(() => {
   const initialize = vi.fn();
@@ -18,11 +18,11 @@ const mockClientFactory = vi.hoisted(() => {
       closed: Promise<void>;
       close: ReturnType<typeof vi.fn>;
     };
-    goose: Record<string, never>;
+    orion: Record<string, never>;
   };
   const instances: Array<{ client: MockClient; resolveClosed: () => void }> = [];
-  const connectGooseAcpClient = vi.fn(
-    (_stream: MockStream, _callbacks: GooseAcpCallbacks): MockClient => {
+  const connectOrionAcpClient = vi.fn(
+    (_stream: MockStream, _callbacks: OrionAcpCallbacks): MockClient => {
       let resolveClosed: () => void = () => undefined;
       const closed = new Promise<void>((resolve) => {
         resolveClosed = resolve;
@@ -33,26 +33,26 @@ const mockClientFactory = vi.hoisted(() => {
           closed,
           close: vi.fn(),
         },
-        goose: {},
+        orion: {},
       };
       instances.push({ client, resolveClosed });
       return client;
     }
   );
 
-  return { connectGooseAcpClient, initialize, instances };
+  return { connectOrionAcpClient, initialize, instances };
 });
 
 const transport = vi.hoisted(() => ({
   createWebSocketStream: vi.fn(),
 }));
 
-vi.mock('@aaif/goose-acp-client', () => ({
-  DEFAULT_GOOSE_MCP_HOST_CAPABILITIES: {},
+vi.mock('@aaif/orion-acp-client', () => ({
+  DEFAULT_ORION_MCP_HOST_CAPABILITIES: {},
 }));
 
-vi.mock('../gooseAcpClient', () => ({
-  connectGooseAcpClient: mockClientFactory.connectGooseAcpClient,
+vi.mock('../orionAcpClient', () => ({
+  connectOrionAcpClient: mockClientFactory.connectOrionAcpClient,
 }));
 
 vi.mock('@agentclientprotocol/sdk/experimental/ws-client', () => ({
@@ -65,7 +65,7 @@ describe('ACP connection ownership', () => {
     vi.resetModules();
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
     mockClientFactory.initialize.mockReset().mockResolvedValue({});
-    mockClientFactory.connectGooseAcpClient.mockClear();
+    mockClientFactory.connectOrionAcpClient.mockClear();
     mockClientFactory.instances.length = 0;
     transport.createWebSocketStream.mockReset().mockImplementation(() => ({
       readable: {},
@@ -101,13 +101,13 @@ describe('ACP connection ownership', () => {
   });
 
   it('keeps requester identity unknown for a window that inherits an external lease', async () => {
-    const registry = new GooseServeLeaseRegistry({ info: vi.fn(), error: vi.fn() });
+    const registry = new OrionServeLeaseRegistry({ info: vi.fn(), error: vi.fn() });
     const lease = registry.createExternal('ws://localhost/acp', 'external-secret');
     registry.attachWindow(1, lease);
     registry.attachWindow(2, lease);
     window.electron.getAcpConnectionInfo = vi.fn(async () => registry.getAcpConnectionInfo(2));
     vi.stubGlobal('appConfig', {
-      get: (key: string) => (key === 'GOOSE_EXTERNAL_BACKEND' ? false : undefined),
+      get: (key: string) => (key === 'ORION_EXTERNAL_BACKEND' ? false : undefined),
     });
 
     const { getAcpClient } = await import('../acpConnection');
@@ -116,13 +116,13 @@ describe('ACP connection ownership', () => {
     await getAcpClient();
 
     const sessionId = 'inherited-external-session';
-    const callbacks = mockClientFactory.connectGooseAcpClient.mock.calls[0][1];
+    const callbacks = mockClientFactory.connectOrionAcpClient.mock.calls[0][1];
     const response = callbacks.createElicitation({
       mode: 'form',
       sessionId,
       message: 'Choose a project',
       requestedSchema: { type: 'object', properties: {} },
-      _meta: { goose: { elicitationRequester: 'Calendar' } },
+      _meta: { orion: { elicitationRequester: 'Calendar' } },
     });
 
     try {
@@ -194,7 +194,7 @@ describe('ACP connection ownership', () => {
     expect(mockClientFactory.instances).toHaveLength(3);
   });
 
-  it('stops reconnecting when the Goose backend has exited', async () => {
+  it('stops reconnecting when the Orion backend has exited', async () => {
     const { getAcpClient, subscribeToAcpRecovery } = await import('../acpConnection');
     const listener = vi.fn();
     subscribeToAcpRecovery(listener);
@@ -204,14 +204,14 @@ describe('ACP connection ownership', () => {
       .fn()
       .mockRejectedValue(
         new Error(
-          `Error invoking remote method 'get-acp-connection-info': ${GOOSE_SERVE_EXITED_USER_MESSAGE}`
+          `Error invoking remote method 'get-acp-connection-info': ${ORION_SERVE_EXITED_USER_MESSAGE}`
         )
       );
     window.electron.getAcpConnectionInfo = getAcpConnectionInfo;
     mockClientFactory.instances[0].resolveClosed();
     await Promise.resolve();
 
-    const connection = expect(getAcpClient()).rejects.toThrow(GOOSE_SERVE_EXITED_USER_MESSAGE);
+    const connection = expect(getAcpClient()).rejects.toThrow(ORION_SERVE_EXITED_USER_MESSAGE);
     await vi.advanceTimersByTimeAsync(250);
     await connection;
 
@@ -228,18 +228,18 @@ describe('ACP connection ownership', () => {
       .fn()
       .mockRejectedValue(
         new Error(
-          `Error invoking remote method 'get-acp-connection-info': ${GOOSE_SERVE_EXITED_USER_MESSAGE}`
+          `Error invoking remote method 'get-acp-connection-info': ${ORION_SERVE_EXITED_USER_MESSAGE}`
         )
       );
     window.electron.getAcpConnectionInfo = getAcpConnectionInfo;
     mockClientFactory.instances[0].resolveClosed();
     await Promise.resolve();
 
-    const failedRecovery = expect(getAcpClient()).rejects.toThrow(GOOSE_SERVE_EXITED_USER_MESSAGE);
+    const failedRecovery = expect(getAcpClient()).rejects.toThrow(ORION_SERVE_EXITED_USER_MESSAGE);
     await vi.advanceTimersByTimeAsync(250);
     await failedRecovery;
 
-    await expect(getAcpClient()).rejects.toThrow(GOOSE_SERVE_EXITED_USER_MESSAGE);
+    await expect(getAcpClient()).rejects.toThrow(ORION_SERVE_EXITED_USER_MESSAGE);
 
     expect(getAcpConnectionInfo).toHaveBeenCalledTimes(2);
     expect(mockClientFactory.instances).toHaveLength(1);

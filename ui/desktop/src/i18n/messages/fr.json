@@ -1,4 +1,25 @@
 {
+  "acpReadinessPanel.adapterFound": {
+    "defaultMessage": "Adaptateur ACP trouvé"
+  },
+  "acpReadinessPanel.adapterNotFound": {
+    "defaultMessage": "Adaptateur ACP introuvable"
+  },
+  "acpReadinessPanel.authenticationHelp": {
+    "defaultMessage": "Connectez-vous à partir de la CLI du fournisseur, puis vérifiez à nouveau."
+  },
+  "acpReadinessPanel.checkAgain": {
+    "defaultMessage": "Vérifier à nouveau"
+  },
+  "acpReadinessPanel.checking": {
+    "defaultMessage": "Vérification..."
+  },
+  "acpReadinessPanel.connected": {
+    "defaultMessage": "Connexion réussie"
+  },
+  "acpReadinessPanel.connectionNotChecked": {
+    "defaultMessage": "Vérifiez la connexion de votre compte avant de continuer."
+  },
   "announcementModal.gotIt": {
     "defaultMessage": "Compris !"
   },
@@ -18,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Applications provenant de vos serveurs MCP et applications créées par goose lui-même. Vous pouvez lui demander de créer de nouvelles applications via l'interface de chat et elles apparaîtront ici."
+    "defaultMessage": "Applications provenant de vos serveurs MCP et applications créées par orion lui-même. Vous pouvez lui demander de créer de nouvelles applications via l'interface de chat et elles apparaîtront ici."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Erreur lors du chargement des applications : {error}"
@@ -36,7 +57,7 @@
     "defaultMessage": "Chargement des applications..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Ouvrez un chat et demandez à goose l'application que vous souhaitez. Il peut en créer une pour vous et elle apparaîtra ici. Ou si quelqu'un a partagé une application, vous pouvez l'importer à l'aide du bouton ci-dessus."
+    "defaultMessage": "Ouvrez un chat et demandez à orion l'application que vous souhaitez. Il peut en créer une pour vous et elle apparaîtra ici. Ou si quelqu'un a partagé une application, vous pouvez l'importer à l'aide du bouton ci-dessus."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Aucune application disponible"
@@ -75,7 +96,7 @@
     "defaultMessage": "Identifiant supprimé"
   },
   "authSettings.description": {
-    "defaultMessage": "Gérez les identifiants de fournisseurs stockés localement par goose."
+    "defaultMessage": "Gérez les identifiants de fournisseurs stockés localement par orion."
   },
   "authSettings.empty": {
     "defaultMessage": "Aucun identifiant de fournisseur stocké localement n'a été trouvé."
@@ -162,10 +183,10 @@
     "defaultMessage": "Lancer"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Cliquez ici pour remettre Goose au premier plan."
+    "defaultMessage": "Cliquez ici pour remettre Orion au premier plan."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose a terminé la tâche."
+    "defaultMessage": "Orion a terminé la tâche."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Erreur de dictée"
@@ -213,13 +234,13 @@
     "defaultMessage": "En attente de l'enregistrement des images..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Choisissez le mode par défaut que Goose utilise pour les nouvelles sessions. Les sessions existantes conservent leur mode actuel."
+    "defaultMessage": "Choisissez le mode par défaut que Orion utilise pour les nouvelles sessions. Les sessions existantes conservent leur mode actuel."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Mode par défaut"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Choisissez la façon dont Goose doit formater et styliser ses réponses"
+    "defaultMessage": "Choisissez la façon dont Orion doit formater et styliser ses réponses"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Styles de réponse"
@@ -240,10 +261,10 @@
     "defaultMessage": "Éditeur de configuration"
   },
   "configSettings.description": {
-    "defaultMessage": "Modifiez les paramètres de configuration de goose"
+    "defaultMessage": "Modifiez les paramètres de configuration de orion"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Modifiez les paramètres de configuration de goose (paramètres actuels pour {provider})"
+    "defaultMessage": "Modifiez les paramètres de configuration de orion (paramètres actuels pour {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Terminé"
@@ -308,6 +329,63 @@
   "confirmationModal.processing": {
     "defaultMessage": "Traitement en cours..."
   },
+  "contextWindowIndicator.open": {
+    "defaultMessage": "{used} sur {limit} jetons utilisés. Afficher le contenu de la fenêtre de contexte"
+  },
+  "contextXray.autoCompactionPending": {
+    "defaultMessage": "Seuil de compactage automatique dépassé : la conversation est compactée avant l'envoi de la prochaine requête."
+  },
+  "contextXray.category.additionalInstructions": {
+    "defaultMessage": "Instructions et indices"
+  },
+  "contextXray.category.compactionSummary": {
+    "defaultMessage": "Résumé de compactage"
+  },
+  "contextXray.category.extensionInstructions": {
+    "defaultMessage": "Instructions des extensions"
+  },
+  "contextXray.category.messages": {
+    "defaultMessage": "Conversation"
+  },
+  "contextXray.category.systemPrompt": {
+    "defaultMessage": "Prompt système"
+  },
+  "contextXray.category.toolDefinitions": {
+    "defaultMessage": "Définitions d'outils"
+  },
+  "contextXray.category.turnContext": {
+    "defaultMessage": "Contexte du tour"
+  },
+  "contextXray.compactNow": {
+    "defaultMessage": "Compacter maintenant"
+  },
+  "contextXray.free": {
+    "defaultMessage": "Libre"
+  },
+  "contextXray.loadError": {
+    "defaultMessage": "Impossible de charger le rapport de contexte."
+  },
+  "contextXray.modelSummary": {
+    "defaultMessage": "{model} · fenêtre de contexte de {limit} jetons"
+  },
+  "contextXray.providerManagesContext": {
+    "defaultMessage": "{provider} conserve son propre historique de conversation et ne reçoit de orion que le dernier message ; il n'y a donc aucune requête à détailler."
+  },
+  "contextXray.refresh": {
+    "defaultMessage": "Actualiser"
+  },
+  "contextXray.retry": {
+    "defaultMessage": "Réessayer"
+  },
+  "contextXray.title": {
+    "defaultMessage": "Fenêtre de contexte"
+  },
+  "contextXray.tokenizerNote": {
+    "defaultMessage": "Le nombre de jetons est estimé avec le tokenizer o200k."
+  },
+  "contextXray.usage": {
+    "defaultMessage": "sur {limit} jetons · {percent} de la fenêtre de contexte"
+  },
   "conversationLimitsDropdown.conversationLimits": {
     "defaultMessage": "Limites de conversation"
   },
@@ -315,7 +393,7 @@
     "defaultMessage": "Nombre maximal de tours"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Nombre maximal de tours de l'agent avant que Goose ne demande une intervention de l'utilisateur"
+    "defaultMessage": "Nombre maximal de tours de l'agent avant que Orion ne demande une intervention de l'utilisateur"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Données de coût non disponibles pour {model} ({inputTokens} jetons en entrée, {outputTokens} jetons en sortie)"
@@ -771,7 +849,7 @@
     "defaultMessage": "Modifier les paramètres de {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Commencez avec goose !"
+    "defaultMessage": "Commencez avec orion !"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Hôte de l'API"
@@ -911,11 +989,11 @@
   "dirSwitcher.enterPath": {
     "defaultMessage": "Enter path"
   },
-  "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
-  },
   "dirSwitcher.enterPathInvalid": {
     "defaultMessage": "Working directory must be an absolute path"
+  },
+  "dirSwitcher.enterPathPlaceholder": {
+    "defaultMessage": "Enter an absolute path (e.g. /home/orion/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "Échec de la mise à jour du répertoire de travail"
@@ -931,30 +1009,6 @@
   },
   "dirSwitcher.recentDirectories": {
     "defaultMessage": "Répertoires récents"
-  },
-  "finalOutputLine.notCollected": {
-    "defaultMessage": "Le résultat structuré n'a pas été collecté"
-  },
-  "finalOutputLine.rejected": {
-    "defaultMessage": "Le résultat structuré a été rejeté"
-  },
-  "finalOutputLine.returned": {
-    "defaultMessage": "Résultat structuré renvoyé"
-  },
-  "finalOutputLine.returning": {
-    "defaultMessage": "Renvoi du résultat structuré…"
-  },
-  "gitBranchIndicator.failedToSwitch": {
-    "defaultMessage": "Impossible de basculer vers {branch}"
-  },
-  "gitBranchIndicator.noBranchesFound": {
-    "defaultMessage": "Aucune branche trouvée"
-  },
-  "gitBranchIndicator.searchBranches": {
-    "defaultMessage": "Rechercher des branches…"
-  },
-  "gitBranchIndicator.uncommittedChanges": {
-    "defaultMessage": "Vous avez peut-être des modifications non validées."
   },
   "elicitationRequest.accept": {
     "defaultMessage": "Accepter"
@@ -1014,7 +1068,7 @@
     "defaultMessage": "Une erreur s'est produite."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Une erreur s'est produite dans Goose v{version}."
+    "defaultMessage": "Une erreur s'est produite dans Orion v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk !"
@@ -1098,7 +1152,7 @@
     "defaultMessage": "OK"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the GOOSE_ALLOWLIST configuration."
+    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the ORION_ALLOWLIST configuration."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extension Policy Unavailable"
@@ -1203,7 +1257,7 @@
     "defaultMessage": "Les extensions activées ici sont utilisées par défaut pour les nouvelles discussions. Vous pouvez également activer ou désactiver les extensions actives pendant une discussion."
   },
   "extensionsView.description": {
-    "defaultMessage": "Ces extensions utilisent le protocole Model Context Protocol (MCP). Elles peuvent étendre les capacités de Goose à l'aide de trois composants principaux : Invites, Ressources et Outils. {searchShortcut} pour rechercher."
+    "defaultMessage": "Ces extensions utilisent le protocole Model Context Protocol (MCP). Elles peuvent étendre les capacités de Orion à l'aide de trois composants principaux : Invites, Ressources et Outils. {searchShortcut} pour rechercher."
   },
   "extensionsView.heading": {
     "defaultMessage": "Extensions"
@@ -1221,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:... ou sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Par défaut, goose lance un serveur pour vous ; utilisez ceci pour vous connecter à un serveur goose externe"
+    "defaultMessage": "Par défaut, orion lance un serveur pour vous ; utilisez ceci pour vous connecter à un serveur orion externe"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Les modifications nécessitent le redémarrage de Goose pour prendre effet. Les nouvelles fenêtres de discussion se connecteront au serveur externe."
+    "defaultMessage": "Les modifications nécessitent le redémarrage de Orion pour prendre effet. Les nouvelles fenêtres de discussion se connecteront au serveur externe."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Clé secrète"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "La clé secrète configurée sur le serveur Goose (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "La clé secrète configurée sur le serveur Orion (ORION_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Saisissez la clé secrète du serveur"
@@ -1242,10 +1296,10 @@
     "defaultMessage": "URL du serveur"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Orion checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Serveur Goose"
+    "defaultMessage": "Serveur Orion"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1260,7 +1314,7 @@
     "defaultMessage": "Utiliser un serveur externe"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Se connecter à un serveur goose exécuté ailleurs (nécessite le redémarrage de l'application)"
+    "defaultMessage": "Se connecter à un serveur orion exécuté ailleurs (nécessite le redémarrage de l'application)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Répertoire de travail distant (facultatif)"
@@ -1269,73 +1323,37 @@
     "defaultMessage": "Chemin absolu sur le backend externe. Laissez vide pour envoyer le répertoire de travail local."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/orion/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "Seules les images peuvent être jointes lorsque vous êtes connecté à un backend externe"
   },
-  "goosehintsModal.close": {
-    "defaultMessage": "Fermer"
+  "finalOutputLine.notCollected": {
+    "defaultMessage": "Le résultat structuré n'a pas été collecté"
   },
-  "goosehintsModal.developer": {
-    "defaultMessage": "Développeur"
+  "finalOutputLine.rejected": {
+    "defaultMessage": "Le résultat structuré a été rejeté"
   },
-  "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Fournissez un contexte supplémentaire sur votre projet pour améliorer la communication avec Goose"
+  "finalOutputLine.returned": {
+    "defaultMessage": "Résultat structuré renvoyé"
   },
-  "goosehintsModal.dialogTitle": {
-    "defaultMessage": "Configurer les indices du projet (.goosehints)"
+  "finalOutputLine.returning": {
+    "defaultMessage": "Renvoi du résultat structuré…"
   },
-  "goosehintsModal.errorReading": {
-    "defaultMessage": "Erreur lors de la lecture du fichier .goosehints : {error}"
+  "gitBranchIndicator.failedToSwitch": {
+    "defaultMessage": "Impossible de basculer vers {branch}"
   },
-  "goosehintsModal.failedToAccess": {
-    "defaultMessage": "Échec de l'accès au fichier .goosehints"
+  "gitBranchIndicator.noBranchesFound": {
+    "defaultMessage": "Aucune branche trouvée"
   },
-  "goosehintsModal.failedToSave": {
-    "defaultMessage": "Échec de l'enregistrement du fichier .goosehints"
+  "gitBranchIndicator.searchBranches": {
+    "defaultMessage": "Rechercher des branches…"
   },
-  "goosehintsModal.fileCreating": {
-    "defaultMessage": "Création d'un nouveau fichier .goosehints à l'emplacement : {filePath}"
+  "gitBranchIndicator.uncommittedChanges": {
+    "defaultMessage": "Vous avez peut-être des modifications non validées."
   },
-  "goosehintsModal.fileFound": {
-    "defaultMessage": "Fichier .goosehints trouvé à l'emplacement : {filePath}"
-  },
-  "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints est un fichier texte utilisé pour fournir un contexte supplémentaire sur votre projet et améliorer la communication avec Goose."
-  },
-  "goosehintsModal.helpText2": {
-    "defaultMessage": "Veuillez vous assurer que l'extension {bold} est activée sur la page des extensions. Cette extension est requise pour utiliser .goosehints. Vous devrez redémarrer votre session pour que les mises à jour de .goosehints prennent effet."
-  },
-  "goosehintsModal.helpText3": {
-    "defaultMessage": "Consultez {link} pour plus d'informations."
-  },
-  "goosehintsModal.helpTextLink": {
-    "defaultMessage": "utilisation de .goosehints"
-  },
-  "goosehintsModal.placeholder": {
-    "defaultMessage": "Saisissez les indices du projet ici..."
-  },
-  "goosehintsModal.save": {
-    "defaultMessage": "Enregistrer"
-  },
-  "goosehintsModal.savedSuccessfully": {
-    "defaultMessage": "Enregistré avec succès"
-  },
-  "goosehintsModal.saving": {
-    "defaultMessage": "Enregistrement..."
-  },
-  "goosehintsSection.configure": {
-    "defaultMessage": "Configurer"
-  },
-  "goosehintsSection.description": {
-    "defaultMessage": "Configurez le fichier .goosehints de votre projet pour fournir un contexte supplémentaire à Goose"
-  },
-  "goosehintsSection.title": {
-    "defaultMessage": "Indices du projet (.goosehints)"
-  },
-  "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Demander à goose"
+  "groupedExtensionLoadingToast.askOrion": {
+    "defaultMessage": "Demander à orion"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Réduire les détails"
@@ -1455,7 +1473,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "image goose"
+    "defaultMessage": "image orion"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Cliquez pour réduire"
@@ -1470,10 +1488,10 @@
     "defaultMessage": "Annuler"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "Collez un lien profond de recette commençant par « goose://recipe?config= »"
+    "defaultMessage": "Collez un lien profond de recette commençant par « orion://recipe?config= »"
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "Collez votre lien profond goose://recipe?config=... ici"
+    "defaultMessage": "Collez votre lien profond orion://recipe?config=... ici"
   },
   "importRecipeForm.example": {
     "defaultMessage": "exemple"
@@ -1503,7 +1521,7 @@
     "defaultMessage": "Fichier de recette"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Assurez-vous de vérifier le contenu des fichiers de recette avant de les ajouter à votre interface goose."
+    "defaultMessage": "Assurez-vous de vérifier le contenu des fichiers de recette avant de les ajouter à votre interface orion."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Votre fichier YAML ou JSON doit respecter cette structure. Les champs requis sont : title, description et soit instructions, soit prompt."
@@ -1614,13 +1632,13 @@
     "defaultMessage": "Raccourcis de l'application"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Ces raccourcis fonctionnent lorsque Goose est l'application active"
+    "defaultMessage": "Ces raccourcis fonctionnent lorsque Orion est l'application active"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Raccourcis globaux"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Ces raccourcis fonctionnent à l'échelle du système, même lorsque Goose n'est pas au premier plan"
+    "defaultMessage": "Ces raccourcis fonctionnent à l'échelle du système, même lorsque Orion n'est pas au premier plan"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Raccourcis de recherche"
@@ -1662,10 +1680,10 @@
     "defaultMessage": "Précédent"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Mettre la fenêtre Goose au premier plan depuis n'importe où"
+    "defaultMessage": "Mettre la fenêtre Orion au premier plan depuis n'importe où"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Mettre la fenêtre Goose au premier plan"
+    "defaultMessage": "Mettre la fenêtre Orion au premier plan"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Chargement..."
@@ -1677,7 +1695,7 @@
     "defaultMessage": "Nouvelle discussion"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Ouvrir une nouvelle fenêtre Goose"
+    "defaultMessage": "Ouvrir une nouvelle fenêtre Orion"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Nouvelle fenêtre de discussion"
@@ -1716,7 +1734,7 @@
     "defaultMessage": "Rétablir les valeurs par défaut"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Les modifications des raccourcis de l'application (comme Nouvelle discussion, Paramètres, etc.) nécessitent le redémarrage de Goose pour prendre effet. Les raccourcis globaux (Mettre la fenêtre au premier plan, Lanceur rapide) fonctionnent immédiatement."
+    "defaultMessage": "Les modifications des raccourcis de l'application (comme Nouvelle discussion, Paramètres, etc.) nécessitent le redémarrage de Orion pour prendre effet. Les raccourcis globaux (Mettre la fenêtre au premier plan, Lanceur rapide) fonctionnent immédiatement."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Redémarrage requis"
@@ -1746,7 +1764,7 @@
     "defaultMessage": "Afficher/masquer la navigation"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Demandez n'importe quoi à goose..."
+    "defaultMessage": "Demandez n'importe quoi à orion..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
@@ -1773,31 +1791,31 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Discutez avec Goose en temps réel par la voix"
+    "defaultMessage": "Discutez avec Orion en temps réel par la voix"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Voix en direct"
   },
-  "loadingGoose.compacting": {
-    "defaultMessage": "goose compacte la conversation..."
+  "loadingOrion.compacting": {
+    "defaultMessage": "orion compacte la conversation..."
   },
-  "loadingGoose.idle": {
-    "defaultMessage": "goose y travaille…"
+  "loadingOrion.idle": {
+    "defaultMessage": "orion y travaille…"
   },
-  "loadingGoose.loadingConversation": {
+  "loadingOrion.loadingConversation": {
     "defaultMessage": "chargement de la conversation..."
   },
-  "loadingGoose.restartingAgent": {
+  "loadingOrion.restartingAgent": {
     "defaultMessage": "redémarrage de la session..."
   },
-  "loadingGoose.streaming": {
-    "defaultMessage": "goose y travaille…"
+  "loadingOrion.streaming": {
+    "defaultMessage": "orion y travaille…"
   },
-  "loadingGoose.thinking": {
-    "defaultMessage": "goose réfléchit…"
+  "loadingOrion.thinking": {
+    "defaultMessage": "orion réfléchit…"
   },
-  "loadingGoose.waiting": {
-    "defaultMessage": "goose patiente…"
+  "loadingOrion.waiting": {
+    "defaultMessage": "orion patiente…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Supprimer ce modèle ? Vous pourrez le retélécharger plus tard."
@@ -2009,6 +2027,18 @@
   "messageCopyLink.copy": {
     "defaultMessage": "Copier"
   },
+  "messageList.hiddenMessages": {
+    "defaultMessage": "{count, plural, one {# message masqué} other {# messages masqués}}"
+  },
+  "messageList.modelChanged": {
+    "defaultMessage": "Modèle modifié : {previousModel} → {currentModel}"
+  },
+  "messageList.requestedModel": {
+    "defaultMessage": "{model} (demandé)"
+  },
+  "messageList.showAllMessages": {
+    "defaultMessage": "Tout afficher"
+  },
   "messageQueue.cancel": {
     "defaultMessage": "Annuler"
   },
@@ -2179,6 +2209,57 @@
   },
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Recherche du nom du fournisseur"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Longueur du contexte (jetons)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Chargez ou déchargez des modèles dans LM Studio. Décharger libère la mémoire GPU et système, mais interrompt toute réponse en cours."
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Calcul…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "À propos du GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Part du modèle exécutée sur le GPU. 1 ou max place tout sur le GPU : le plus rapide, mais il faut le plus de VRAM. 0 ou off garde tout sur le CPU. En gros, divisez la VRAM libre par la mémoire dont le modèle a besoin pour votre longueur de contexte. Baissez la valeur si le chargement échoue ou si la VRAM est saturée. Auto le fait pour vous."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Charger"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Chargé : {name} ({context} jetons)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Chargement…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Modèle"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Aucun modèle chargé"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Aucun modèle chargé pour le moment."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Modèles locaux"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio est introuvable. Installez-le et lancez-le une fois."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Tout décharger"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Déchargement…"
   },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "Configurer les fournisseurs"
@@ -2354,6 +2435,9 @@
   "modelsBottomBar.localModelSettingsTitle": {
     "defaultMessage": "Paramètres du modèle local — {modelName}"
   },
+  "modelsBottomBar.recentModels": {
+    "defaultMessage": "Récents"
+  },
   "modelsBottomBar.resolvedModel": {
     "defaultMessage": "Modèle résolu"
   },
@@ -2429,11 +2513,83 @@
   "navigationPanel.untitledSession": {
     "defaultMessage": "Session sans titre"
   },
+  "networkDock.hide": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkDock.show": {
+    "defaultMessage": "Show network panel"
+  },
+  "networkPanel.appBadge": {
+    "defaultMessage": "app"
+  },
+  "networkPanel.backendBadge": {
+    "defaultMessage": "backend"
+  },
+  "networkPanel.backendUnavailable": {
+    "defaultMessage": "Backend log unavailable: {error}"
+  },
+  "networkPanel.body": {
+    "defaultMessage": "Body"
+  },
+  "networkPanel.bodyUnavailable": {
+    "defaultMessage": "Response bodies are not visible for app-level requests."
+  },
+  "networkPanel.clear": {
+    "defaultMessage": "Clear log"
+  },
+  "networkPanel.close": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkPanel.empty": {
+    "defaultMessage": "No network calls yet."
+  },
+  "networkPanel.failed": {
+    "defaultMessage": "Failed"
+  },
+  "networkPanel.filterPlaceholder": {
+    "defaultMessage": "Filter by host, path or method"
+  },
+  "networkPanel.headers": {
+    "defaultMessage": "Headers"
+  },
+  "networkPanel.noBody": {
+    "defaultMessage": "No body"
+  },
+  "networkPanel.pause": {
+    "defaultMessage": "Pause updates"
+  },
+  "networkPanel.request": {
+    "defaultMessage": "Request"
+  },
+  "networkPanel.response": {
+    "defaultMessage": "Response"
+  },
+  "networkPanel.resume": {
+    "defaultMessage": "Resume updates"
+  },
+  "networkPanel.showLocal": {
+    "defaultMessage": "Show local traffic"
+  },
+  "networkPanel.streaming": {
+    "defaultMessage": "Streaming…"
+  },
+  "networkPanel.summary": {
+    "defaultMessage": "{calls,plural,one{# call · {failed} failed} other{# calls · {failed} failed}}"
+  },
+  "networkPanel.title": {
+    "defaultMessage": "Network"
+  },
+  "networkPanel.truncated": {
+    "defaultMessage": "Showing the first part of {bytes} total."
+  },
+  "networkPanel.waiting": {
+    "defaultMessage": "Waiting for response…"
+  },
   "onboardingGuard.checkProviderErrorDescription": {
     "defaultMessage": "Le serveur est peut-être en cours de démarrage ou temporairement indisponible."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Impossible de se connecter au serveur Goose"
+    "defaultMessage": "Impossible de se connecter au serveur Orion"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Réessayer"
@@ -2442,10 +2598,10 @@
     "defaultMessage": "Votre agent IA local. Connectez un fournisseur de modèle IA pour commencer."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Bienvenue dans goose"
+    "defaultMessage": "Bienvenue dans orion"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Vous êtes prêt à commencer à utiliser goose."
+    "defaultMessage": "Vous êtes prêt à commencer à utiliser orion."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Connecté à {providerName}"
@@ -2453,20 +2609,68 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "Commencer"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "En savoir plus"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "Modèle local prêt"
   },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Les données d'utilisation anonymes contribuent à améliorer goose. Nous ne collectons jamais vos conversations, votre code ni vos données personnelles."
+  "orionhintsModal.close": {
+    "defaultMessage": "Fermer"
   },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "Confidentialité"
+  "orionhintsModal.developer": {
+    "defaultMessage": "Développeur"
   },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "Partager des données d'utilisation anonymes"
+  "orionhintsModal.dialogDescription": {
+    "defaultMessage": "Fournissez un contexte supplémentaire sur votre projet pour améliorer la communication avec Orion"
+  },
+  "orionhintsModal.dialogTitle": {
+    "defaultMessage": "Configurer les indices du projet (.orionhints)"
+  },
+  "orionhintsModal.errorReading": {
+    "defaultMessage": "Erreur lors de la lecture du fichier .orionhints : {error}"
+  },
+  "orionhintsModal.failedToAccess": {
+    "defaultMessage": "Échec de l'accès au fichier .orionhints"
+  },
+  "orionhintsModal.failedToSave": {
+    "defaultMessage": "Échec de l'enregistrement du fichier .orionhints"
+  },
+  "orionhintsModal.fileCreating": {
+    "defaultMessage": "Création d'un nouveau fichier .orionhints à l'emplacement : {filePath}"
+  },
+  "orionhintsModal.fileFound": {
+    "defaultMessage": "Fichier .orionhints trouvé à l'emplacement : {filePath}"
+  },
+  "orionhintsModal.helpText1": {
+    "defaultMessage": ".orionhints est un fichier texte utilisé pour fournir un contexte supplémentaire sur votre projet et améliorer la communication avec Orion."
+  },
+  "orionhintsModal.helpText2": {
+    "defaultMessage": "Veuillez vous assurer que l'extension {bold} est activée sur la page des extensions. Cette extension est requise pour utiliser .orionhints. Vous devrez redémarrer votre session pour que les mises à jour de .orionhints prennent effet."
+  },
+  "orionhintsModal.helpText3": {
+    "defaultMessage": "Consultez {link} pour plus d'informations."
+  },
+  "orionhintsModal.helpTextLink": {
+    "defaultMessage": "utilisation de .orionhints"
+  },
+  "orionhintsModal.placeholder": {
+    "defaultMessage": "Saisissez les indices du projet ici..."
+  },
+  "orionhintsModal.save": {
+    "defaultMessage": "Enregistrer"
+  },
+  "orionhintsModal.savedSuccessfully": {
+    "defaultMessage": "Enregistré avec succès"
+  },
+  "orionhintsModal.saving": {
+    "defaultMessage": "Enregistrement..."
+  },
+  "orionhintsSection.configure": {
+    "defaultMessage": "Configurer"
+  },
+  "orionhintsSection.description": {
+    "defaultMessage": "Configurez le fichier .orionhints de votre projet pour fournir un contexte supplémentaire à Orion"
+  },
+  "orionhintsSection.title": {
+    "defaultMessage": "Indices du projet (.orionhints)"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "Valeur par défaut"
@@ -2612,48 +2816,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "Instructions masquées qui seront transmises au fournisseur pour aider à orienter et à contextualiser vos réponses."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Types d'erreurs (par ex. « rate_limit », « auth » - sans détails)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Nombre d'extensions et d'utilisations des outils (noms uniquement)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Système d'exploitation, version et architecture"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Fournisseur et modèle utilisés"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Indicateurs de session (durée, nombre d'interactions, utilisation des jetons)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "Version de goose et méthode d'installation"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Les données d'utilisation anonymes nous aident à comprendre comment goose est utilisé et à identifier les points à améliorer."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "Nous ne collectons jamais vos conversations, votre code, les arguments des outils, les messages d'erreur ni aucune donnée personnelle. Vous pouvez modifier ce paramètre à tout moment dans les Paramètres."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Détails sur la confidentialité"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Ce que nous collectons :"
-  },
-  "messageList.hiddenMessages": {
-    "defaultMessage": "{count, plural, one {# message masqué} other {# messages masqués}}"
-  },
-  "messageList.modelChanged": {
-    "defaultMessage": "Modèle modifié : {previousModel} → {currentModel}"
-  },
-  "messageList.requestedModel": {
-    "defaultMessage": "{model} (demandé)"
-  },
-  "messageList.showAllMessages": {
-    "defaultMessage": "Tout afficher"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Toutes les invites ont été réinitialisées aux valeurs par défaut"
   },
@@ -2703,7 +2865,7 @@
     "defaultMessage": "Échec de l'enregistrement de l'invite"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Personnalisez les invites qui définissent le comportement de goose dans différents contextes. Ces invites utilisent la syntaxe de gabarit Jinja2. Soyez prudent lorsque vous modifiez les variables de gabarit, car des modifications incorrectes peuvent altérer les fonctionnalités. N'hésitez pas à partager vos améliorations avec la communauté."
+    "defaultMessage": "Personnalisez les invites qui définissent le comportement de orion dans différents contextes. Ces invites utilisent la syntaxe de gabarit Jinja2. Soyez prudent lorsque vous modifiez les variables de gabarit, car des modifications incorrectes peuvent altérer les fonctionnalités. N'hésitez pas à partager vos améliorations avec la communauté."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Modification des invites"
@@ -2731,6 +2893,9 @@
   },
   "promptsSettings.unsavedChanges": {
     "defaultMessage": "Vous avez des modifications non enregistrées"
+  },
+  "providerCard.deprecatedReplacement": {
+    "defaultMessage": "Obsolète — utilisez plutôt {replacement}."
   },
   "providerCard.unknownProvider": {
     "defaultMessage": "Fournisseur inconnu"
@@ -2780,8 +2945,17 @@
   "providerConfigForm.continue": {
     "defaultMessage": "Continuer"
   },
+  "providerConfigForm.deviceCodeAndEnter": {
+    "defaultMessage": "et entrez :"
+  },
+  "providerConfigForm.deviceCodeCopy": {
+    "defaultMessage": "Copier"
+  },
   "providerConfigForm.deviceCodeFlowHint": {
     "defaultMessage": "Une fenêtre de navigateur s’ouvrira. Le code de vérification apparaîtra ici afin que vous puissiez le saisir pour terminer la connexion."
+  },
+  "providerConfigForm.deviceCodeVisit": {
+    "defaultMessage": "Visitez"
   },
   "providerConfigForm.noApiKey": {
     "defaultMessage": "Vous n'avez pas de clé API ?"
@@ -2793,7 +2967,7 @@
     "defaultMessage": "Connexion en cours..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Ajoutez votre ou vos clés API pour ce fournisseur afin de l'intégrer à goose"
+    "defaultMessage": "Ajoutez votre ou vos clés API pour ce fournisseur afin de l'intégrer à orion"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Une fenêtre de navigateur s'ouvrira pour vous permettre de terminer la connexion."
@@ -2807,6 +2981,9 @@
   "providerConfigurationModal.checkConfigAgain": {
     "defaultMessage": "Vérifiez à nouveau votre configuration pour utiliser ce fournisseur."
   },
+  "providerConfigurationModal.chooseModel": {
+    "defaultMessage": "Choisir un modèle"
+  },
   "providerConfigurationModal.close": {
     "defaultMessage": "Fermer"
   },
@@ -2819,8 +2996,17 @@
   "providerConfigurationModal.deleteConfirmation": {
     "defaultMessage": "Cette action supprimera définitivement la configuration actuelle du fournisseur."
   },
+  "providerConfigurationModal.deviceCodeAndEnter": {
+    "defaultMessage": "et entrez :"
+  },
+  "providerConfigurationModal.deviceCodeCopy": {
+    "defaultMessage": "Copier"
+  },
   "providerConfigurationModal.deviceCodeFlowHint": {
     "defaultMessage": "Une fenêtre de navigateur s’ouvrira. Le code de vérification apparaîtra ici afin que vous puissiez le saisir pour terminer la connexion."
+  },
+  "providerConfigurationModal.deviceCodeVisit": {
+    "defaultMessage": "Visitez"
   },
   "providerConfigurationModal.errorCheckingConfig": {
     "defaultMessage": "Une erreur s'est produite lors de la vérification de la configuration de ce fournisseur."
@@ -2829,7 +3015,7 @@
     "defaultMessage": "Erreur"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Ce fournisseur est configuré en dehors de goose. Suivez ces étapes :"
+    "defaultMessage": "Ce fournisseur est configuré en dehors de orion. Suivez ces étapes :"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Retour"
@@ -2913,7 +3099,7 @@
     "defaultMessage": "Chargement des fournisseurs..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Sélectionnez un fournisseur de modèle IA pour commencer à utiliser goose. Vous devrez utiliser des clés API générées par chaque fournisseur ; elles seront chiffrées et stockées localement. Vous pouvez changer de fournisseur à tout moment dans les paramètres."
+    "defaultMessage": "Sélectionnez un fournisseur de modèle IA pour commencer à utiliser orion. Vous devrez utiliser des clés API générées par chaque fournisseur ; elles seront chiffrées et stockées localement. Vous pouvez changer de fournisseur à tout moment dans les paramètres."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Autres fournisseurs"
@@ -3486,7 +3672,7 @@
     "defaultMessage": "Lien profond"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "Collez le lien goose://recipe ici..."
+    "defaultMessage": "Collez le lien orion://recipe ici..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "Modifier la planification"
@@ -3501,7 +3687,7 @@
     "defaultMessage": "Échec de la lecture du fichier sélectionné."
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "Lien profond invalide. Veuillez utiliser un lien goose://recipe."
+    "defaultMessage": "Lien profond invalide. Veuillez utiliser un lien orion://recipe."
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "Type de fichier invalide : veuillez sélectionner un fichier YAML (.yaml ou .yml)"
@@ -3843,7 +4029,7 @@
     "defaultMessage": "Historique des conversations"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Affichez et recherchez vos conversations passées avec Goose. {shortcut} pour rechercher."
+    "defaultMessage": "Affichez et recherchez vos conversations passées avec Orion. {shortcut} pour rechercher."
   },
   "sessions.close": {
     "defaultMessage": "Fermer"
@@ -3935,8 +4121,98 @@
   "sessions.toast.updated": {
     "defaultMessage": "Description de la session mise à jour avec succès"
   },
+  "settings.agentLoop.operations.auto.placeholder": {
+    "defaultMessage": "Automatique"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
+    "defaultMessage": "Configurée"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.label": {
+    "defaultMessage": "Clé API TypeSafe"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
+    "defaultMessage": "Saisissez la clé API"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
+    "defaultMessage": "Supprimer la clé"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.save": {
+    "defaultMessage": "Enregistrer la clé"
+  },
+  "settings.agentLoop.operations.autoEffort.description": {
+    "defaultMessage": "Utilise Jev pour choisir l’effort de raisonnement de chaque requête. Le texte est envoyé à TypeSafe AI ; les commandes de compétences et de recettes incluent leurs instructions locales développées."
+  },
+  "settings.agentLoop.operations.autoEffort.title": {
+    "defaultMessage": "Effort de raisonnement automatique"
+  },
+  "settings.agentLoop.operations.blockLimit.label": {
+    "defaultMessage": "Limite de blocage"
+  },
+  "settings.agentLoop.operations.contextCompaction.description": {
+    "defaultMessage": "Résume l’historique de la conversation avant que la fenêtre de contexte soit pleine."
+  },
+  "settings.agentLoop.operations.contextCompaction.title": {
+    "defaultMessage": "Compactage du contexte"
+  },
+  "settings.agentLoop.operations.cutoff.label": {
+    "defaultMessage": "Seuil de coupure"
+  },
+  "settings.agentLoop.operations.enable": {
+    "defaultMessage": "Activer {operation}"
+  },
+  "settings.agentLoop.operations.failureTimeout.label": {
+    "defaultMessage": "Délai d’échec"
+  },
+  "settings.agentLoop.operations.heading": {
+    "defaultMessage": "Opérations configurables"
+  },
+  "settings.agentLoop.operations.maxTurns.description": {
+    "defaultMessage": "Arrête le travail autonome et demande confirmation à l’utilisateur avant de continuer."
+  },
+  "settings.agentLoop.operations.maxTurns.title": {
+    "defaultMessage": "Nombre maximal de tours"
+  },
+  "settings.agentLoop.operations.recipeRetry.description": {
+    "defaultMessage": "Relance les vérifications de recette lorsqu’une vérification de réussite configurée échoue."
+  },
+  "settings.agentLoop.operations.recipeRetry.title": {
+    "defaultMessage": "Nouvelle tentative de recette"
+  },
+  "settings.agentLoop.operations.retryTimeout.label": {
+    "defaultMessage": "Délai de nouvelle tentative"
+  },
+  "settings.agentLoop.operations.slashCommands.description": {
+    "defaultMessage": "Reconnaît les commandes comme /compact, /skills et les raccourcis de recettes."
+  },
+  "settings.agentLoop.operations.slashCommands.title": {
+    "defaultMessage": "Commandes slash"
+  },
+  "settings.agentLoop.operations.stopHooks.description": {
+    "defaultMessage": "Permet aux hooks de bloquer la fin tout en évitant les cycles d’arrêt infinis."
+  },
+  "settings.agentLoop.operations.stopHooks.title": {
+    "defaultMessage": "Hooks d’arrêt"
+  },
+  "settings.agentLoop.operations.threshold.label": {
+    "defaultMessage": "Seuil %"
+  },
+  "settings.agentLoop.operations.tokenLimit.label": {
+    "defaultMessage": "Limite de tokens"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.description": {
+    "defaultMessage": "Résume les anciennes requêtes et réponses d’outils pour économiser le contexte. Le seuil est automatique si le champ est vide."
+  },
+  "settings.agentLoop.operations.toolPairCompaction.title": {
+    "defaultMessage": "Compactage des paires d’outils"
+  },
+  "settings.agentLoop.operations.turns.label": {
+    "defaultMessage": "Tours"
+  },
+  "settings.agentLoop.title": {
+    "defaultMessage": "Boucle d’agent"
+  },
   "settings.appearance.description": {
-    "defaultMessage": "Configurez l'apparence de goose sur votre système"
+    "defaultMessage": "Configurez l'apparence de orion sur votre système"
   },
   "settings.appearance.title": {
     "defaultMessage": "Apparence"
@@ -3951,13 +4227,13 @@
     "defaultMessage": "Suivi des coûts"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Afficher goose dans le Dock"
+    "defaultMessage": "Afficher orion dans le Dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Icône du Dock"
   },
   "settings.help.description": {
-    "defaultMessage": "Aidez-nous à améliorer goose en signalant des problèmes ou en demandant de nouvelles fonctionnalités"
+    "defaultMessage": "Aidez-nous à améliorer orion en signalant des problèmes ou en demandant de nouvelles fonctionnalités"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Signaler un bogue"
@@ -3969,7 +4245,7 @@
     "defaultMessage": "Aide et commentaires"
   },
   "settings.language.description": {
-    "defaultMessage": "Choisissez la langue d'affichage de goose"
+    "defaultMessage": "Choisissez la langue d'affichage de orion"
   },
   "settings.language.dutch": {
     "defaultMessage": "Néerlandais"
@@ -4029,7 +4305,7 @@
     "defaultMessage": "Chinois (traditionnel)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Afficher goose dans la barre de menus"
+    "defaultMessage": "Afficher orion dans la barre de menus"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Icône de la barre de menus"
@@ -4050,7 +4326,7 @@
     "defaultMessage": "Cliquez sur Notifications"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Trouvez et sélectionnez goose dans la liste des applications"
+    "defaultMessage": "Trouvez et sélectionnez orion dans la liste des applications"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Activez les notifications et ajustez les paramètres selon vos préférences"
@@ -4068,7 +4344,7 @@
     "defaultMessage": "Allez dans Système > Notifications"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Trouvez et sélectionnez goose dans la liste des applications"
+    "defaultMessage": "Trouvez et sélectionnez orion dans la liste des applications"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Activez les notifications et ajustez les paramètres selon vos préférences"
@@ -4077,7 +4353,7 @@
     "defaultMessage": "Ouvrir les Paramètres"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Notifier lorsque Goose termine une tâche pendant que la fenêtre est en arrière-plan"
+    "defaultMessage": "Notifier lorsque Orion termine une tâche pendant que la fenêtre est en arrière-plan"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Notifications de fin de tâche"
@@ -4086,22 +4362,16 @@
     "defaultMessage": "Notifications"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Maintenez votre ordinateur éveillé pendant que goose exécute une tâche (l'écran peut quand même se verrouiller)"
+    "defaultMessage": "Maintenez votre ordinateur éveillé pendant que orion exécute une tâche (l'écran peut quand même se verrouiller)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Empêcher la mise en veille"
   },
   "settings.theme.description": {
-    "defaultMessage": "Personnalisez l'apparence et la convivialité de goose"
+    "defaultMessage": "Personnalisez l'apparence et la convivialité de orion"
   },
   "settings.theme.title": {
     "defaultMessage": "Thème"
-  },
-  "settings.updates.description": {
-    "defaultMessage": "Recherchez et installez les mises à jour pour que goose fonctionne de manière optimale"
-  },
-  "settings.updates.title": {
-    "defaultMessage": "Mises à jour"
   },
   "settings.version.title": {
     "defaultMessage": "Version"
@@ -4179,7 +4449,7 @@
     "defaultMessage": "Aucune compétence correspondante trouvée"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "Les compétences sont chargées à partir des fichiers SKILL.md dans ~/.config/agents/skills/, .goose/skills/ ou d'autres répertoires pris en charge."
+    "defaultMessage": "Les compétences sont chargées à partir des fichiers SKILL.md dans ~/.config/agents/skills/, .orion/skills/ ou d'autres répertoires pris en charge."
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "Aucune compétence installée"
@@ -4188,7 +4458,7 @@
     "defaultMessage": "Rechercher des compétences..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Affichez les compétences installées qui étendent les capacités de Goose. {shortcut} pour rechercher."
+    "defaultMessage": "Affichez les compétences installées qui étendent les capacités de Orion. {shortcut} pour rechercher."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Compétences"
@@ -4445,96 +4715,6 @@
   "systemMemoryBars.vram": {
     "defaultMessage": "VRAM"
   },
-  "modelLoader.contextLength": {
-    "defaultMessage": "Longueur du contexte (jetons)"
-  },
-  "modelLoader.description": {
-    "defaultMessage": "Chargez ou déchargez des modèles dans LM Studio. Décharger libère la mémoire GPU et système, mais interrompt toute réponse en cours."
-  },
-  "modelLoader.gpuOffload": {
-    "defaultMessage": "GPU offload"
-  },
-  "modelLoader.gpuAuto": {
-    "defaultMessage": "Auto"
-  },
-  "modelLoader.gpuAutoCalculating": {
-    "defaultMessage": "Calcul…"
-  },
-  "modelLoader.gpuOffloadAbout": {
-    "defaultMessage": "À propos du GPU offload"
-  },
-  "modelLoader.gpuOffloadHelp": {
-    "defaultMessage": "Part du modèle exécutée sur le GPU. 1 ou max place tout sur le GPU : le plus rapide, mais il faut le plus de VRAM. 0 ou off garde tout sur le CPU. En gros, divisez la VRAM libre par la mémoire dont le modèle a besoin pour votre longueur de contexte. Baissez la valeur si le chargement échoue ou si la VRAM est saturée. Auto le fait pour vous."
-  },
-  "modelLoader.load": {
-    "defaultMessage": "Charger"
-  },
-  "modelLoader.loadedNow": {
-    "defaultMessage": "Chargé : {name} ({context} jetons)"
-  },
-  "modelLoader.loading": {
-    "defaultMessage": "Chargement…"
-  },
-  "modelLoader.model": {
-    "defaultMessage": "Modèle"
-  },
-  "modelLoader.none": {
-    "defaultMessage": "Aucun modèle chargé"
-  },
-  "modelLoader.nothingLoaded": {
-    "defaultMessage": "Aucun modèle chargé pour le moment."
-  },
-  "modelLoader.title": {
-    "defaultMessage": "Modèles locaux"
-  },
-  "modelLoader.unavailable": {
-    "defaultMessage": "LM Studio est introuvable. Installez-le et lancez-le une fois."
-  },
-  "modelLoader.unload": {
-    "defaultMessage": "Tout décharger"
-  },
-  "modelLoader.unloading": {
-    "defaultMessage": "Déchargement…"
-  },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Souhaitez-vous partager des données d'utilisation anonymes pour aider à améliorer goose ? Nous ne collectons jamais vos conversations, votre code ou vos données personnelles."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Aidez à améliorer goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "En savoir plus"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Oui, partager des données d'utilisation anonymes"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "Non merci"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Erreur de configuration"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Contrôlez la manière dont vos données sont utilisées"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "En savoir plus"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Échec du chargement des paramètres de télémétrie."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Confidentialité"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Aidez à améliorer goose en partageant des statistiques d'utilisation anonymes."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Données d'utilisation anonymes"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Échec de la mise à jour des paramètres de télémétrie."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -4607,65 +4787,8 @@
   "toolConfirmation.allowToolCallWithName": {
     "defaultMessage": "Autoriser {toolName} ?"
   },
-  "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose souhaite appeler {toolName}. Autoriser ?"
-  },
-  "updateSection.autoDownload": {
-    "defaultMessage": "Goose téléchargera la mise à jour en arrière-plan et l'installera lors de votre prochaine fermeture ou redémarrage."
-  },
-  "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "Les téléchargements automatiques sont désactivés via la variable d'environnement GOOSE_DISABLE_AUTO_DOWNLOAD."
-  },
-  "updateSection.autoDownloadDisabledNote": {
-    "defaultMessage": "Le téléchargement automatique est désactivé. Cliquez sur « Télécharger maintenant » pour télécharger manuellement."
-  },
-  "updateSection.checkForUpdates": {
-    "defaultMessage": "Rechercher des mises à jour"
-  },
-  "updateSection.checking": {
-    "defaultMessage": "Recherche de mises à jour..."
-  },
-  "updateSection.currentVersion": {
-    "defaultMessage": "Version actuelle"
-  },
-  "updateSection.disableAutoDownload": {
-    "defaultMessage": "Désactiver les téléchargements automatiques des mises à jour"
-  },
-  "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Lorsque cette option est activée, Goose vous informera des nouvelles versions mais ne les téléchargera pas automatiquement."
-  },
-  "updateSection.downloadNow": {
-    "defaultMessage": "Télécharger maintenant"
-  },
-  "updateSection.downloadReady": {
-    "defaultMessage": "Mise à jour téléchargée et prête à être installée !"
-  },
-  "updateSection.downloadingProgress": {
-    "defaultMessage": "Téléchargement de la mise à jour... {percent} %"
-  },
-  "updateSection.downloadingUpdate": {
-    "defaultMessage": "Téléchargement de la mise à jour..."
-  },
-  "updateSection.installAndRestart": {
-    "defaultMessage": "Installer et redémarrer"
-  },
-  "updateSection.latestVersion": {
-    "defaultMessage": "Vous utilisez la dernière version !"
-  },
-  "updateSection.loading": {
-    "defaultMessage": "Chargement..."
-  },
-  "updateSection.upToDate": {
-    "defaultMessage": "(à jour)"
-  },
-  "updateSection.updateAvailable": {
-    "defaultMessage": "Mise à jour disponible !"
-  },
-  "updateSection.versionAvailable": {
-    "defaultMessage": "→ {version} disponible"
-  },
-  "updateSection.versionIsAvailable": {
-    "defaultMessage": "La version {version} est disponible"
+  "toolConfirmation.orionWouldLikeToCallWithName": {
+    "defaultMessage": "Orion souhaite appeler {toolName}. Autoriser ?"
   },
   "userMessage.cancel": {
     "defaultMessage": "Annuler"
@@ -4717,200 +4840,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "Supprimer l'image du message"
-  },
-  "modelsBottomBar.recentModels": {
-    "defaultMessage": "Récents"
-  },
-  "providerConfigurationModal.chooseModel": {
-    "defaultMessage": "Choisir un modèle"
-  },
-  "providerCard.deprecatedReplacement": {
-    "defaultMessage": "Obsolète — utilisez plutôt {replacement}."
-  },
-  "acpReadinessPanel.adapterFound": {
-    "defaultMessage": "Adaptateur ACP trouvé"
-  },
-  "acpReadinessPanel.adapterNotFound": {
-    "defaultMessage": "Adaptateur ACP introuvable"
-  },
-  "acpReadinessPanel.authenticationHelp": {
-    "defaultMessage": "Connectez-vous à partir de la CLI du fournisseur, puis vérifiez à nouveau."
-  },
-  "acpReadinessPanel.checkAgain": {
-    "defaultMessage": "Vérifier à nouveau"
-  },
-  "acpReadinessPanel.checking": {
-    "defaultMessage": "Vérification..."
-  },
-  "acpReadinessPanel.connected": {
-    "defaultMessage": "Connexion réussie"
-  },
-  "acpReadinessPanel.connectionNotChecked": {
-    "defaultMessage": "Vérifiez la connexion de votre compte avant de continuer."
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "et entrez :"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Copier"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Visitez"
-  },
-  "providerConfigurationModal.deviceCodeAndEnter": {
-    "defaultMessage": "et entrez :"
-  },
-  "providerConfigurationModal.deviceCodeCopy": {
-    "defaultMessage": "Copier"
-  },
-  "providerConfigurationModal.deviceCodeVisit": {
-    "defaultMessage": "Visitez"
-  },
-  "contextWindowIndicator.open": {
-    "defaultMessage": "{used} sur {limit} jetons utilisés. Afficher le contenu de la fenêtre de contexte"
-  },
-  "contextXray.compactNow": {
-    "defaultMessage": "Compacter maintenant"
-  },
-  "contextXray.free": {
-    "defaultMessage": "Libre"
-  },
-  "contextXray.loadError": {
-    "defaultMessage": "Impossible de charger le rapport de contexte."
-  },
-  "contextXray.modelSummary": {
-    "defaultMessage": "{model} · fenêtre de contexte de {limit} jetons"
-  },
-  "contextXray.refresh": {
-    "defaultMessage": "Actualiser"
-  },
-  "contextXray.retry": {
-    "defaultMessage": "Réessayer"
-  },
-  "contextXray.title": {
-    "defaultMessage": "Fenêtre de contexte"
-  },
-  "contextXray.tokenizerNote": {
-    "defaultMessage": "Le nombre de jetons est estimé avec le tokenizer o200k."
-  },
-  "contextXray.usage": {
-    "defaultMessage": "sur {limit} jetons · {percent} de la fenêtre de contexte"
-  },
-  "contextXray.category.additionalInstructions": {
-    "defaultMessage": "Instructions et indices"
-  },
-  "contextXray.category.compactionSummary": {
-    "defaultMessage": "Résumé de compactage"
-  },
-  "contextXray.category.extensionInstructions": {
-    "defaultMessage": "Instructions des extensions"
-  },
-  "contextXray.category.messages": {
-    "defaultMessage": "Conversation"
-  },
-  "contextXray.category.systemPrompt": {
-    "defaultMessage": "Prompt système"
-  },
-  "contextXray.category.toolDefinitions": {
-    "defaultMessage": "Définitions d'outils"
-  },
-  "contextXray.category.turnContext": {
-    "defaultMessage": "Contexte du tour"
-  },
-  "settings.agentLoop.operations.auto.placeholder": {
-    "defaultMessage": "Automatique"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
-    "defaultMessage": "Configurée"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.label": {
-    "defaultMessage": "Clé API TypeSafe"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
-    "defaultMessage": "Saisissez la clé API"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
-    "defaultMessage": "Supprimer la clé"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.save": {
-    "defaultMessage": "Enregistrer la clé"
-  },
-  "settings.agentLoop.operations.autoEffort.description": {
-    "defaultMessage": "Utilise Jev pour choisir l’effort de raisonnement de chaque requête. Le texte est envoyé à TypeSafe AI ; les commandes de compétences et de recettes incluent leurs instructions locales développées."
-  },
-  "settings.agentLoop.operations.autoEffort.title": {
-    "defaultMessage": "Effort de raisonnement automatique"
-  },
-  "settings.agentLoop.operations.blockLimit.label": {
-    "defaultMessage": "Limite de blocage"
-  },
-  "settings.agentLoop.operations.contextCompaction.description": {
-    "defaultMessage": "Résume l’historique de la conversation avant que la fenêtre de contexte soit pleine."
-  },
-  "settings.agentLoop.operations.contextCompaction.title": {
-    "defaultMessage": "Compactage du contexte"
-  },
-  "settings.agentLoop.operations.cutoff.label": {
-    "defaultMessage": "Seuil de coupure"
-  },
-  "settings.agentLoop.operations.enable": {
-    "defaultMessage": "Activer {operation}"
-  },
-  "settings.agentLoop.operations.failureTimeout.label": {
-    "defaultMessage": "Délai d’échec"
-  },
-  "settings.agentLoop.operations.heading": {
-    "defaultMessage": "Opérations configurables"
-  },
-  "settings.agentLoop.operations.maxTurns.description": {
-    "defaultMessage": "Arrête le travail autonome et demande confirmation à l’utilisateur avant de continuer."
-  },
-  "settings.agentLoop.operations.maxTurns.title": {
-    "defaultMessage": "Nombre maximal de tours"
-  },
-  "settings.agentLoop.operations.recipeRetry.description": {
-    "defaultMessage": "Relance les vérifications de recette lorsqu’une vérification de réussite configurée échoue."
-  },
-  "settings.agentLoop.operations.recipeRetry.title": {
-    "defaultMessage": "Nouvelle tentative de recette"
-  },
-  "settings.agentLoop.operations.retryTimeout.label": {
-    "defaultMessage": "Délai de nouvelle tentative"
-  },
-  "settings.agentLoop.operations.slashCommands.description": {
-    "defaultMessage": "Reconnaît les commandes comme /compact, /skills et les raccourcis de recettes."
-  },
-  "settings.agentLoop.operations.slashCommands.title": {
-    "defaultMessage": "Commandes slash"
-  },
-  "settings.agentLoop.operations.stopHooks.description": {
-    "defaultMessage": "Permet aux hooks de bloquer la fin tout en évitant les cycles d’arrêt infinis."
-  },
-  "settings.agentLoop.operations.stopHooks.title": {
-    "defaultMessage": "Hooks d’arrêt"
-  },
-  "settings.agentLoop.operations.threshold.label": {
-    "defaultMessage": "Seuil %"
-  },
-  "settings.agentLoop.operations.tokenLimit.label": {
-    "defaultMessage": "Limite de tokens"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "Résume les anciennes requêtes et réponses d’outils pour économiser le contexte. Le seuil est automatique si le champ est vide."
-  },
-  "settings.agentLoop.operations.toolPairCompaction.title": {
-    "defaultMessage": "Compactage des paires d’outils"
-  },
-  "settings.agentLoop.operations.turns.label": {
-    "defaultMessage": "Tours"
-  },
-  "settings.agentLoop.title": {
-    "defaultMessage": "Boucle d’agent"
-  },
-  "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} conserve son propre historique de conversation et ne reçoit de goose que le dernier message ; il n'y a donc aucune requête à détailler."
-  },
-  "contextXray.autoCompactionPending": {
-    "defaultMessage": "Seuil de compactage automatique dépassé : la conversation est compactée avant l'envoi de la prochaine requête."
   }
 }

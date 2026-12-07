@@ -2,7 +2,7 @@ import Link from "@docusaurus/Link";
 import { IconDownload } from "@site/src/components/icons/download";
 import { useState, useEffect } from "react";
 
-const FALLBACK_URL = "https://github.com/aaif-goose/goose/releases/latest";
+const FALLBACK_URL = "https://github.com/aaif-orion/orion/releases/latest";
 
 const isStandardLinuxAsset = (asset) => !asset.name.includes('-vulkan');
 
@@ -38,8 +38,8 @@ const LinuxDesktopInstallButtons = ({ includeSnap = true }) => {
       try {
         const arch = await detectLinuxArch();
         const tokens = ARCH_ASSET_TOKENS[arch];
-        const cacheKey = `goose-release-cache-${arch}`;
-        const cacheTimeKey = `goose-release-cache-time-${arch}`;
+        const cacheKey = `orion-release-cache-${arch}`;
+        const cacheTimeKey = `orion-release-cache-time-${arch}`;
 
         // Check cache first (1 hour expiry)
         const cached = localStorage.getItem(cacheKey);
@@ -53,7 +53,7 @@ const LinuxDesktopInstallButtons = ({ includeSnap = true }) => {
         }
 
         // Fetch latest release from GitHub API
-        const response = await fetch('https://api.github.com/repos/aaif-goose/goose/releases/latest');
+        const response = await fetch('https://api.github.com/repos/aaif-orion/orion/releases/latest');
         if (!response.ok) throw new Error('API request failed');
 
         const release = await response.json();
@@ -91,7 +91,7 @@ const LinuxDesktopInstallButtons = ({ includeSnap = true }) => {
 
   return (
     <div>
-      <p>Choose a package format to install goose Desktop on Linux:</p>
+      <p>Choose a package format to install orion Desktop on Linux:</p>
       <div className="pill-button" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
         <Link
           className="button button--primary button--lg"
@@ -114,7 +114,7 @@ const LinuxDesktopInstallButtons = ({ includeSnap = true }) => {
         {includeSnap && (
           <Link
             className="button button--primary button--lg"
-            to="https://snapcraft.io/goose"
+            to="https://snapcraft.io/orion"
           >
             <IconDownload /> Snap Store (Classic)
           </Link>

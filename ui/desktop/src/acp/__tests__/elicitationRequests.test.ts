@@ -83,7 +83,7 @@ describe('ACP elicitation requests', () => {
 
     expect(
       resolveAcpElicitationRequest('session-1', appliedRequest.id, {
-        project: 'goose',
+        project: 'orion',
       })
     ).toBe(true);
     expect(acpChatSessionActions.setElicitationStatus).toHaveBeenCalledWith(
@@ -99,7 +99,7 @@ describe('ACP elicitation requests', () => {
     await expect(response).resolves.toEqual({
       action: 'accept',
       content: {
-        project: 'goose',
+        project: 'orion',
       },
     });
   });
@@ -122,17 +122,17 @@ describe('ACP elicitation requests', () => {
         {
           ...formRequest('session-1'),
           message: 'Requested by: Other extension',
-          _meta: { goose: { elicitationRequester: 'Calendar' } },
+          _meta: { orion: { elicitationRequester: 'Calendar' } },
         },
         true
       ),
       requestAcpElicitation(
-        { ...formRequest('session-1'), _meta: { goose: { elicitationRequester: 'Issues' } } },
+        { ...formRequest('session-1'), _meta: { orion: { elicitationRequester: 'Issues' } } },
         true
       ),
       requestAcpElicitation({
         ...formRequest('session-1'),
-        _meta: { goose: { elicitationRequester: 'Calendar' } },
+        _meta: { orion: { elicitationRequester: 'Calendar' } },
       }),
       requestAcpElicitation(formRequest('session-1'), true),
     ];

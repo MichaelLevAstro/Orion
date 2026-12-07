@@ -8,7 +8,7 @@ import {
   type AdapterState,
   applyInferenceMeta,
   DEFAULT_VISIBLE_MESSAGE_METADATA,
-  getGooseMessageMeta,
+  getOrionMessageMeta,
   messagesChange,
 } from './shared';
 
@@ -27,60 +27,60 @@ export function applyContentChunk(
     return [];
   }
 
-  const gooseMeta = getGooseMessageMeta(update);
-  const messageId = update.messageId ?? gooseMeta.messageId;
-  const existing = findMessageForChunk(state, role, messageId, gooseMeta.created);
+  const orionMeta = getOrionMessageMeta(update);
+  const messageId = update.messageId ?? orionMeta.messageId;
+  const existing = findMessageForChunk(state, role, messageId, orionMeta.created);
 
   if (existing) {
     const isOutputLimitFallbackChunk =
-      gooseMeta.outputTokenLimitReached === true && gooseMeta.fallbackContent === true;
+      orionMeta.outputTokenLimitReached === true && orionMeta.fallbackContent === true;
     const existingMessageHasContent = existing.content.length > 0;
     const shouldSkipFallbackChunk = isOutputLimitFallbackChunk && existingMessageHasContent;
 
-    existing.metadata.outputTokenLimitReached = gooseMeta.outputTokenLimitReached;
-    existing.metadata.outputTokenLimitKind = gooseMeta.outputTokenLimitKind;
+    existing.metadata.outputTokenLimitReached = orionMeta.outputTokenLimitReached;
+    existing.metadata.outputTokenLimitKind = orionMeta.outputTokenLimitKind;
     existing.metadata.fallbackContent = shouldSkipFallbackChunk
       ? undefined
-      : gooseMeta.fallbackContent;
-    if (gooseMeta.operationLogs) {
-      existing.metadata.operationLogs = gooseMeta.operationLogs;
+      : orionMeta.fallbackContent;
+    if (orionMeta.operationLogs) {
+      existing.metadata.operationLogs = orionMeta.operationLogs;
     }
-    applyInferenceMeta(existing, gooseMeta);
+    applyInferenceMeta(existing, orionMeta);
 
     if (shouldSkipFallbackChunk) {
-      return messagesChangeWithLocalSteerConfirmation(state, existing, gooseMeta.steer);
+      return messagesChangeWithLocalSteerConfirmation(state, existing, orionMeta.steer);
     }
 
     const lastContent = existing.content[existing.content.length - 1];
-    if (reconcileLocalSteerTextChunk(state, existing, content, gooseMeta.steer)) {
-      return messagesChangeWithLocalSteerConfirmation(state, existing, gooseMeta.steer);
+    if (reconcileLocalSteerTextChunk(state, existing, content, orionMeta.steer)) {
+      return messagesChangeWithLocalSteerConfirmation(state, existing, orionMeta.steer);
     }
 
     if (lastContent?.type === 'text' && content.type === 'text') {
       lastContent.text += content.text;
     } else if (content.type === 'image' && hasImageContent(existing, content)) {
-      return messagesChangeWithLocalSteerConfirmation(state, existing, gooseMeta.steer);
+      return messagesChangeWithLocalSteerConfirmation(state, existing, orionMeta.steer);
     } else {
       existing.content.push(content);
     }
 
-    return messagesChangeWithLocalSteerConfirmation(state, existing, gooseMeta.steer);
+    return messagesChangeWithLocalSteerConfirmation(state, existing, orionMeta.steer);
   } else {
     const message: Message = {
       ...(messageId ? { id: messageId } : {}),
       role,
-      created: gooseMeta.created ?? Math.floor(Date.now() / 1000),
+      created: orionMeta.created ?? Math.floor(Date.now() / 1000),
       content: [content],
       metadata: {
         ...DEFAULT_VISIBLE_MESSAGE_METADATA,
-        ...(gooseMeta.steer ? { steer: true } : {}),
-        outputTokenLimitReached: gooseMeta.outputTokenLimitReached,
-        outputTokenLimitKind: gooseMeta.outputTokenLimitKind,
-        fallbackContent: gooseMeta.fallbackContent,
-        ...(gooseMeta.operationLogs ? { operationLogs: gooseMeta.operationLogs } : {}),
+        ...(orionMeta.steer ? { steer: true } : {}),
+        outputTokenLimitReached: orionMeta.outputTokenLimitReached,
+        outputTokenLimitKind: orionMeta.outputTokenLimitKind,
+        fallbackContent: orionMeta.fallbackContent,
+        ...(orionMeta.operationLogs ? { operationLogs: orionMeta.operationLogs } : {}),
       },
     };
-    applyInferenceMeta(message, gooseMeta);
+    applyInferenceMeta(message, orionMeta);
     state.messages.push(message);
   }
 
@@ -95,27 +95,27 @@ export function applyThoughtChunk(
     return [];
   }
 
-  const gooseMeta = getGooseMessageMeta(update);
-  const messageId = update.messageId ?? gooseMeta.messageId;
-  let message = findMessageForChunk(state, 'assistant', messageId, gooseMeta.created);
+  const orionMeta = getOrionMessageMeta(update);
+  const messageId = update.messageId ?? orionMeta.messageId;
+  let message = findMessageForChunk(state, 'assistant', messageId, orionMeta.created);
 
   if (!message) {
     message = {
       ...(messageId ? { id: messageId } : {}),
       role: 'assistant',
-      created: gooseMeta.created ?? Math.floor(Date.now() / 1000),
+      created: orionMeta.created ?? Math.floor(Date.now() / 1000),
       content: [],
       metadata: { ...DEFAULT_VISIBLE_MESSAGE_METADATA },
     };
     state.messages.push(message);
   }
 
-  message.metadata.outputTokenLimitReached = gooseMeta.outputTokenLimitReached;
-  message.metadata.outputTokenLimitKind = gooseMeta.outputTokenLimitKind;
-  if (gooseMeta.operationLogs) {
-    message.metadata.operationLogs = gooseMeta.operationLogs;
+  message.metadata.outputTokenLimitReached = orionMeta.outputTokenLimitReached;
+  message.metadata.outputTokenLimitKind = orionMeta.outputTokenLimitKind;
+  if (orionMeta.operationLogs) {
+    message.metadata.operationLogs = orionMeta.operationLogs;
   }
-  applyInferenceMeta(message, gooseMeta);
+  applyInferenceMeta(message, orionMeta);
 
   const lastContent = message.content[message.content.length - 1];
   if (lastContent?.type === 'thinking') {

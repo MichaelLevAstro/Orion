@@ -10,6 +10,7 @@ import { useChatContext } from '../../contexts/ChatContext';
 import { NavigationProvider, useNavigationContext } from './NavigationContext';
 import { Navigation } from './NavigationPanel';
 import { SystemMemoryBars } from '../bottom_menu/SystemMemoryBars';
+import { NetworkDock, NetworkDockToggle, useNetworkDock } from '../network/NetworkDock';
 import { Z_INDEX } from './constants';
 import { cn } from '../../utils';
 import { UserInput } from '../../types/message';
@@ -59,6 +60,7 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions, liv
   }, [safeIsMacOS]);
 
   const { isNavExpanded, setIsNavExpanded, navWidth, setNavWidth } = useNavigationContext();
+  const networkDock = useNetworkDock();
   const [isDragging, setIsDragging] = useState(false);
   const isResizing = useRef(false);
   const startX = useRef(0);
@@ -177,7 +179,20 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions, liv
             />
           </div>
         </div>
-        <SystemMemoryBars />
+        {networkDock.isOpen && (
+          <NetworkDock
+            width={networkDock.width}
+            onResize={networkDock.setWidth}
+            onClose={() => networkDock.setIsOpen(false)}
+          />
+        )}
+        <div className="flex shrink-0 flex-col items-center justify-end gap-2 self-end pb-1">
+          <NetworkDockToggle
+            isOpen={networkDock.isOpen}
+            onToggle={() => networkDock.setIsOpen(!networkDock.isOpen)}
+          />
+          <SystemMemoryBars />
+        </div>
       </div>
     </div>
   );

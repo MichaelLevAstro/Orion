@@ -1,4 +1,25 @@
 {
+  "acpReadinessPanel.adapterFound": {
+    "defaultMessage": "Đã tìm thấy bộ điều hợp ACP"
+  },
+  "acpReadinessPanel.adapterNotFound": {
+    "defaultMessage": "Không tìm thấy bộ điều hợp ACP"
+  },
+  "acpReadinessPanel.authenticationHelp": {
+    "defaultMessage": "Đăng nhập qua CLI của nhà cung cấp, sau đó kiểm tra lại."
+  },
+  "acpReadinessPanel.checkAgain": {
+    "defaultMessage": "Kiểm tra lại"
+  },
+  "acpReadinessPanel.checking": {
+    "defaultMessage": "Đang kiểm tra..."
+  },
+  "acpReadinessPanel.connected": {
+    "defaultMessage": "Kết nối thành công"
+  },
+  "acpReadinessPanel.connectionNotChecked": {
+    "defaultMessage": "Hãy kiểm tra kết nối tài khoản trước khi tiếp tục."
+  },
   "announcementModal.gotIt": {
     "defaultMessage": "Đã hiểu!"
   },
@@ -18,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Các ứng dụng từ máy chủ MCP của bạn và các ứng dụng do goose tự tạo. Bạn có thể yêu cầu nó tạo ứng dụng mới thông qua giao diện trò chuyện và chúng sẽ xuất hiện ở đây."
+    "defaultMessage": "Các ứng dụng từ máy chủ MCP của bạn và các ứng dụng do orion tự tạo. Bạn có thể yêu cầu nó tạo ứng dụng mới thông qua giao diện trò chuyện và chúng sẽ xuất hiện ở đây."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Lỗi khi tải ứng dụng: {error}"
@@ -36,7 +57,7 @@
     "defaultMessage": "Đang tải ứng dụng..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Mở một cuộc trò chuyện và yêu cầu goose tạo ứng dụng bạn muốn. Nó có thể tạo cho bạn và ứng dụng sẽ xuất hiện ở đây. Hoặc nếu ai đó đã chia sẻ một ứng dụng, bạn có thể nhập nó bằng nút phía trên."
+    "defaultMessage": "Mở một cuộc trò chuyện và yêu cầu orion tạo ứng dụng bạn muốn. Nó có thể tạo cho bạn và ứng dụng sẽ xuất hiện ở đây. Hoặc nếu ai đó đã chia sẻ một ứng dụng, bạn có thể nhập nó bằng nút phía trên."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Không có ứng dụng nào"
@@ -75,7 +96,7 @@
     "defaultMessage": "Đã xóa thông tin xác thực"
   },
   "authSettings.description": {
-    "defaultMessage": "Quản lý thông tin xác thực nhà cung cấp được goose lưu trữ cục bộ."
+    "defaultMessage": "Quản lý thông tin xác thực nhà cung cấp được orion lưu trữ cục bộ."
   },
   "authSettings.empty": {
     "defaultMessage": "Không tìm thấy thông tin xác thực nhà cung cấp nào được lưu trữ cục bộ."
@@ -162,10 +183,10 @@
     "defaultMessage": "Khởi chạy"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Nhấp vào đây để đưa Goose trở lại tiêu điểm."
+    "defaultMessage": "Nhấp vào đây để đưan Orion trở lại tiêu điểm."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose đã hoàn thành tác vụ."
+    "defaultMessage": "Orion đã hoàn thành tác vụ."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Lỗi đọc chính tả"
@@ -213,13 +234,13 @@
     "defaultMessage": "Đang chờ lưu hình ảnh..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Chọn chế độ mặc định mà Goose sử dụng cho các phiên mới. Các phiên hiện có vẫn giữ chế độ hiện tại của chúng."
+    "defaultMessage": "Chọn chế độ mặc định mà Orion sử dụng cho các phiên mới. Các phiên hiện có vẫn giữ chế độ hiện tại của chúng."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Chế độ mặc định"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Chọn cách Goose định dạng và tạo phong cách cho các phản hồi của mình"
+    "defaultMessage": "Chọn cách Orion định dạng và tạo phong cách cho các phản hồi của mình"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Phong cách phản hồi"
@@ -240,10 +261,10 @@
     "defaultMessage": "Trình chỉnh sửa cấu hình"
   },
   "configSettings.description": {
-    "defaultMessage": "Chỉnh sửa cài đặt cấu hình goose của bạn"
+    "defaultMessage": "Chỉnh sửa cài đặt cấu hình orion của bạn"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Chỉnh sửa cài đặt cấu hình goose của bạn (cài đặt hiện tại cho {provider})"
+    "defaultMessage": "Chỉnh sửa cài đặt cấu hình orion của bạn (cài đặt hiện tại cho {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Xong"
@@ -308,6 +329,63 @@
   "confirmationModal.processing": {
     "defaultMessage": "Đang xử lý..."
   },
+  "contextWindowIndicator.open": {
+    "defaultMessage": "Đã dùng {used} trong {limit} token. Xem nội dung cửa sổ ngữ cảnh"
+  },
+  "contextXray.autoCompactionPending": {
+    "defaultMessage": "Đã vượt ngưỡng nén tự động: hội thoại sẽ được nén trước khi gửi yêu cầu tiếp theo."
+  },
+  "contextXray.category.additionalInstructions": {
+    "defaultMessage": "Hướng dẫn & gợi ý"
+  },
+  "contextXray.category.compactionSummary": {
+    "defaultMessage": "Tóm tắt nén"
+  },
+  "contextXray.category.extensionInstructions": {
+    "defaultMessage": "Hướng dẫn của tiện ích mở rộng"
+  },
+  "contextXray.category.messages": {
+    "defaultMessage": "Cuộc trò chuyện"
+  },
+  "contextXray.category.systemPrompt": {
+    "defaultMessage": "Prompt hệ thống"
+  },
+  "contextXray.category.toolDefinitions": {
+    "defaultMessage": "Định nghĩa công cụ"
+  },
+  "contextXray.category.turnContext": {
+    "defaultMessage": "Ngữ cảnh lượt"
+  },
+  "contextXray.compactNow": {
+    "defaultMessage": "Nén ngay"
+  },
+  "contextXray.free": {
+    "defaultMessage": "Còn trống"
+  },
+  "contextXray.loadError": {
+    "defaultMessage": "Không thể tải báo cáo ngữ cảnh."
+  },
+  "contextXray.modelSummary": {
+    "defaultMessage": "{model} · cửa sổ ngữ cảnh {limit} token"
+  },
+  "contextXray.providerManagesContext": {
+    "defaultMessage": "{provider} giữ lịch sử hội thoại riêng và chỉ nhận lời nhắc mới nhất từ orion, nên không có yêu cầu nào để phân tích."
+  },
+  "contextXray.refresh": {
+    "defaultMessage": "Làm mới"
+  },
+  "contextXray.retry": {
+    "defaultMessage": "Thử lại"
+  },
+  "contextXray.title": {
+    "defaultMessage": "Cửa sổ ngữ cảnh"
+  },
+  "contextXray.tokenizerNote": {
+    "defaultMessage": "Số token được ước tính bằng tokenizer o200k."
+  },
+  "contextXray.usage": {
+    "defaultMessage": "trong {limit} token · {percent} cửa sổ ngữ cảnh"
+  },
   "conversationLimitsDropdown.conversationLimits": {
     "defaultMessage": "Giới hạn cuộc trò chuyện"
   },
@@ -315,7 +393,7 @@
     "defaultMessage": "Số lượt tối đa"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Số lượt tác nhân tối đa trước khi Goose yêu cầu người dùng nhập liệu"
+    "defaultMessage": "Số lượt tác nhân tối đa trước khi Orion yêu cầu người dùng nhập liệu"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Không có dữ liệu chi phí cho {model} ({inputTokens} token đầu vào, {outputTokens} token đầu ra)"
@@ -771,7 +849,7 @@
     "defaultMessage": "Chỉnh sửa thiết lập {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Bắt đầu với goose!"
+    "defaultMessage": "Bắt đầu với orion!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Máy chủ API"
@@ -911,11 +989,11 @@
   "dirSwitcher.enterPath": {
     "defaultMessage": "Enter path"
   },
-  "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
-  },
   "dirSwitcher.enterPathInvalid": {
     "defaultMessage": "Working directory must be an absolute path"
+  },
+  "dirSwitcher.enterPathPlaceholder": {
+    "defaultMessage": "Enter an absolute path (e.g. /home/orion/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "Không thể cập nhật thư mục làm việc"
@@ -931,30 +1009,6 @@
   },
   "dirSwitcher.recentDirectories": {
     "defaultMessage": "Thư mục gần đây"
-  },
-  "finalOutputLine.notCollected": {
-    "defaultMessage": "Chưa thu thập được kết quả có cấu trúc"
-  },
-  "finalOutputLine.rejected": {
-    "defaultMessage": "Kết quả có cấu trúc đã bị từ chối"
-  },
-  "finalOutputLine.returned": {
-    "defaultMessage": "Đã trả về kết quả có cấu trúc"
-  },
-  "finalOutputLine.returning": {
-    "defaultMessage": "Đang trả về kết quả có cấu trúc…"
-  },
-  "gitBranchIndicator.failedToSwitch": {
-    "defaultMessage": "Không thể chuyển sang {branch}"
-  },
-  "gitBranchIndicator.noBranchesFound": {
-    "defaultMessage": "Không tìm thấy nhánh"
-  },
-  "gitBranchIndicator.searchBranches": {
-    "defaultMessage": "Tìm kiếm nhánh…"
-  },
-  "gitBranchIndicator.uncommittedChanges": {
-    "defaultMessage": "Bạn có thể có các thay đổi chưa commit."
   },
   "elicitationRequest.accept": {
     "defaultMessage": "Chấp nhận"
@@ -1014,7 +1068,7 @@
     "defaultMessage": "Đã xảy ra lỗi."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Đã xảy ra lỗi trong Goose v{version}."
+    "defaultMessage": "Đã xảy ra lỗi trong Orion v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1098,7 +1152,7 @@
     "defaultMessage": "OK"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the GOOSE_ALLOWLIST configuration."
+    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the ORION_ALLOWLIST configuration."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extension Policy Unavailable"
@@ -1203,7 +1257,7 @@
     "defaultMessage": "Các tiện ích mở rộng được bật ở đây sẽ được dùng làm mặc định cho các cuộc trò chuyện mới. Bạn cũng có thể bật/tắt các tiện ích mở rộng đang hoạt động trong khi trò chuyện."
   },
   "extensionsView.description": {
-    "defaultMessage": "Các tiện ích mở rộng này sử dụng Model Context Protocol (MCP). Chúng có thể mở rộng khả năng của Goose bằng ba thành phần chính: Lời nhắc, Tài nguyên và Công cụ. {searchShortcut} để tìm kiếm."
+    "defaultMessage": "Các tiện ích mở rộng này sử dụng Model Context Protocol (MCP). Chúng có thể mở rộng khả năng củan Orion bằng ba thành phần chính: Lời nhắc, Tài nguyên và Công cụ. {searchShortcut} để tìm kiếm."
   },
   "extensionsView.heading": {
     "defaultMessage": "Tiện ích mở rộng"
@@ -1221,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:... hoặc sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Theo mặc định goose khởi chạy một máy chủ cho bạn, hãy dùng tùy chọn này để kết nối tới một máy chủ goose bên ngoài"
+    "defaultMessage": "Theo mặc định orion khởi chạy một máy chủ cho bạn, hãy dùng tùy chọn này để kết nối tới một máy chủ orion bên ngoài"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Các thay đổi cần khởi động lại Goose để có hiệu lực. Các cửa sổ trò chuyện mới sẽ kết nối tới máy chủ bên ngoài."
+    "defaultMessage": "Các thay đổi cần khởi động lại Orion để có hiệu lực. Các cửa sổ trò chuyện mới sẽ kết nối tới máy chủ bên ngoài."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Khóa bí mật"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "Khóa bí mật được cấu hình trên máy chủ Goose (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "Khóa bí mật được cấu hình trên máy chủ Orion (ORION_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Nhập khóa bí mật của máy chủ"
@@ -1242,10 +1296,10 @@
     "defaultMessage": "URL máy chủ"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Orion checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Máy chủ Goose"
+    "defaultMessage": "Máy chủ Orion"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1260,7 +1314,7 @@
     "defaultMessage": "Sử dụng máy chủ bên ngoài"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Kết nối tới một máy chủ goose đang chạy ở nơi khác (cần khởi động lại ứng dụng)"
+    "defaultMessage": "Kết nối tới một máy chủ orion đang chạy ở nơi khác (cần khởi động lại ứng dụng)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Thư mục làm việc từ xa (tùy chọn)"
@@ -1269,73 +1323,37 @@
     "defaultMessage": "Đường dẫn tuyệt đối trên backend bên ngoài. Để trống để gửi thư mục làm việc cục bộ."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/orion/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "Chỉ có thể đính kèm hình ảnh khi kết nối với backend bên ngoài"
   },
-  "goosehintsModal.close": {
-    "defaultMessage": "Đóng"
+  "finalOutputLine.notCollected": {
+    "defaultMessage": "Chưa thu thập được kết quả có cấu trúc"
   },
-  "goosehintsModal.developer": {
-    "defaultMessage": "Nhà phát triển"
+  "finalOutputLine.rejected": {
+    "defaultMessage": "Kết quả có cấu trúc đã bị từ chối"
   },
-  "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Cung cấp thêm ngữ cảnh về dự án của bạn để cải thiện giao tiếp với Goose"
+  "finalOutputLine.returned": {
+    "defaultMessage": "Đã trả về kết quả có cấu trúc"
   },
-  "goosehintsModal.dialogTitle": {
-    "defaultMessage": "Cấu hình gợi ý dự án (.goosehints)"
+  "finalOutputLine.returning": {
+    "defaultMessage": "Đang trả về kết quả có cấu trúc…"
   },
-  "goosehintsModal.errorReading": {
-    "defaultMessage": "Lỗi khi đọc tệp .goosehints: {error}"
+  "gitBranchIndicator.failedToSwitch": {
+    "defaultMessage": "Không thể chuyển sang {branch}"
   },
-  "goosehintsModal.failedToAccess": {
-    "defaultMessage": "Không thể truy cập tệp .goosehints"
+  "gitBranchIndicator.noBranchesFound": {
+    "defaultMessage": "Không tìm thấy nhánh"
   },
-  "goosehintsModal.failedToSave": {
-    "defaultMessage": "Không thể lưu tệp .goosehints"
+  "gitBranchIndicator.searchBranches": {
+    "defaultMessage": "Tìm kiếm nhánh…"
   },
-  "goosehintsModal.fileCreating": {
-    "defaultMessage": "Đang tạo tệp .goosehints mới tại: {filePath}"
+  "gitBranchIndicator.uncommittedChanges": {
+    "defaultMessage": "Bạn có thể có các thay đổi chưa commit."
   },
-  "goosehintsModal.fileFound": {
-    "defaultMessage": "Đã tìm thấy tệp .goosehints tại: {filePath}"
-  },
-  "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints là một tệp văn bản dùng để cung cấp thêm ngữ cảnh về dự án của bạn và cải thiện giao tiếp với Goose."
-  },
-  "goosehintsModal.helpText2": {
-    "defaultMessage": "Hãy đảm bảo tiện ích mở rộng {bold} được bật trong trang tiện ích mở rộng. Tiện ích mở rộng này là bắt buộc để sử dụng .goosehints. Bạn cần khởi động lại phiên để các cập nhật .goosehints có hiệu lực."
-  },
-  "goosehintsModal.helpText3": {
-    "defaultMessage": "Xem {link} để biết thêm thông tin."
-  },
-  "goosehintsModal.helpTextLink": {
-    "defaultMessage": "cách sử dụng .goosehints"
-  },
-  "goosehintsModal.placeholder": {
-    "defaultMessage": "Nhập gợi ý dự án ở đây..."
-  },
-  "goosehintsModal.save": {
-    "defaultMessage": "Lưu"
-  },
-  "goosehintsModal.savedSuccessfully": {
-    "defaultMessage": "Đã lưu thành công"
-  },
-  "goosehintsModal.saving": {
-    "defaultMessage": "Đang lưu..."
-  },
-  "goosehintsSection.configure": {
-    "defaultMessage": "Cấu hình"
-  },
-  "goosehintsSection.description": {
-    "defaultMessage": "Cấu hình tệp .goosehints của dự án để cung cấp thêm ngữ cảnh cho Goose"
-  },
-  "goosehintsSection.title": {
-    "defaultMessage": "Gợi ý dự án (.goosehints)"
-  },
-  "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Hỏi goose"
+  "groupedExtensionLoadingToast.askOrion": {
+    "defaultMessage": "Hỏi orion"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Thu gọn chi tiết"
@@ -1455,7 +1473,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "hình ảnh goose"
+    "defaultMessage": "hình ảnh orion"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Nhấp để thu gọn"
@@ -1470,10 +1488,10 @@
     "defaultMessage": "Hủy"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "Dán một deeplink công thức bắt đầu bằng \"goose://recipe?config=\""
+    "defaultMessage": "Dán một deeplink công thức bắt đầu bằng \"orion://recipe?config=\""
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "Dán deeplink goose://recipe?config=... của bạn vào đây"
+    "defaultMessage": "Dán deeplink orion://recipe?config=... của bạn vào đây"
   },
   "importRecipeForm.example": {
     "defaultMessage": "ví dụ"
@@ -1503,7 +1521,7 @@
     "defaultMessage": "Tệp công thức"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Hãy đảm bảo bạn xem lại nội dung của các tệp công thức trước khi thêm chúng vào giao diện goose của bạn."
+    "defaultMessage": "Hãy đảm bảo bạn xem lại nội dung của các tệp công thức trước khi thêm chúng vào giao diện orion của bạn."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Tệp YAML hoặc JSON của bạn phải tuân theo cấu trúc này. Các trường bắt buộc là: title, description, và instructions hoặc prompt."
@@ -1614,13 +1632,13 @@
     "defaultMessage": "Phím tắt ứng dụng"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Các phím tắt này hoạt động khi Goose là ứng dụng đang hoạt động"
+    "defaultMessage": "Các phím tắt này hoạt động khi Orion là ứng dụng đang hoạt động"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Phím tắt toàn cục"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Các phím tắt này hoạt động trên toàn hệ thống, ngay cả khi Goose không được lấy nét"
+    "defaultMessage": "Các phím tắt này hoạt động trên toàn hệ thống, ngay cả khi Orion không được lấy nét"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Phím tắt tìm kiếm"
@@ -1662,10 +1680,10 @@
     "defaultMessage": "Tìm trước đó"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Đưa cửa sổ Goose lên phía trước từ bất kỳ đâu"
+    "defaultMessage": "Đưa cửa sổ Orion lên phía trước từ bất kỳ đâu"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Lấy nét cửa sổ Goose"
+    "defaultMessage": "Lấy nét cửa sổ Orion"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Đang tải..."
@@ -1677,7 +1695,7 @@
     "defaultMessage": "Trò chuyện mới"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Mở một cửa sổ Goose mới"
+    "defaultMessage": "Mở một cửa sổ Orion mới"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Cửa sổ trò chuyện mới"
@@ -1716,7 +1734,7 @@
     "defaultMessage": "Đặt lại về mặc định"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Các thay đổi đối với phím tắt ứng dụng (như Trò chuyện mới, Cài đặt, v.v.) yêu cầu khởi động lại Goose để có hiệu lực. Phím tắt toàn cục (Lấy nét cửa sổ, Trình khởi chạy nhanh) hoạt động ngay lập tức."
+    "defaultMessage": "Các thay đổi đối với phím tắt ứng dụng (như Trò chuyện mới, Cài đặt, v.v.) yêu cầu khởi động lại Orion để có hiệu lực. Phím tắt toàn cục (Lấy nét cửa sổ, Trình khởi chạy nhanh) hoạt động ngay lập tức."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Cần khởi động lại"
@@ -1746,7 +1764,7 @@
     "defaultMessage": "Bật/tắt điều hướng"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Hỏi goose bất cứ điều gì..."
+    "defaultMessage": "Hỏi orion bất cứ điều gì..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
@@ -1773,31 +1791,31 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Trò chuyện bằng giọng nói theo thời gian thực với Goose"
+    "defaultMessage": "Trò chuyện bằng giọng nói theo thời gian thực với Orion"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Giọng nói trực tiếp"
   },
-  "loadingGoose.compacting": {
-    "defaultMessage": "goose đang nén cuộc trò chuyện..."
+  "loadingOrion.compacting": {
+    "defaultMessage": "orion đang nén cuộc trò chuyện..."
   },
-  "loadingGoose.idle": {
-    "defaultMessage": "goose đang xử lý…"
+  "loadingOrion.idle": {
+    "defaultMessage": "orion đang xử lý…"
   },
-  "loadingGoose.loadingConversation": {
+  "loadingOrion.loadingConversation": {
     "defaultMessage": "đang tải cuộc trò chuyện..."
   },
-  "loadingGoose.restartingAgent": {
+  "loadingOrion.restartingAgent": {
     "defaultMessage": "đang khởi động lại phiên..."
   },
-  "loadingGoose.streaming": {
-    "defaultMessage": "goose đang xử lý…"
+  "loadingOrion.streaming": {
+    "defaultMessage": "orion đang xử lý…"
   },
-  "loadingGoose.thinking": {
-    "defaultMessage": "goose đang suy nghĩ…"
+  "loadingOrion.thinking": {
+    "defaultMessage": "orion đang suy nghĩ…"
   },
-  "loadingGoose.waiting": {
-    "defaultMessage": "goose đang chờ…"
+  "loadingOrion.waiting": {
+    "defaultMessage": "orion đang chờ…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Xóa mô hình này? Bạn có thể tải lại sau."
@@ -2009,6 +2027,18 @@
   "messageCopyLink.copy": {
     "defaultMessage": "Sao chép"
   },
+  "messageList.hiddenMessages": {
+    "defaultMessage": "{count, plural, other {# tin nhắn đã bị ẩn}}"
+  },
+  "messageList.modelChanged": {
+    "defaultMessage": "Mô hình đã thay đổi: {previousModel} → {currentModel}"
+  },
+  "messageList.requestedModel": {
+    "defaultMessage": "{model} (đã yêu cầu)"
+  },
+  "messageList.showAllMessages": {
+    "defaultMessage": "Hiển thị tất cả"
+  },
   "messageQueue.cancel": {
     "defaultMessage": "Hủy"
   },
@@ -2179,6 +2209,57 @@
   },
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Tra cứu tên nhà cung cấp"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Độ dài ngữ cảnh (token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Tải hoặc gỡ mô hình trong LM Studio. Gỡ mô hình giải phóng bộ nhớ GPU và hệ thống nhưng sẽ dừng mọi phản hồi đang chạy."
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Tự động"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Đang tính…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Giới thiệu GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Phần của mô hình chạy trên GPU. 1 hoặc max đặt toàn bộ lên GPU: nhanh nhất nhưng cần nhiều VRAM nhất. 0 hoặc off giữ toàn bộ trên CPU. Nói đại khái, hãy chia VRAM trống cho dung lượng bộ nhớ mô hình cần ở độ dài ngữ cảnh của bạn. Hạ giá trị nếu tải thất bại hoặc hết VRAM. Tự động sẽ tính giúp bạn."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Tải"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Đã tải: {name} ({context} token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Đang tải…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Mô hình"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Chưa tải mô hình"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Chưa có mô hình nào được tải."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Mô hình cục bộ"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "Không tìm thấy LM Studio. Hãy cài đặt và chạy một lần."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Gỡ tất cả"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Đang gỡ…"
   },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "Cấu hình nhà cung cấp"
@@ -2354,6 +2435,9 @@
   "modelsBottomBar.localModelSettingsTitle": {
     "defaultMessage": "Cài đặt mô hình cục bộ — {modelName}"
   },
+  "modelsBottomBar.recentModels": {
+    "defaultMessage": "Gần đây"
+  },
   "modelsBottomBar.resolvedModel": {
     "defaultMessage": "Mô hình đã phân giải"
   },
@@ -2429,11 +2513,83 @@
   "navigationPanel.untitledSession": {
     "defaultMessage": "Phiên chưa đặt tên"
   },
+  "networkDock.hide": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkDock.show": {
+    "defaultMessage": "Show network panel"
+  },
+  "networkPanel.appBadge": {
+    "defaultMessage": "app"
+  },
+  "networkPanel.backendBadge": {
+    "defaultMessage": "backend"
+  },
+  "networkPanel.backendUnavailable": {
+    "defaultMessage": "Backend log unavailable: {error}"
+  },
+  "networkPanel.body": {
+    "defaultMessage": "Body"
+  },
+  "networkPanel.bodyUnavailable": {
+    "defaultMessage": "Response bodies are not visible for app-level requests."
+  },
+  "networkPanel.clear": {
+    "defaultMessage": "Clear log"
+  },
+  "networkPanel.close": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkPanel.empty": {
+    "defaultMessage": "No network calls yet."
+  },
+  "networkPanel.failed": {
+    "defaultMessage": "Failed"
+  },
+  "networkPanel.filterPlaceholder": {
+    "defaultMessage": "Filter by host, path or method"
+  },
+  "networkPanel.headers": {
+    "defaultMessage": "Headers"
+  },
+  "networkPanel.noBody": {
+    "defaultMessage": "No body"
+  },
+  "networkPanel.pause": {
+    "defaultMessage": "Pause updates"
+  },
+  "networkPanel.request": {
+    "defaultMessage": "Request"
+  },
+  "networkPanel.response": {
+    "defaultMessage": "Response"
+  },
+  "networkPanel.resume": {
+    "defaultMessage": "Resume updates"
+  },
+  "networkPanel.showLocal": {
+    "defaultMessage": "Show local traffic"
+  },
+  "networkPanel.streaming": {
+    "defaultMessage": "Streaming…"
+  },
+  "networkPanel.summary": {
+    "defaultMessage": "{calls,plural,one{# call · {failed} failed} other{# calls · {failed} failed}}"
+  },
+  "networkPanel.title": {
+    "defaultMessage": "Network"
+  },
+  "networkPanel.truncated": {
+    "defaultMessage": "Showing the first part of {bytes} total."
+  },
+  "networkPanel.waiting": {
+    "defaultMessage": "Waiting for response…"
+  },
   "onboardingGuard.checkProviderErrorDescription": {
     "defaultMessage": "Máy chủ có thể đang khởi động hoặc tạm thời không khả dụng."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Không thể kết nối với máy chủ Goose"
+    "defaultMessage": "Không thể kết nối với máy chủ Orion"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Thử lại"
@@ -2442,10 +2598,10 @@
     "defaultMessage": "Tác nhân AI cục bộ của bạn. Kết nối một nhà cung cấp mô hình AI để bắt đầu."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Chào mừng đến với goose"
+    "defaultMessage": "Chào mừng đến với orion"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Bạn đã sẵn sàng bắt đầu sử dụng goose."
+    "defaultMessage": "Bạn đã sẵn sàng bắt đầu sử dụng orion."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Đã kết nối với {providerName}"
@@ -2453,20 +2609,68 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "Bắt đầu"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "Tìm hiểu thêm"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "Mô hình cục bộ đã sẵn sàng"
   },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Dữ liệu sử dụng ẩn danh giúp cải thiện goose. Chúng tôi không bao giờ thu thập cuộc trò chuyện, mã nguồn hoặc dữ liệu cá nhân của bạn."
+  "orionhintsModal.close": {
+    "defaultMessage": "Đóng"
   },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "Quyền riêng tư"
+  "orionhintsModal.developer": {
+    "defaultMessage": "Nhà phát triển"
   },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "Chia sẻ dữ liệu sử dụng ẩn danh"
+  "orionhintsModal.dialogDescription": {
+    "defaultMessage": "Cung cấp thêm ngữ cảnh về dự án của bạn để cải thiện giao tiếp với Orion"
+  },
+  "orionhintsModal.dialogTitle": {
+    "defaultMessage": "Cấu hình gợi ý dự án (.orionhints)"
+  },
+  "orionhintsModal.errorReading": {
+    "defaultMessage": "Lỗi khi đọc tệp .orionhints: {error}"
+  },
+  "orionhintsModal.failedToAccess": {
+    "defaultMessage": "Không thể truy cập tệp .orionhints"
+  },
+  "orionhintsModal.failedToSave": {
+    "defaultMessage": "Không thể lưu tệp .orionhints"
+  },
+  "orionhintsModal.fileCreating": {
+    "defaultMessage": "Đang tạo tệp .orionhints mới tại: {filePath}"
+  },
+  "orionhintsModal.fileFound": {
+    "defaultMessage": "Đã tìm thấy tệp .orionhints tại: {filePath}"
+  },
+  "orionhintsModal.helpText1": {
+    "defaultMessage": ".orionhints là một tệp văn bản dùng để cung cấp thêm ngữ cảnh về dự án của bạn và cải thiện giao tiếp với Orion."
+  },
+  "orionhintsModal.helpText2": {
+    "defaultMessage": "Hãy đảm bảo tiện ích mở rộng {bold} được bật trong trang tiện ích mở rộng. Tiện ích mở rộng này là bắt buộc để sử dụng .orionhints. Bạn cần khởi động lại phiên để các cập nhật .orionhints có hiệu lực."
+  },
+  "orionhintsModal.helpText3": {
+    "defaultMessage": "Xem {link} để biết thêm thông tin."
+  },
+  "orionhintsModal.helpTextLink": {
+    "defaultMessage": "cách sử dụng .orionhints"
+  },
+  "orionhintsModal.placeholder": {
+    "defaultMessage": "Nhập gợi ý dự án ở đây..."
+  },
+  "orionhintsModal.save": {
+    "defaultMessage": "Lưu"
+  },
+  "orionhintsModal.savedSuccessfully": {
+    "defaultMessage": "Đã lưu thành công"
+  },
+  "orionhintsModal.saving": {
+    "defaultMessage": "Đang lưu..."
+  },
+  "orionhintsSection.configure": {
+    "defaultMessage": "Cấu hình"
+  },
+  "orionhintsSection.description": {
+    "defaultMessage": "Cấu hình tệp .orionhints của dự án để cung cấp thêm ngữ cảnh cho Orion"
+  },
+  "orionhintsSection.title": {
+    "defaultMessage": "Gợi ý dự án (.orionhints)"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "Giá trị mặc định"
@@ -2612,48 +2816,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "Các hướng dẫn ẩn sẽ được chuyển đến nhà cung cấp để giúp định hướng và bổ sung ngữ cảnh cho các phản hồi của bạn."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Loại lỗi (ví dụ: \"rate_limit\", \"auth\" - không có chi tiết)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Số lần sử dụng phần mở rộng và công cụ (chỉ tên)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Hệ điều hành, phiên bản và kiến trúc"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Nhà cung cấp và mô hình được sử dụng"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Số liệu phiên (thời lượng, số lần tương tác, lượng token sử dụng)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "Phiên bản goose và phương thức cài đặt"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Dữ liệu sử dụng ẩn danh giúp chúng tôi hiểu cách goose được sử dụng và xác định các lĩnh vực cần cải thiện."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "Chúng tôi không bao giờ thu thập cuộc trò chuyện, mã nguồn, đối số công cụ, thông báo lỗi hoặc bất kỳ dữ liệu cá nhân nào của bạn. Bạn có thể thay đổi cài đặt này bất cứ lúc nào trong Cài đặt."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Chi tiết quyền riêng tư"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Những gì chúng tôi thu thập:"
-  },
-  "messageList.hiddenMessages": {
-    "defaultMessage": "{count, plural, other {# tin nhắn đã bị ẩn}}"
-  },
-  "messageList.modelChanged": {
-    "defaultMessage": "Mô hình đã thay đổi: {previousModel} → {currentModel}"
-  },
-  "messageList.requestedModel": {
-    "defaultMessage": "{model} (đã yêu cầu)"
-  },
-  "messageList.showAllMessages": {
-    "defaultMessage": "Hiển thị tất cả"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Tất cả lời nhắc đã được đặt lại về mặc định"
   },
@@ -2703,7 +2865,7 @@
     "defaultMessage": "Không lưu được lời nhắc"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Tùy chỉnh các lời nhắc xác định hành vi của goose trong các ngữ cảnh khác nhau. Các lời nhắc này sử dụng cú pháp mẫu Jinja2. Hãy cẩn thận khi sửa đổi các biến mẫu, vì thay đổi không đúng có thể làm hỏng chức năng. Vui lòng chia sẻ mọi cải tiến với cộng đồng."
+    "defaultMessage": "Tùy chỉnh các lời nhắc xác định hành vi củan orion trong các ngữ cảnh khác nhau. Các lời nhắc này sử dụng cú pháp mẫu Jinja2. Hãy cẩn thận khi sửa đổi các biến mẫu, vì thay đổi không đúng có thể làm hỏng chức năng. Vui lòng chia sẻ mọi cải tiến với cộng đồng."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Chỉnh sửa lời nhắc"
@@ -2731,6 +2893,9 @@
   },
   "promptsSettings.unsavedChanges": {
     "defaultMessage": "Bạn có các thay đổi chưa lưu"
+  },
+  "providerCard.deprecatedReplacement": {
+    "defaultMessage": "Không còn được dùng — hãy sử dụng {replacement}."
   },
   "providerCard.unknownProvider": {
     "defaultMessage": "Nhà cung cấp không xác định"
@@ -2780,8 +2945,17 @@
   "providerConfigForm.continue": {
     "defaultMessage": "Tiếp tục"
   },
+  "providerConfigForm.deviceCodeAndEnter": {
+    "defaultMessage": "và nhập:"
+  },
+  "providerConfigForm.deviceCodeCopy": {
+    "defaultMessage": "Sao chép"
+  },
   "providerConfigForm.deviceCodeFlowHint": {
     "defaultMessage": "Một cửa sổ trình duyệt sẽ mở ra. Mã xác minh sẽ xuất hiện tại đây để bạn nhập và hoàn tất đăng nhập."
+  },
+  "providerConfigForm.deviceCodeVisit": {
+    "defaultMessage": "Truy cập"
   },
   "providerConfigForm.noApiKey": {
     "defaultMessage": "Bạn chưa có khóa API?"
@@ -2793,7 +2967,7 @@
     "defaultMessage": "Đang đăng nhập..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Thêm khóa API của bạn cho nhà cung cấp này để tích hợp vào goose"
+    "defaultMessage": "Thêm khóa API của bạn cho nhà cung cấp này để tích hợp vào orion"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Một cửa sổ trình duyệt sẽ mở ra để bạn hoàn tất đăng nhập."
@@ -2807,6 +2981,9 @@
   "providerConfigurationModal.checkConfigAgain": {
     "defaultMessage": "Kiểm tra lại cấu hình của bạn để sử dụng nhà cung cấp này."
   },
+  "providerConfigurationModal.chooseModel": {
+    "defaultMessage": "Chọn mô hình"
+  },
   "providerConfigurationModal.close": {
     "defaultMessage": "Đóng"
   },
@@ -2819,8 +2996,17 @@
   "providerConfigurationModal.deleteConfirmation": {
     "defaultMessage": "Thao tác này sẽ xóa vĩnh viễn cấu hình nhà cung cấp hiện tại."
   },
+  "providerConfigurationModal.deviceCodeAndEnter": {
+    "defaultMessage": "và nhập:"
+  },
+  "providerConfigurationModal.deviceCodeCopy": {
+    "defaultMessage": "Sao chép"
+  },
   "providerConfigurationModal.deviceCodeFlowHint": {
     "defaultMessage": "Một cửa sổ trình duyệt sẽ mở ra. Mã xác minh sẽ xuất hiện tại đây để bạn nhập và hoàn tất đăng nhập."
+  },
+  "providerConfigurationModal.deviceCodeVisit": {
+    "defaultMessage": "Truy cập"
   },
   "providerConfigurationModal.errorCheckingConfig": {
     "defaultMessage": "Đã xảy ra lỗi khi kiểm tra cấu hình nhà cung cấp này."
@@ -2829,7 +3015,7 @@
     "defaultMessage": "Lỗi"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Nhà cung cấp này được cấu hình bên ngoài goose. Hãy làm theo các bước sau:"
+    "defaultMessage": "Nhà cung cấp này được cấu hình bên ngoài orion. Hãy làm theo các bước sau:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Quay lại"
@@ -2913,7 +3099,7 @@
     "defaultMessage": "Đang tải nhà cung cấp..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Chọn một nhà cung cấp mô hình AI để bắt đầu với goose. Bạn sẽ cần sử dụng khóa API do mỗi nhà cung cấp tạo ra, khóa này sẽ được mã hóa và lưu trữ cục bộ. Bạn có thể thay đổi nhà cung cấp bất cứ lúc nào trong cài đặt."
+    "defaultMessage": "Chọn một nhà cung cấp mô hình AI để bắt đầu với orion. Bạn sẽ cần sử dụng khóa API do mỗi nhà cung cấp tạo ra, khóa này sẽ được mã hóa và lưu trữ cục bộ. Bạn có thể thay đổi nhà cung cấp bất cứ lúc nào trong cài đặt."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Nhà cung cấp khác"
@@ -3486,7 +3672,7 @@
     "defaultMessage": "Liên kết sâu"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "Dán liên kết goose://recipe vào đây..."
+    "defaultMessage": "Dán liên kết orion://recipe vào đây..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "Sửa lịch trình"
@@ -3501,7 +3687,7 @@
     "defaultMessage": "Không thể đọc tệp đã chọn."
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "Liên kết sâu không hợp lệ. Vui lòng dùng liên kết goose://recipe."
+    "defaultMessage": "Liên kết sâu không hợp lệ. Vui lòng dùng liên kết orion://recipe."
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "Loại tệp không hợp lệ: Vui lòng chọn tệp YAML (.yaml hoặc .yml)"
@@ -3843,7 +4029,7 @@
     "defaultMessage": "Lịch sử trò chuyện"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Xem và tìm kiếm các cuộc trò chuyện trước đây của bạn với Goose. {shortcut} để tìm kiếm."
+    "defaultMessage": "Xem và tìm kiếm các cuộc trò chuyện trước đây của bạn với Orion. {shortcut} để tìm kiếm."
   },
   "sessions.close": {
     "defaultMessage": "Đóng"
@@ -3935,8 +4121,98 @@
   "sessions.toast.updated": {
     "defaultMessage": "Đã cập nhật mô tả phiên làm việc thành công"
   },
+  "settings.agentLoop.operations.auto.placeholder": {
+    "defaultMessage": "Tự động"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
+    "defaultMessage": "Đã cấu hình"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.label": {
+    "defaultMessage": "Khóa API TypeSafe"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
+    "defaultMessage": "Nhập khóa API"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
+    "defaultMessage": "Xóa khóa"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.save": {
+    "defaultMessage": "Lưu khóa"
+  },
+  "settings.agentLoop.operations.autoEffort.description": {
+    "defaultMessage": "Sử dụng Jev để chọn mức suy luận cho từng yêu cầu. Nội dung được gửi đến TypeSafe AI; lệnh gạch chéo kỹ năng và công thức bao gồm hướng dẫn cục bộ đã mở rộng."
+  },
+  "settings.agentLoop.operations.autoEffort.title": {
+    "defaultMessage": "Mức suy luận tự động"
+  },
+  "settings.agentLoop.operations.blockLimit.label": {
+    "defaultMessage": "Giới hạn chặn"
+  },
+  "settings.agentLoop.operations.contextCompaction.description": {
+    "defaultMessage": "Tóm tắt lịch sử cuộc trò chuyện trước khi cửa sổ ngữ cảnh đầy."
+  },
+  "settings.agentLoop.operations.contextCompaction.title": {
+    "defaultMessage": "Nén ngữ cảnh"
+  },
+  "settings.agentLoop.operations.cutoff.label": {
+    "defaultMessage": "Ngưỡng cắt"
+  },
+  "settings.agentLoop.operations.enable": {
+    "defaultMessage": "Bật {operation}"
+  },
+  "settings.agentLoop.operations.failureTimeout.label": {
+    "defaultMessage": "Thời gian chờ khi lỗi"
+  },
+  "settings.agentLoop.operations.heading": {
+    "defaultMessage": "Thao tác có thể cấu hình"
+  },
+  "settings.agentLoop.operations.maxTurns.description": {
+    "defaultMessage": "Dừng công việc tự động và hỏi người dùng trước khi tiếp tục."
+  },
+  "settings.agentLoop.operations.maxTurns.title": {
+    "defaultMessage": "Số lượt tối đa"
+  },
+  "settings.agentLoop.operations.recipeRetry.description": {
+    "defaultMessage": "Chạy lại kiểm tra công thức khi kiểm tra thành công đã cấu hình thất bại."
+  },
+  "settings.agentLoop.operations.recipeRetry.title": {
+    "defaultMessage": "Thử lại công thức"
+  },
+  "settings.agentLoop.operations.retryTimeout.label": {
+    "defaultMessage": "Thời gian chờ thử lại"
+  },
+  "settings.agentLoop.operations.slashCommands.description": {
+    "defaultMessage": "Nhận diện các lệnh như /compact, /skills và phím tắt công thức."
+  },
+  "settings.agentLoop.operations.slashCommands.title": {
+    "defaultMessage": "Lệnh gạch chéo"
+  },
+  "settings.agentLoop.operations.stopHooks.description": {
+    "defaultMessage": "Cho phép hook chặn hoàn tất đồng thời ngăn chu kỳ dừng vô hạn."
+  },
+  "settings.agentLoop.operations.stopHooks.title": {
+    "defaultMessage": "Hook dừng"
+  },
+  "settings.agentLoop.operations.threshold.label": {
+    "defaultMessage": "Ngưỡng %"
+  },
+  "settings.agentLoop.operations.tokenLimit.label": {
+    "defaultMessage": "Giới hạn token"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.description": {
+    "defaultMessage": "Tóm tắt các yêu cầu và phản hồi công cụ cũ để tiết kiệm ngữ cảnh. Ngưỡng cắt được đặt tự động khi để trống."
+  },
+  "settings.agentLoop.operations.toolPairCompaction.title": {
+    "defaultMessage": "Nén cặp công cụ"
+  },
+  "settings.agentLoop.operations.turns.label": {
+    "defaultMessage": "Lượt"
+  },
+  "settings.agentLoop.title": {
+    "defaultMessage": "Vòng lặp tác nhân"
+  },
   "settings.appearance.description": {
-    "defaultMessage": "Định cấu hình cách goose hiển thị trên hệ thống của bạn"
+    "defaultMessage": "Định cấu hình cách orion hiển thị trên hệ thống của bạn"
   },
   "settings.appearance.title": {
     "defaultMessage": "Giao diện"
@@ -3951,13 +4227,13 @@
     "defaultMessage": "Theo dõi chi phí"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Hiển thị goose trên dock"
+    "defaultMessage": "Hiển thị orion trên dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Biểu tượng dock"
   },
   "settings.help.description": {
-    "defaultMessage": "Giúp chúng tôi cải thiện goose bằng cách báo cáo sự cố hoặc yêu cầu tính năng mới"
+    "defaultMessage": "Giúp chúng tôi cải thiện orion bằng cách báo cáo sự cố hoặc yêu cầu tính năng mới"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Báo cáo lỗi"
@@ -3969,7 +4245,7 @@
     "defaultMessage": "Trợ giúp & phản hồi"
   },
   "settings.language.description": {
-    "defaultMessage": "Chọn ngôn ngữ hiển thị cho goose"
+    "defaultMessage": "Chọn ngôn ngữ hiển thị cho orion"
   },
   "settings.language.dutch": {
     "defaultMessage": "Tiếng Hà Lan"
@@ -4029,7 +4305,7 @@
     "defaultMessage": "Tiếng Trung (Phồn thể)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Hiển thị goose trên thanh menu"
+    "defaultMessage": "Hiển thị orion trên thanh menu"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Biểu tượng thanh menu"
@@ -4050,7 +4326,7 @@
     "defaultMessage": "Nhấp vào Notifications"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Tìm và chọn goose trong danh sách ứng dụng"
+    "defaultMessage": "Tìm và chọn orion trong danh sách ứng dụng"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Bật thông báo và điều chỉnh cài đặt theo ý muốn"
@@ -4068,7 +4344,7 @@
     "defaultMessage": "Đi tới System > Notifications"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Tìm và chọn goose trong danh sách ứng dụng"
+    "defaultMessage": "Tìm và chọn orion trong danh sách ứng dụng"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Bật thông báo và điều chỉnh cài đặt theo ý muốn"
@@ -4077,7 +4353,7 @@
     "defaultMessage": "Mở Settings"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Thông báo khi Goose hoàn thành một tác vụ trong khi cửa sổ đang ở chế độ nền"
+    "defaultMessage": "Thông báo khi Orion hoàn thành một tác vụ trong khi cửa sổ đang ở chế độ nền"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Thông báo hoàn thành tác vụ"
@@ -4086,22 +4362,16 @@
     "defaultMessage": "Thông báo"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Giữ máy tính của bạn luôn hoạt động trong khi goose đang chạy một tác vụ (màn hình vẫn có thể khóa)"
+    "defaultMessage": "Giữ máy tính của bạn luôn hoạt động trong khi orion đang chạy một tác vụ (màn hình vẫn có thể khóa)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Ngăn chế độ ngủ"
   },
   "settings.theme.description": {
-    "defaultMessage": "Tùy chỉnh giao diện và cảm nhận của goose"
+    "defaultMessage": "Tùy chỉnh giao diện và cảm nhận củan orion"
   },
   "settings.theme.title": {
     "defaultMessage": "Chủ đề"
-  },
-  "settings.updates.description": {
-    "defaultMessage": "Kiểm tra và cài đặt bản cập nhật để goose luôn hoạt động tốt nhất"
-  },
-  "settings.updates.title": {
-    "defaultMessage": "Cập nhật"
   },
   "settings.version.title": {
     "defaultMessage": "Phiên bản"
@@ -4179,7 +4449,7 @@
     "defaultMessage": "Không tìm thấy kỹ năng phù hợp"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "Kỹ năng được tải từ các tệp SKILL.md trong ~/.config/agents/skills/, .goose/skills/, hoặc các thư mục được hỗ trợ khác."
+    "defaultMessage": "Kỹ năng được tải từ các tệp SKILL.md trong ~/.config/agents/skills/, .orion/skills/, hoặc các thư mục được hỗ trợ khác."
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "Chưa cài đặt kỹ năng nào"
@@ -4188,7 +4458,7 @@
     "defaultMessage": "Tìm kiếm kỹ năng..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Xem các kỹ năng đã cài đặt giúp mở rộng khả năng của Goose. {shortcut} để tìm kiếm."
+    "defaultMessage": "Xem các kỹ năng đã cài đặt giúp mở rộng khả năng củan Orion. {shortcut} để tìm kiếm."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Kỹ năng"
@@ -4445,96 +4715,6 @@
   "systemMemoryBars.vram": {
     "defaultMessage": "VRAM"
   },
-  "modelLoader.contextLength": {
-    "defaultMessage": "Độ dài ngữ cảnh (token)"
-  },
-  "modelLoader.description": {
-    "defaultMessage": "Tải hoặc gỡ mô hình trong LM Studio. Gỡ mô hình giải phóng bộ nhớ GPU và hệ thống nhưng sẽ dừng mọi phản hồi đang chạy."
-  },
-  "modelLoader.gpuOffload": {
-    "defaultMessage": "GPU offload"
-  },
-  "modelLoader.gpuAuto": {
-    "defaultMessage": "Tự động"
-  },
-  "modelLoader.gpuAutoCalculating": {
-    "defaultMessage": "Đang tính…"
-  },
-  "modelLoader.gpuOffloadAbout": {
-    "defaultMessage": "Giới thiệu GPU offload"
-  },
-  "modelLoader.gpuOffloadHelp": {
-    "defaultMessage": "Phần của mô hình chạy trên GPU. 1 hoặc max đặt toàn bộ lên GPU: nhanh nhất nhưng cần nhiều VRAM nhất. 0 hoặc off giữ toàn bộ trên CPU. Nói đại khái, hãy chia VRAM trống cho dung lượng bộ nhớ mô hình cần ở độ dài ngữ cảnh của bạn. Hạ giá trị nếu tải thất bại hoặc hết VRAM. Tự động sẽ tính giúp bạn."
-  },
-  "modelLoader.load": {
-    "defaultMessage": "Tải"
-  },
-  "modelLoader.loadedNow": {
-    "defaultMessage": "Đã tải: {name} ({context} token)"
-  },
-  "modelLoader.loading": {
-    "defaultMessage": "Đang tải…"
-  },
-  "modelLoader.model": {
-    "defaultMessage": "Mô hình"
-  },
-  "modelLoader.none": {
-    "defaultMessage": "Chưa tải mô hình"
-  },
-  "modelLoader.nothingLoaded": {
-    "defaultMessage": "Chưa có mô hình nào được tải."
-  },
-  "modelLoader.title": {
-    "defaultMessage": "Mô hình cục bộ"
-  },
-  "modelLoader.unavailable": {
-    "defaultMessage": "Không tìm thấy LM Studio. Hãy cài đặt và chạy một lần."
-  },
-  "modelLoader.unload": {
-    "defaultMessage": "Gỡ tất cả"
-  },
-  "modelLoader.unloading": {
-    "defaultMessage": "Đang gỡ…"
-  },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Bạn có muốn chia sẻ dữ liệu sử dụng ẩn danh để giúp cải thiện goose không? Chúng tôi không bao giờ thu thập các cuộc trò chuyện, mã hoặc dữ liệu cá nhân của bạn."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Giúp cải thiện goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Tìm hiểu thêm"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Có, chia sẻ dữ liệu sử dụng ẩn danh"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "Không, cảm ơn"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Lỗi cấu hình"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Kiểm soát cách dữ liệu của bạn được sử dụng"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Tìm hiểu thêm"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Không thể tải cài đặt đo từ xa."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Quyền riêng tư"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Giúp cải thiện goose bằng cách chia sẻ số liệu thống kê sử dụng ẩn danh."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Dữ liệu sử dụng ẩn danh"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Không thể cập nhật cài đặt đo từ xa."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -4607,65 +4787,8 @@
   "toolConfirmation.allowToolCallWithName": {
     "defaultMessage": "Cho phép {toolName}?"
   },
-  "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose muốn gọi {toolName}. Cho phép?"
-  },
-  "updateSection.autoDownload": {
-    "defaultMessage": "Goose sẽ tải bản cập nhật ở chế độ nền và cài đặt vào lần tiếp theo khi bạn thoát hoặc khởi động lại."
-  },
-  "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "Tải xuống tự động đã bị tắt thông qua biến môi trường GOOSE_DISABLE_AUTO_DOWNLOAD."
-  },
-  "updateSection.autoDownloadDisabledNote": {
-    "defaultMessage": "Tải xuống tự động đã bị tắt. Nhấp vào \"Tải ngay\" để tải xuống theo cách thủ công."
-  },
-  "updateSection.checkForUpdates": {
-    "defaultMessage": "Kiểm tra bản cập nhật"
-  },
-  "updateSection.checking": {
-    "defaultMessage": "Đang kiểm tra bản cập nhật..."
-  },
-  "updateSection.currentVersion": {
-    "defaultMessage": "Phiên bản hiện tại"
-  },
-  "updateSection.disableAutoDownload": {
-    "defaultMessage": "Tắt tải xuống cập nhật tự động"
-  },
-  "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Khi được bật, Goose sẽ thông báo cho bạn về các phiên bản mới nhưng sẽ không tự động tải xuống."
-  },
-  "updateSection.downloadNow": {
-    "defaultMessage": "Tải ngay"
-  },
-  "updateSection.downloadReady": {
-    "defaultMessage": "Bản cập nhật đã được tải về và sẵn sàng cài đặt!"
-  },
-  "updateSection.downloadingProgress": {
-    "defaultMessage": "Đang tải bản cập nhật... {percent}%"
-  },
-  "updateSection.downloadingUpdate": {
-    "defaultMessage": "Đang tải bản cập nhật..."
-  },
-  "updateSection.installAndRestart": {
-    "defaultMessage": "Cài đặt & khởi động lại"
-  },
-  "updateSection.latestVersion": {
-    "defaultMessage": "Bạn đang chạy phiên bản mới nhất!"
-  },
-  "updateSection.loading": {
-    "defaultMessage": "Đang tải..."
-  },
-  "updateSection.upToDate": {
-    "defaultMessage": "(đã cập nhật)"
-  },
-  "updateSection.updateAvailable": {
-    "defaultMessage": "Có bản cập nhật!"
-  },
-  "updateSection.versionAvailable": {
-    "defaultMessage": "→ {version} có sẵn"
-  },
-  "updateSection.versionIsAvailable": {
-    "defaultMessage": "Đã có phiên bản {version}"
+  "toolConfirmation.orionWouldLikeToCallWithName": {
+    "defaultMessage": "Orion muốn gọi {toolName}. Cho phép?"
   },
   "userMessage.cancel": {
     "defaultMessage": "Hủy"
@@ -4717,200 +4840,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "Xóa hình ảnh khỏi tin nhắn"
-  },
-  "modelsBottomBar.recentModels": {
-    "defaultMessage": "Gần đây"
-  },
-  "providerConfigurationModal.chooseModel": {
-    "defaultMessage": "Chọn mô hình"
-  },
-  "providerCard.deprecatedReplacement": {
-    "defaultMessage": "Không còn được dùng — hãy sử dụng {replacement}."
-  },
-  "acpReadinessPanel.adapterFound": {
-    "defaultMessage": "Đã tìm thấy bộ điều hợp ACP"
-  },
-  "acpReadinessPanel.adapterNotFound": {
-    "defaultMessage": "Không tìm thấy bộ điều hợp ACP"
-  },
-  "acpReadinessPanel.authenticationHelp": {
-    "defaultMessage": "Đăng nhập qua CLI của nhà cung cấp, sau đó kiểm tra lại."
-  },
-  "acpReadinessPanel.checkAgain": {
-    "defaultMessage": "Kiểm tra lại"
-  },
-  "acpReadinessPanel.checking": {
-    "defaultMessage": "Đang kiểm tra..."
-  },
-  "acpReadinessPanel.connected": {
-    "defaultMessage": "Kết nối thành công"
-  },
-  "acpReadinessPanel.connectionNotChecked": {
-    "defaultMessage": "Hãy kiểm tra kết nối tài khoản trước khi tiếp tục."
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "và nhập:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Sao chép"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Truy cập"
-  },
-  "providerConfigurationModal.deviceCodeAndEnter": {
-    "defaultMessage": "và nhập:"
-  },
-  "providerConfigurationModal.deviceCodeCopy": {
-    "defaultMessage": "Sao chép"
-  },
-  "providerConfigurationModal.deviceCodeVisit": {
-    "defaultMessage": "Truy cập"
-  },
-  "contextWindowIndicator.open": {
-    "defaultMessage": "Đã dùng {used} trong {limit} token. Xem nội dung cửa sổ ngữ cảnh"
-  },
-  "contextXray.compactNow": {
-    "defaultMessage": "Nén ngay"
-  },
-  "contextXray.free": {
-    "defaultMessage": "Còn trống"
-  },
-  "contextXray.loadError": {
-    "defaultMessage": "Không thể tải báo cáo ngữ cảnh."
-  },
-  "contextXray.modelSummary": {
-    "defaultMessage": "{model} · cửa sổ ngữ cảnh {limit} token"
-  },
-  "contextXray.refresh": {
-    "defaultMessage": "Làm mới"
-  },
-  "contextXray.retry": {
-    "defaultMessage": "Thử lại"
-  },
-  "contextXray.title": {
-    "defaultMessage": "Cửa sổ ngữ cảnh"
-  },
-  "contextXray.tokenizerNote": {
-    "defaultMessage": "Số token được ước tính bằng tokenizer o200k."
-  },
-  "contextXray.usage": {
-    "defaultMessage": "trong {limit} token · {percent} cửa sổ ngữ cảnh"
-  },
-  "contextXray.category.additionalInstructions": {
-    "defaultMessage": "Hướng dẫn & gợi ý"
-  },
-  "contextXray.category.compactionSummary": {
-    "defaultMessage": "Tóm tắt nén"
-  },
-  "contextXray.category.extensionInstructions": {
-    "defaultMessage": "Hướng dẫn của tiện ích mở rộng"
-  },
-  "contextXray.category.messages": {
-    "defaultMessage": "Cuộc trò chuyện"
-  },
-  "contextXray.category.systemPrompt": {
-    "defaultMessage": "Prompt hệ thống"
-  },
-  "contextXray.category.toolDefinitions": {
-    "defaultMessage": "Định nghĩa công cụ"
-  },
-  "contextXray.category.turnContext": {
-    "defaultMessage": "Ngữ cảnh lượt"
-  },
-  "settings.agentLoop.operations.auto.placeholder": {
-    "defaultMessage": "Tự động"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
-    "defaultMessage": "Đã cấu hình"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.label": {
-    "defaultMessage": "Khóa API TypeSafe"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
-    "defaultMessage": "Nhập khóa API"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
-    "defaultMessage": "Xóa khóa"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.save": {
-    "defaultMessage": "Lưu khóa"
-  },
-  "settings.agentLoop.operations.autoEffort.description": {
-    "defaultMessage": "Sử dụng Jev để chọn mức suy luận cho từng yêu cầu. Nội dung được gửi đến TypeSafe AI; lệnh gạch chéo kỹ năng và công thức bao gồm hướng dẫn cục bộ đã mở rộng."
-  },
-  "settings.agentLoop.operations.autoEffort.title": {
-    "defaultMessage": "Mức suy luận tự động"
-  },
-  "settings.agentLoop.operations.blockLimit.label": {
-    "defaultMessage": "Giới hạn chặn"
-  },
-  "settings.agentLoop.operations.contextCompaction.description": {
-    "defaultMessage": "Tóm tắt lịch sử cuộc trò chuyện trước khi cửa sổ ngữ cảnh đầy."
-  },
-  "settings.agentLoop.operations.contextCompaction.title": {
-    "defaultMessage": "Nén ngữ cảnh"
-  },
-  "settings.agentLoop.operations.cutoff.label": {
-    "defaultMessage": "Ngưỡng cắt"
-  },
-  "settings.agentLoop.operations.enable": {
-    "defaultMessage": "Bật {operation}"
-  },
-  "settings.agentLoop.operations.failureTimeout.label": {
-    "defaultMessage": "Thời gian chờ khi lỗi"
-  },
-  "settings.agentLoop.operations.heading": {
-    "defaultMessage": "Thao tác có thể cấu hình"
-  },
-  "settings.agentLoop.operations.maxTurns.description": {
-    "defaultMessage": "Dừng công việc tự động và hỏi người dùng trước khi tiếp tục."
-  },
-  "settings.agentLoop.operations.maxTurns.title": {
-    "defaultMessage": "Số lượt tối đa"
-  },
-  "settings.agentLoop.operations.recipeRetry.description": {
-    "defaultMessage": "Chạy lại kiểm tra công thức khi kiểm tra thành công đã cấu hình thất bại."
-  },
-  "settings.agentLoop.operations.recipeRetry.title": {
-    "defaultMessage": "Thử lại công thức"
-  },
-  "settings.agentLoop.operations.retryTimeout.label": {
-    "defaultMessage": "Thời gian chờ thử lại"
-  },
-  "settings.agentLoop.operations.slashCommands.description": {
-    "defaultMessage": "Nhận diện các lệnh như /compact, /skills và phím tắt công thức."
-  },
-  "settings.agentLoop.operations.slashCommands.title": {
-    "defaultMessage": "Lệnh gạch chéo"
-  },
-  "settings.agentLoop.operations.stopHooks.description": {
-    "defaultMessage": "Cho phép hook chặn hoàn tất đồng thời ngăn chu kỳ dừng vô hạn."
-  },
-  "settings.agentLoop.operations.stopHooks.title": {
-    "defaultMessage": "Hook dừng"
-  },
-  "settings.agentLoop.operations.threshold.label": {
-    "defaultMessage": "Ngưỡng %"
-  },
-  "settings.agentLoop.operations.tokenLimit.label": {
-    "defaultMessage": "Giới hạn token"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "Tóm tắt các yêu cầu và phản hồi công cụ cũ để tiết kiệm ngữ cảnh. Ngưỡng cắt được đặt tự động khi để trống."
-  },
-  "settings.agentLoop.operations.toolPairCompaction.title": {
-    "defaultMessage": "Nén cặp công cụ"
-  },
-  "settings.agentLoop.operations.turns.label": {
-    "defaultMessage": "Lượt"
-  },
-  "settings.agentLoop.title": {
-    "defaultMessage": "Vòng lặp tác nhân"
-  },
-  "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} giữ lịch sử hội thoại riêng và chỉ nhận lời nhắc mới nhất từ goose, nên không có yêu cầu nào để phân tích."
-  },
-  "contextXray.autoCompactionPending": {
-    "defaultMessage": "Đã vượt ngưỡng nén tự động: hội thoại sẽ được nén trước khi gửi yêu cầu tiếp theo."
   }
 }

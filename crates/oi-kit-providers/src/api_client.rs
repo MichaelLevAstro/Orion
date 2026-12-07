@@ -414,7 +414,7 @@ impl ApiClient {
         Ok(client_builder)
     }
 
-    /// Reject custom TLS settings when goose is compiled without a TLS backend.
+    /// Reject custom TLS settings when orion is compiled without a TLS backend.
     #[cfg(not(any(feature = "rustls-tls", feature = "native-tls")))]
     fn configure_tls(
         client_builder: reqwest::ClientBuilder,
@@ -570,10 +570,24 @@ impl<'a> ApiRequestBuilder<'a> {
     }
 
     async fn send_bounded(&self, request: reqwest::RequestBuilder) -> Result<Response> {
-        if self.streaming {
-            Ok(crate::http_status::send_bounded(request, self.client.timeout).await?)
+        let (client, request) = request.build_split();
+        let request = request?;
+        let log_id = crate::netlog::begin(&request);
+        let request = reqwest::RequestBuilder::from_parts(client, request);
+
+        let sent: Result<Response> = if self.streaming {
+            crate::http_status::send_bounded(request, self.client.timeout)
+                .await
+                .map_err(Into::into)
         } else {
-            Ok(request.send().await?)
+            request.send().await.map_err(Into::into)
+        };
+        match sent {
+            Ok(response) => Ok(crate::netlog::tap(log_id, response)),
+            Err(error) => {
+                crate::netlog::fail(log_id, &error.to_string());
+                Err(error)
+            }
         }
     }
 
@@ -584,7 +598,7 @@ impl<'a> ApiRequestBuilder<'a> {
 
     pub async fn multipart_post(self, form: reqwest::multipart::Form) -> Result<Response> {
         let request = self.send_request(|url, client| client.post(url)).await?;
-        Ok(request.multipart(form).send().await?)
+        self.send_bounded(request.multipart(form)).await
     }
 
     pub async fn api_get(self) -> Result<ApiResponse> {

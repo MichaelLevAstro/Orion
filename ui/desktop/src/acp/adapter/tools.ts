@@ -4,7 +4,7 @@ import type {
   ToolCallUpdate,
 } from '@agentclientprotocol/sdk/unstable';
 import type { Message } from '../../types/message';
-import type { ContentBlock as GooseContentBlock } from '../../types/message';
+import type { ContentBlock as OrionContentBlock } from '../../types/message';
 import { findMessageForChunk } from './messages';
 import { toolNotificationChange } from './toolNotifications';
 import {
@@ -12,8 +12,8 @@ import {
   type AdapterState,
   applyInferenceMeta,
   DEFAULT_VISIBLE_MESSAGE_METADATA,
-  type GooseMessageMeta,
-  getGooseMessageMeta,
+  type OrionMessageMeta,
+  getOrionMessageMeta,
   isRecord,
   messagesChange,
   rawInputToArguments,
@@ -25,9 +25,9 @@ import {
 export function applyToolCall(state: AdapterState, update: ToolCall): AcpChatStateChange[] {
   updateToolCallState(state, update);
 
-  const gooseMeta = getGooseMessageMeta(update);
-  const message = getOrCreateAssistantMessageForUpdate(state, gooseMeta);
-  applyInferenceMeta(message, gooseMeta);
+  const orionMeta = getOrionMessageMeta(update);
+  const message = getOrCreateAssistantMessageForUpdate(state, orionMeta);
+  applyInferenceMeta(message, orionMeta);
 
   if (
     message.content.some(
@@ -74,8 +74,8 @@ export function applyToolCallUpdate(
     return messagesChange(state);
   }
 
-  const gooseMeta = getGooseMessageMeta(update);
-  const message = getOrCreateToolResponseMessageForUpdate(state, gooseMeta);
+  const orionMeta = getOrionMessageMeta(update);
+  const message = getOrCreateToolResponseMessageForUpdate(state, orionMeta);
   const identity = toolIdentity(update);
   const metadata = toolResponseMetadata(toolCallState, identity);
 
@@ -116,24 +116,24 @@ function mergeToolCallState(
 
 function getOrCreateAssistantMessageForUpdate(
   state: AdapterState,
-  gooseMeta: GooseMessageMeta
+  orionMeta: OrionMessageMeta
 ): Message {
-  const existing = findMessageForChunk(state, 'assistant', gooseMeta.messageId, gooseMeta.created);
+  const existing = findMessageForChunk(state, 'assistant', orionMeta.messageId, orionMeta.created);
   if (existing) {
-    if (gooseMeta.operationLogs) {
-      existing.metadata.operationLogs = gooseMeta.operationLogs;
+    if (orionMeta.operationLogs) {
+      existing.metadata.operationLogs = orionMeta.operationLogs;
     }
     return existing;
   }
 
   const message: Message = {
-    ...(gooseMeta.messageId ? { id: gooseMeta.messageId } : {}),
+    ...(orionMeta.messageId ? { id: orionMeta.messageId } : {}),
     role: 'assistant',
-    created: gooseMeta.created ?? Math.floor(Date.now() / 1000),
+    created: orionMeta.created ?? Math.floor(Date.now() / 1000),
     content: [],
     metadata: {
       ...DEFAULT_VISIBLE_MESSAGE_METADATA,
-      ...(gooseMeta.operationLogs ? { operationLogs: gooseMeta.operationLogs } : {}),
+      ...(orionMeta.operationLogs ? { operationLogs: orionMeta.operationLogs } : {}),
     },
   };
   state.messages.push(message);
@@ -142,11 +142,11 @@ function getOrCreateAssistantMessageForUpdate(
 
 function getOrCreateToolResponseMessageForUpdate(
   state: AdapterState,
-  gooseMeta: GooseMessageMeta
+  orionMeta: OrionMessageMeta
 ): Message {
-  if (gooseMeta.messageId) {
+  if (orionMeta.messageId) {
     const existing = state.messages.find(
-      (message) => message.id === gooseMeta.messageId && message.role === 'user'
+      (message) => message.id === orionMeta.messageId && message.role === 'user'
     );
     if (existing) {
       return existing;
@@ -154,9 +154,9 @@ function getOrCreateToolResponseMessageForUpdate(
   }
 
   const message: Message = {
-    ...(gooseMeta.messageId ? { id: gooseMeta.messageId } : {}),
+    ...(orionMeta.messageId ? { id: orionMeta.messageId } : {}),
     role: 'user',
-    created: gooseMeta.created ?? Math.floor(Date.now() / 1000),
+    created: orionMeta.created ?? Math.floor(Date.now() / 1000),
     content: [],
     metadata: { ...DEFAULT_VISIBLE_MESSAGE_METADATA },
   };
@@ -244,8 +244,8 @@ function toolResultValue(
   return toolResult;
 }
 
-function toolResultContent(update: ToolCallUpdate): GooseContentBlock[] {
-  const content: GooseContentBlock[] = [];
+function toolResultContent(update: ToolCallUpdate): OrionContentBlock[] {
+  const content: OrionContentBlock[] = [];
 
   for (const item of update.content ?? []) {
     if (item.type !== 'content') {
@@ -271,7 +271,7 @@ function toolResultContent(update: ToolCallUpdate): GooseContentBlock[] {
 
 function apiContentBlockFromAcpContentBlock(
   content: AcpContentBlock
-): GooseContentBlock | undefined {
+): OrionContentBlock | undefined {
   switch (content.type) {
     case 'text':
       return {
@@ -316,7 +316,7 @@ function apiContentBlockFromAcpContentBlock(
 
 function apiResourceContentsFromAcpResource(
   resource: Extract<AcpContentBlock, { type: 'resource' }>['resource']
-): Extract<GooseContentBlock, { type: 'resource' }>['resource'] {
+): Extract<OrionContentBlock, { type: 'resource' }>['resource'] {
   if ('text' in resource) {
     return {
       uri: resource.uri,
@@ -345,7 +345,7 @@ interface DesktopToolResultMeta extends Record<string, unknown> {
 }
 
 type ToolResultValue = {
-  content: GooseContentBlock[];
+  content: OrionContentBlock[];
   structuredContent?: unknown;
   isError: boolean;
   _meta?: DesktopToolResultMeta;
@@ -356,24 +356,24 @@ function toolResultMetadata(update: ToolCallUpdate): DesktopToolResultMeta | und
     return undefined;
   }
 
-  const goose = update._meta.goose;
-  if (!isRecord(goose)) {
+  const orion = update._meta.orion;
+  if (!isRecord(orion)) {
     return undefined;
   }
 
   const meta: DesktopToolResultMeta = {};
-  if (typeof goose.subagentSessionId === 'string') {
-    meta.subagent_session_id = goose.subagentSessionId;
+  if (typeof orion.subagentSessionId === 'string') {
+    meta.subagent_session_id = orion.subagentSessionId;
   }
 
-  if (isRecord(goose.mcpApp) && typeof goose.mcpApp.resourceUri === 'string') {
-    meta.ui = { resourceUri: goose.mcpApp.resourceUri };
+  if (isRecord(orion.mcpApp) && typeof orion.mcpApp.resourceUri === 'string') {
+    meta.ui = { resourceUri: orion.mcpApp.resourceUri };
     meta.extensionName =
-      typeof goose.mcpApp.extensionName === 'string' ? goose.mcpApp.extensionName : undefined;
-    meta.toolName = typeof goose.mcpApp.toolName === 'string' ? goose.mcpApp.toolName : undefined;
+      typeof orion.mcpApp.extensionName === 'string' ? orion.mcpApp.extensionName : undefined;
+    meta.toolName = typeof orion.mcpApp.toolName === 'string' ? orion.mcpApp.toolName : undefined;
     meta.toolNameIsActual =
-      typeof goose.mcpApp.toolNameIsActual === 'boolean'
-        ? goose.mcpApp.toolNameIsActual
+      typeof orion.mcpApp.toolNameIsActual === 'boolean'
+        ? orion.mcpApp.toolNameIsActual
         : undefined;
   }
 

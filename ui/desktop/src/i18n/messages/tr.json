@@ -1,4 +1,25 @@
 {
+  "acpReadinessPanel.adapterFound": {
+    "defaultMessage": "ACP bağdaştırıcısı bulundu"
+  },
+  "acpReadinessPanel.adapterNotFound": {
+    "defaultMessage": "ACP bağdaştırıcısı bulunamadı"
+  },
+  "acpReadinessPanel.authenticationHelp": {
+    "defaultMessage": "Sağlayıcı CLI üzerinden oturum açın, ardından tekrar kontrol edin."
+  },
+  "acpReadinessPanel.checkAgain": {
+    "defaultMessage": "Tekrar kontrol et"
+  },
+  "acpReadinessPanel.checking": {
+    "defaultMessage": "Kontrol ediliyor..."
+  },
+  "acpReadinessPanel.connected": {
+    "defaultMessage": "Başarıyla bağlanıldı"
+  },
+  "acpReadinessPanel.connectionNotChecked": {
+    "defaultMessage": "Devam etmeden önce hesap bağlantınızı kontrol edin."
+  },
   "announcementModal.gotIt": {
     "defaultMessage": "Anladım!"
   },
@@ -18,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "MCP sunucularınızdaki uygulamalar ve goose tarafından oluşturulan Uygulamalar. Sohbet arayüzü aracılığıyla yeni uygulamalar oluşturmasını isteyebilirsiniz; bunlar burada görünecektir."
+    "defaultMessage": "MCP sunucularınızdaki uygulamalar ve orion tarafından oluşturulan Uygulamalar. Sohbet arayüzü aracılığıyla yeni uygulamalar oluşturmasını isteyebilirsiniz; bunlar burada görünecektir."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Uygulamalar yüklenirken hata oluştu: {error}"
@@ -36,7 +57,7 @@
     "defaultMessage": "Uygulamalar yükleniyor..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Bir sohbet açın ve istediğiniz uygulamayı goose'a sorun. Sizin için bir uygulama oluşturabilir ve bu uygulama burada görünür. Birisi bir uygulama paylaştıysa yukarıdaki düğmeyi kullanarak içe aktarabilirsiniz."
+    "defaultMessage": "Bir sohbet açın ve istediğiniz uygulamayı orion'a sorun. Sizin için bir uygulama oluşturabilir ve bu uygulama burada görünür. Birisi bir uygulama paylaştıysa yukarıdaki düğmeyi kullanarak içe aktarabilirsiniz."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Kullanılabilir uygulama yok"
@@ -75,7 +96,7 @@
     "defaultMessage": "Kimlik bilgisi silindi"
   },
   "authSettings.description": {
-    "defaultMessage": "goose tarafından yerel olarak saklanan sağlayıcı kimlik bilgilerini yönetin."
+    "defaultMessage": "orion tarafından yerel olarak saklanan sağlayıcı kimlik bilgilerini yönetin."
   },
   "authSettings.empty": {
     "defaultMessage": "Yerel olarak saklanan sağlayıcı kimlik bilgisi bulunamadı."
@@ -162,10 +183,10 @@
     "defaultMessage": "Başlat"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Goose'yi tekrar odağa almak için buraya tıklayın."
+    "defaultMessage": "Orion'yi tekrar odağa almak için buraya tıklayın."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose görevi tamamladı."
+    "defaultMessage": "Orion görevi tamamladı."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Dikte Hatası"
@@ -213,13 +234,13 @@
     "defaultMessage": "Resimlerin kaydedilmesi bekleniyor..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Goose'nin araçlar ve uzantılarla nasıl etkileşimde bulunacağını yapılandırın"
+    "defaultMessage": "Orion'nin araçlar ve uzantılarla nasıl etkileşimde bulunacağını yapılandırın"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Mod"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Goose'nin yanıtlarını nasıl biçimlendireceğini ve stillendireceğini seçin"
+    "defaultMessage": "Orion'nin yanıtlarını nasıl biçimlendireceğini ve stillendireceğini seçin"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Yanıt Stilleri"
@@ -240,10 +261,10 @@
     "defaultMessage": "Yapılandırma Düzenleyici"
   },
   "configSettings.description": {
-    "defaultMessage": "goose yapılandırma ayarlarınızı düzenleyin"
+    "defaultMessage": "orion yapılandırma ayarlarınızı düzenleyin"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "goose yapılandırma ayarlarınızı düzenleyin ({provider} için geçerli ayarlar)"
+    "defaultMessage": "orion yapılandırma ayarlarınızı düzenleyin ({provider} için geçerli ayarlar)"
   },
   "configSettings.done": {
     "defaultMessage": "Bitti"
@@ -308,6 +329,63 @@
   "confirmationModal.processing": {
     "defaultMessage": "İşleniyor..."
   },
+  "contextWindowIndicator.open": {
+    "defaultMessage": "{limit} jetonun {used} kadarı kullanıldı. Bağlam penceresindekileri göster"
+  },
+  "contextXray.autoCompactionPending": {
+    "defaultMessage": "Otomatik sıkıştırma eşiği aşıldı: bir sonraki istek gönderilmeden önce konuşma sıkıştırılır."
+  },
+  "contextXray.category.additionalInstructions": {
+    "defaultMessage": "Talimatlar ve ipuçları"
+  },
+  "contextXray.category.compactionSummary": {
+    "defaultMessage": "Sıkıştırma özeti"
+  },
+  "contextXray.category.extensionInstructions": {
+    "defaultMessage": "Uzantı talimatları"
+  },
+  "contextXray.category.messages": {
+    "defaultMessage": "Sohbet"
+  },
+  "contextXray.category.systemPrompt": {
+    "defaultMessage": "Sistem istemi"
+  },
+  "contextXray.category.toolDefinitions": {
+    "defaultMessage": "Araç tanımları"
+  },
+  "contextXray.category.turnContext": {
+    "defaultMessage": "Tur bağlamı"
+  },
+  "contextXray.compactNow": {
+    "defaultMessage": "Şimdi sıkıştır"
+  },
+  "contextXray.free": {
+    "defaultMessage": "Boş"
+  },
+  "contextXray.loadError": {
+    "defaultMessage": "Bağlam raporu yüklenemedi."
+  },
+  "contextXray.modelSummary": {
+    "defaultMessage": "{model} · {limit} jetonluk bağlam penceresi"
+  },
+  "contextXray.providerManagesContext": {
+    "defaultMessage": "{provider} kendi konuşma geçmişini tutar ve orion'dan yalnızca en son istemi alır; bu nedenle ayrıştırılacak bir istek yok."
+  },
+  "contextXray.refresh": {
+    "defaultMessage": "Yenile"
+  },
+  "contextXray.retry": {
+    "defaultMessage": "Yeniden dene"
+  },
+  "contextXray.title": {
+    "defaultMessage": "Bağlam penceresi"
+  },
+  "contextXray.tokenizerNote": {
+    "defaultMessage": "Jeton sayıları o200k belirteçleyicisiyle tahmin edilir."
+  },
+  "contextXray.usage": {
+    "defaultMessage": "/ {limit} jeton · bağlam penceresinin {percent} kadarı"
+  },
   "conversationLimitsDropdown.conversationLimits": {
     "defaultMessage": "Konuşma Sınırları"
   },
@@ -315,7 +393,7 @@
     "defaultMessage": "Maksimum Dönüş"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Goose kullanıcı girişi istemeden önce maksimum aracı dönüşü"
+    "defaultMessage": "Orion kullanıcı girişi istemeden önce maksimum aracı dönüşü"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "{model} için maliyet verileri mevcut değil ({inputTokens} girişi, {outputTokens} çıkış jetonları)"
@@ -771,7 +849,7 @@
     "defaultMessage": "{name} ayarlarını düzenleyin"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "goose'yi kullanmaya başlayın!"
+    "defaultMessage": "orion'yi kullanmaya başlayın!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API Ana Bilgisayar"
@@ -911,11 +989,11 @@
   "dirSwitcher.enterPath": {
     "defaultMessage": "Enter path"
   },
-  "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
-  },
   "dirSwitcher.enterPathInvalid": {
     "defaultMessage": "Working directory must be an absolute path"
+  },
+  "dirSwitcher.enterPathPlaceholder": {
+    "defaultMessage": "Enter an absolute path (e.g. /home/orion/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "Çalışma dizini güncellenemedi"
@@ -931,30 +1009,6 @@
   },
   "dirSwitcher.recentDirectories": {
     "defaultMessage": "Son dizinler"
-  },
-  "finalOutputLine.notCollected": {
-    "defaultMessage": "Yapılandırılmış sonuç toplanmadı"
-  },
-  "finalOutputLine.rejected": {
-    "defaultMessage": "Yapılandırılmış sonuç reddedildi"
-  },
-  "finalOutputLine.returned": {
-    "defaultMessage": "Yapılandırılmış sonuç döndürüldü"
-  },
-  "finalOutputLine.returning": {
-    "defaultMessage": "Yapılandırılmış sonuç döndürülüyor…"
-  },
-  "gitBranchIndicator.failedToSwitch": {
-    "defaultMessage": "{branch} dalına geçilemedi"
-  },
-  "gitBranchIndicator.noBranchesFound": {
-    "defaultMessage": "Dal bulunamadı"
-  },
-  "gitBranchIndicator.searchBranches": {
-    "defaultMessage": "Dal ara…"
-  },
-  "gitBranchIndicator.uncommittedChanges": {
-    "defaultMessage": "Commit edilmemiş değişiklikleriniz olabilir."
   },
   "elicitationRequest.accept": {
     "defaultMessage": "Kabul et"
@@ -1014,7 +1068,7 @@
     "defaultMessage": "Bir hata oluştu."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Goose v{version}'de bir hata oluştu."
+    "defaultMessage": "Orion v{version}'de bir hata oluştu."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Korna!"
@@ -1098,7 +1152,7 @@
     "defaultMessage": "tamam"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the GOOSE_ALLOWLIST configuration."
+    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the ORION_ALLOWLIST configuration."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extension Policy Unavailable"
@@ -1203,7 +1257,7 @@
     "defaultMessage": "Burada etkinleştirilen uzantılar, yeni sohbetler için varsayılan olarak kullanılır. Ayrıca sohbet sırasında etkin uzantıları da değiştirebilirsiniz."
   },
   "extensionsView.description": {
-    "defaultMessage": "Bu uzantılar Model Bağlam Protokolünü (MCP) kullanır. Üç ana bileşeni kullanarak Goose'nin yeteneklerini genişletebilirler: İstemler, Kaynaklar ve Araçlar. Aramak için {searchShortcut}."
+    "defaultMessage": "Bu uzantılar Model Bağlam Protokolünü (MCP) kullanır. Üç ana bileşeni kullanarak Orion'nin yeteneklerini genişletebilirler: İstemler, Kaynaklar ve Araçlar. Aramak için {searchShortcut}."
   },
   "extensionsView.heading": {
     "defaultMessage": "Uzantılar"
@@ -1221,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:... veya sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Varsayılan olarak goose sizin için bir sunucu başlatır; harici bir goose sunucusuna bağlanmak için bunu kullanın"
+    "defaultMessage": "Varsayılan olarak orion sizin için bir sunucu başlatır; harici bir orion sunucusuna bağlanmak için bunu kullanın"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Değişikliklerin etkili olması için Goose'nin yeniden başlatılması gerekir. Yeni sohbet pencereleri harici sunucuya bağlanacaktır."
+    "defaultMessage": "Değişikliklerin etkili olması için Orion'nin yeniden başlatılması gerekir. Yeni sohbet pencereleri harici sunucuya bağlanacaktır."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Gizli Anahtar"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "Goose sunucusunda yapılandırılan gizli anahtar (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "Orion sunucusunda yapılandırılan gizli anahtar (ORION_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Sunucunun gizli anahtarını girin"
@@ -1242,10 +1296,10 @@
     "defaultMessage": "Sunucu URL'si"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Orion checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Goose Sunucu"
+    "defaultMessage": "Orion Sunucu"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1260,7 +1314,7 @@
     "defaultMessage": "Harici sunucu kullan"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Başka bir yerde çalışan bir goose sunucusuna bağlanın (uygulamanın yeniden başlatılmasını gerektirir)"
+    "defaultMessage": "Başka bir yerde çalışan bir orion sunucusuna bağlanın (uygulamanın yeniden başlatılmasını gerektirir)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Uzak çalışma dizini (isteğe bağlı)"
@@ -1269,73 +1323,37 @@
     "defaultMessage": "Harici arka uçtaki mutlak yol. Yerel çalışma dizinini göndermek için boş bırakın."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/orion/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "Harici bir arka uca bağlıyken yalnızca görseller eklenebilir"
   },
-  "goosehintsModal.close": {
-    "defaultMessage": "Kapat"
+  "finalOutputLine.notCollected": {
+    "defaultMessage": "Yapılandırılmış sonuç toplanmadı"
   },
-  "goosehintsModal.developer": {
-    "defaultMessage": "Geliştirici"
+  "finalOutputLine.rejected": {
+    "defaultMessage": "Yapılandırılmış sonuç reddedildi"
   },
-  "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Goose ile iletişimi geliştirmek için projeniz hakkında ek bağlam sağlayın"
+  "finalOutputLine.returned": {
+    "defaultMessage": "Yapılandırılmış sonuç döndürüldü"
   },
-  "goosehintsModal.dialogTitle": {
-    "defaultMessage": "Proje İpuçlarını Yapılandırma (.goosehints)"
+  "finalOutputLine.returning": {
+    "defaultMessage": "Yapılandırılmış sonuç döndürülüyor…"
   },
-  "goosehintsModal.errorReading": {
-    "defaultMessage": ".goosehints dosyası okunurken hata oluştu: {error}"
+  "gitBranchIndicator.failedToSwitch": {
+    "defaultMessage": "{branch} dalına geçilemedi"
   },
-  "goosehintsModal.failedToAccess": {
-    "defaultMessage": ".goosehints dosyasına erişilemedi"
+  "gitBranchIndicator.noBranchesFound": {
+    "defaultMessage": "Dal bulunamadı"
   },
-  "goosehintsModal.failedToSave": {
-    "defaultMessage": ".goosehints dosyası kaydedilemedi"
+  "gitBranchIndicator.searchBranches": {
+    "defaultMessage": "Dal ara…"
   },
-  "goosehintsModal.fileCreating": {
-    "defaultMessage": "Şu konumda yeni.goosehints dosyası oluşturuluyor: {filePath}"
+  "gitBranchIndicator.uncommittedChanges": {
+    "defaultMessage": "Commit edilmemiş değişiklikleriniz olabilir."
   },
-  "goosehintsModal.fileFound": {
-    "defaultMessage": ".goosehints dosyası şu konumda bulundu: {filePath}"
-  },
-  "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints, projeniz hakkında ek bağlam sağlamak ve Goose ile iletişimi geliştirmek için kullanılan bir metin dosyasıdır."
-  },
-  "goosehintsModal.helpText2": {
-    "defaultMessage": "Lütfen uzantılar sayfasında {bold} uzantısının etkinleştirildiğinden emin olun. Bu uzantı.goosehints'i kullanmak için gereklidir..goosehints güncellemelerinin etkili olması için oturumunuzu yeniden başlatmanız gerekir."
-  },
-  "goosehintsModal.helpText3": {
-    "defaultMessage": "Daha fazla bilgi için {link}'ye bakın."
-  },
-  "goosehintsModal.helpTextLink": {
-    "defaultMessage": ".goosehints'i kullanma"
-  },
-  "goosehintsModal.placeholder": {
-    "defaultMessage": "Proje ipuçlarını buraya girin..."
-  },
-  "goosehintsModal.save": {
-    "defaultMessage": "Kaydet"
-  },
-  "goosehintsModal.savedSuccessfully": {
-    "defaultMessage": "Başarıyla kaydedildi"
-  },
-  "goosehintsModal.saving": {
-    "defaultMessage": "Kaydediliyor..."
-  },
-  "goosehintsSection.configure": {
-    "defaultMessage": "Yapılandır"
-  },
-  "goosehintsSection.description": {
-    "defaultMessage": "Goose'a ek bağlam sağlamak için projenizin.goosehints dosyasını yapılandırın"
-  },
-  "goosehintsSection.title": {
-    "defaultMessage": "Proje İpuçları (.goosehints)"
-  },
-  "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "goose'a sorun"
+  "groupedExtensionLoadingToast.askOrion": {
+    "defaultMessage": "orion'a sorun"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Ayrıntıları daralt"
@@ -1455,7 +1473,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose resmi"
+    "defaultMessage": "orion resmi"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Daraltmak için tıklayın"
@@ -1470,10 +1488,10 @@
     "defaultMessage": "İptal"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "\"goose://recipe?config=\" ile başlayan bir tarif derin bağlantısı yapıştırın"
+    "defaultMessage": "\"orion://recipe?config=\" ile başlayan bir tarif derin bağlantısı yapıştırın"
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "goose://recipe?config=... derin bağlantınızı buraya yapıştırın"
+    "defaultMessage": "orion://recipe?config=... derin bağlantınızı buraya yapıştırın"
   },
   "importRecipeForm.example": {
     "defaultMessage": "örnek"
@@ -1503,7 +1521,7 @@
     "defaultMessage": "Tarif Dosyası"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Tarif dosyalarının içeriğini goose arayüzünüze eklemeden önce incelediğinizden emin olun."
+    "defaultMessage": "Tarif dosyalarının içeriğini orion arayüzünüze eklemeden önce incelediğinizden emin olun."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "YAML veya JSON dosyanız bu yapıyı takip etmelidir. Zorunlu alanlar şunlardır: başlık, açıklama ve talimatlar veya bilgi istemi."
@@ -1614,13 +1632,13 @@
     "defaultMessage": "Uygulama Kısayolları"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Bu kısayollar Goose etkin uygulama olduğunda çalışır"
+    "defaultMessage": "Bu kısayollar Orion etkin uygulama olduğunda çalışır"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Genel Kısayollar"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Bu kısayollar, Goose odaklanmadığında bile sistem genelinde çalışır"
+    "defaultMessage": "Bu kısayollar, Orion odaklanmadığında bile sistem genelinde çalışır"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Arama Kısayolları"
@@ -1662,10 +1680,10 @@
     "defaultMessage": "Öncekini Bul"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Goose penceresini istediğiniz yerden öne getirin"
+    "defaultMessage": "Orion penceresini istediğiniz yerden öne getirin"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Odak Goose Penceresi"
+    "defaultMessage": "Odak Orion Penceresi"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Yükleniyor..."
@@ -1677,7 +1695,7 @@
     "defaultMessage": "Yeni Sohbet"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Yeni bir Goose penceresi aç"
+    "defaultMessage": "Yeni bir Orion penceresi aç"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Yeni Sohbet Penceresi"
@@ -1716,7 +1734,7 @@
     "defaultMessage": "Varsayılanlara Sıfırla"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Uygulama kısayollarında yapılan değişikliklerin (Yeni Sohbet, Ayarlar vb.) etkili olması için Goose'nin yeniden başlatılması gerekir. Genel kısayollar (Odak Penceresi, Hızlı Başlatıcı) hemen çalışır."
+    "defaultMessage": "Uygulama kısayollarında yapılan değişikliklerin (Yeni Sohbet, Ayarlar vb.) etkili olması için Orion'nin yeniden başlatılması gerekir. Genel kısayollar (Odak Penceresi, Hızlı Başlatıcı) hemen çalışır."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Yeniden Başlatma Gerekli"
@@ -1746,7 +1764,7 @@
     "defaultMessage": "Gezinmeyi Değiştir"
   },
   "launcher.placeholder": {
-    "defaultMessage": "goose'a herhangi bir şey sorun..."
+    "defaultMessage": "orion'a herhangi bir şey sorun..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
@@ -1773,31 +1791,31 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Goose ile gerçek zamanlı sesli sohbet edin"
+    "defaultMessage": "Orion ile gerçek zamanlı sesli sohbet edin"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Canlı ses"
   },
-  "loadingGoose.compacting": {
-    "defaultMessage": "goose konuşmayı sıkıştırıyor..."
+  "loadingOrion.compacting": {
+    "defaultMessage": "orion konuşmayı sıkıştırıyor..."
   },
-  "loadingGoose.idle": {
-    "defaultMessage": "goose bunun üzerinde çalışıyor…"
+  "loadingOrion.idle": {
+    "defaultMessage": "orion bunun üzerinde çalışıyor…"
   },
-  "loadingGoose.loadingConversation": {
+  "loadingOrion.loadingConversation": {
     "defaultMessage": "konuşma yükleniyor..."
   },
-  "loadingGoose.restartingAgent": {
+  "loadingOrion.restartingAgent": {
     "defaultMessage": "oturum yeniden başlatılıyor..."
   },
-  "loadingGoose.streaming": {
-    "defaultMessage": "goose bunun üzerinde çalışıyor…"
+  "loadingOrion.streaming": {
+    "defaultMessage": "orion bunun üzerinde çalışıyor…"
   },
-  "loadingGoose.thinking": {
-    "defaultMessage": "goose düşünüyor…"
+  "loadingOrion.thinking": {
+    "defaultMessage": "orion düşünüyor…"
   },
-  "loadingGoose.waiting": {
-    "defaultMessage": "goose bekliyor…"
+  "loadingOrion.waiting": {
+    "defaultMessage": "orion bekliyor…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Bu model silinsin mi? Daha sonra tekrar indirebilirsiniz."
@@ -2009,6 +2027,18 @@
   "messageCopyLink.copy": {
     "defaultMessage": "Kopyala"
   },
+  "messageList.hiddenMessages": {
+    "defaultMessage": "{count, plural, other {# mesaj gizlendi}}"
+  },
+  "messageList.modelChanged": {
+    "defaultMessage": "Model değişti: {previousModel} → {currentModel}"
+  },
+  "messageList.requestedModel": {
+    "defaultMessage": "{model} (istenen)"
+  },
+  "messageList.showAllMessages": {
+    "defaultMessage": "Tümünü göster"
+  },
   "messageQueue.cancel": {
     "defaultMessage": "İptal"
   },
@@ -2179,6 +2209,57 @@
   },
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Sağlayıcı adı araması"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Bağlam uzunluğu (token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "LM Studio içinde modelleri yükleyin veya kaldırın. Kaldırma GPU ve sistem belleğini boşaltır, ancak sürmekte olan yanıtı durdurur."
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Otomatik"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Hesaplanıyor…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "GPU offload hakkında"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Modelin GPU üzerinde çalışan kısmı. 1 veya max her şeyi GPU üzerine koyar: en hızlısıdır ama en çok VRAM gerekir. 0 veya off her şeyi CPU üzerinde tutar. Kabaca, boş VRAM değerini modelin bağlam uzunluğunuzdaki bellek ihtiyacına bölün. Yükleme başarısız olursa veya VRAM biterse değeri düşürün. Otomatik bunu sizin için hesaplar."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Yükle"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Yüklendi: {name} ({context} token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Yükleniyor…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Yüklü model yok"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Yüklü model yok."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Yerel modeller"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio bulunamadı. Kurun ve bir kez çalıştırın."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Tümünü kaldır"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Kaldırılıyor…"
   },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "Sağlayıcıları yapılandırma"
@@ -2354,6 +2435,9 @@
   "modelsBottomBar.localModelSettingsTitle": {
     "defaultMessage": "Yerel Model Ayarları — {modelName}"
   },
+  "modelsBottomBar.recentModels": {
+    "defaultMessage": "Son kullanılan"
+  },
   "modelsBottomBar.resolvedModel": {
     "defaultMessage": "Çözümlenen model"
   },
@@ -2429,11 +2513,83 @@
   "navigationPanel.untitledSession": {
     "defaultMessage": "Başlıksız oturum"
   },
+  "networkDock.hide": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkDock.show": {
+    "defaultMessage": "Show network panel"
+  },
+  "networkPanel.appBadge": {
+    "defaultMessage": "app"
+  },
+  "networkPanel.backendBadge": {
+    "defaultMessage": "backend"
+  },
+  "networkPanel.backendUnavailable": {
+    "defaultMessage": "Backend log unavailable: {error}"
+  },
+  "networkPanel.body": {
+    "defaultMessage": "Body"
+  },
+  "networkPanel.bodyUnavailable": {
+    "defaultMessage": "Response bodies are not visible for app-level requests."
+  },
+  "networkPanel.clear": {
+    "defaultMessage": "Clear log"
+  },
+  "networkPanel.close": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkPanel.empty": {
+    "defaultMessage": "No network calls yet."
+  },
+  "networkPanel.failed": {
+    "defaultMessage": "Failed"
+  },
+  "networkPanel.filterPlaceholder": {
+    "defaultMessage": "Filter by host, path or method"
+  },
+  "networkPanel.headers": {
+    "defaultMessage": "Headers"
+  },
+  "networkPanel.noBody": {
+    "defaultMessage": "No body"
+  },
+  "networkPanel.pause": {
+    "defaultMessage": "Pause updates"
+  },
+  "networkPanel.request": {
+    "defaultMessage": "Request"
+  },
+  "networkPanel.response": {
+    "defaultMessage": "Response"
+  },
+  "networkPanel.resume": {
+    "defaultMessage": "Resume updates"
+  },
+  "networkPanel.showLocal": {
+    "defaultMessage": "Show local traffic"
+  },
+  "networkPanel.streaming": {
+    "defaultMessage": "Streaming…"
+  },
+  "networkPanel.summary": {
+    "defaultMessage": "{calls,plural,one{# call · {failed} failed} other{# calls · {failed} failed}}"
+  },
+  "networkPanel.title": {
+    "defaultMessage": "Network"
+  },
+  "networkPanel.truncated": {
+    "defaultMessage": "Showing the first part of {bytes} total."
+  },
+  "networkPanel.waiting": {
+    "defaultMessage": "Waiting for response…"
+  },
   "onboardingGuard.checkProviderErrorDescription": {
     "defaultMessage": "Sunucu başlatılıyor veya geçici olarak kullanılamıyor olabilir."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Goose sunucusuna bağlanılamıyor"
+    "defaultMessage": "Orion sunucusuna bağlanılamıyor"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Yeniden dene"
@@ -2442,10 +2598,10 @@
     "defaultMessage": "Yerel AI temsilciniz. Başlamak için bir AI model sağlayıcısına bağlanın."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "goose'a hoş geldiniz"
+    "defaultMessage": "orion'a hoş geldiniz"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "goose'yi kullanmaya başlamaya hazırsınız."
+    "defaultMessage": "orion'yi kullanmaya başlamaya hazırsınız."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "{providerName}'ye bağlanıldı"
@@ -2453,20 +2609,68 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "Başlayın"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "Daha fazla bilgi edinin"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "Yerli model hazır"
   },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Anonim kullanım verileri goose'nin iyileştirilmesine yardımcı olur. Konuşmalarınızı, kodlarınızı veya kişisel verilerinizi asla toplamıyoruz."
+  "orionhintsModal.close": {
+    "defaultMessage": "Kapat"
   },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "Gizlilik"
+  "orionhintsModal.developer": {
+    "defaultMessage": "Geliştirici"
   },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "Anonim kullanım verilerini paylaşın"
+  "orionhintsModal.dialogDescription": {
+    "defaultMessage": "Orion ile iletişimi geliştirmek için projeniz hakkında ek bağlam sağlayın"
+  },
+  "orionhintsModal.dialogTitle": {
+    "defaultMessage": "Proje İpuçlarını Yapılandırma (.orionhints)"
+  },
+  "orionhintsModal.errorReading": {
+    "defaultMessage": ".orionhints dosyası okunurken hata oluştu: {error}"
+  },
+  "orionhintsModal.failedToAccess": {
+    "defaultMessage": ".orionhints dosyasına erişilemedi"
+  },
+  "orionhintsModal.failedToSave": {
+    "defaultMessage": ".orionhints dosyası kaydedilemedi"
+  },
+  "orionhintsModal.fileCreating": {
+    "defaultMessage": "Şu konumda yeni.orionhints dosyası oluşturuluyor: {filePath}"
+  },
+  "orionhintsModal.fileFound": {
+    "defaultMessage": ".orionhints dosyası şu konumda bulundu: {filePath}"
+  },
+  "orionhintsModal.helpText1": {
+    "defaultMessage": ".orionhints, projeniz hakkında ek bağlam sağlamak ve Orion ile iletişimi geliştirmek için kullanılan bir metin dosyasıdır."
+  },
+  "orionhintsModal.helpText2": {
+    "defaultMessage": "Lütfen uzantılar sayfasında {bold} uzantısının etkinleştirildiğinden emin olun. Bu uzantı.orionhints'i kullanmak için gereklidir..orionhints güncellemelerinin etkili olması için oturumunuzu yeniden başlatmanız gerekir."
+  },
+  "orionhintsModal.helpText3": {
+    "defaultMessage": "Daha fazla bilgi için {link}'ye bakın."
+  },
+  "orionhintsModal.helpTextLink": {
+    "defaultMessage": ".orionhints'i kullanma"
+  },
+  "orionhintsModal.placeholder": {
+    "defaultMessage": "Proje ipuçlarını buraya girin..."
+  },
+  "orionhintsModal.save": {
+    "defaultMessage": "Kaydet"
+  },
+  "orionhintsModal.savedSuccessfully": {
+    "defaultMessage": "Başarıyla kaydedildi"
+  },
+  "orionhintsModal.saving": {
+    "defaultMessage": "Kaydediliyor..."
+  },
+  "orionhintsSection.configure": {
+    "defaultMessage": "Yapılandır"
+  },
+  "orionhintsSection.description": {
+    "defaultMessage": "Orion'a ek bağlam sağlamak için projenizin.orionhints dosyasını yapılandırın"
+  },
+  "orionhintsSection.title": {
+    "defaultMessage": "Proje İpuçları (.orionhints)"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "Varsayılan Değer"
@@ -2612,48 +2816,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "Yanıtlarınızı yönlendirmeye ve bağlam eklemeye yardımcı olmak için sağlayıcıya iletilecek gizli talimatlar."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Hata türleri (ör. \"rate_limit\", \"auth\" - ayrıntı yok)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Uzantılar ve araç kullanım sayıları (yalnızca adlar)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "İşletim sistemi, sürümü ve mimarisi"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Sağlayıcı ve kullanılan model"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Oturum metrikleri (süre, etkileşim sayısı, belirteç kullanımı)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "goose sürümü ve yükleme yöntemi"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Anonim kullanım verileri, goose'nin nasıl kullanıldığını anlamamıza ve iyileştirilecek alanları belirlememize yardımcı olur."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "Konuşmalarınızı, kodunuzu, araç argümanlarınızı, hata mesajlarınızı veya herhangi bir kişisel verinizi asla toplamıyoruz. Bu ayarı istediğiniz zaman Ayarlar'dan değiştirebilirsiniz."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Gizlilik ayrıntıları"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Ne topluyoruz:"
-  },
-  "messageList.hiddenMessages": {
-    "defaultMessage": "{count, plural, other {# mesaj gizlendi}}"
-  },
-  "messageList.modelChanged": {
-    "defaultMessage": "Model değişti: {previousModel} → {currentModel}"
-  },
-  "messageList.requestedModel": {
-    "defaultMessage": "{model} (istenen)"
-  },
-  "messageList.showAllMessages": {
-    "defaultMessage": "Tümünü göster"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Tüm istemler varsayılanlara sıfırlandı"
   },
@@ -2703,7 +2865,7 @@
     "defaultMessage": "İstem kaydedilemedi"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "goose'nin farklı bağlamlardaki davranışını tanımlayan istemleri özelleştirin. Bu istemler Jinja2 şablon oluşturma sözdizimini kullanır. Yanlış değişiklikler işlevselliği bozabileceğinden şablon değişkenlerini değiştirirken dikkatli olun. Lütfen iyileştirmeleri toplulukla paylaşın."
+    "defaultMessage": "orion'nin farklı bağlamlardaki davranışını tanımlayan istemleri özelleştirin. Bu istemler Jinja2 şablon oluşturma sözdizimini kullanır. Yanlış değişiklikler işlevselliği bozabileceğinden şablon değişkenlerini değiştirirken dikkatli olun. Lütfen iyileştirmeleri toplulukla paylaşın."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "İstemi Düzenleme"
@@ -2731,6 +2893,9 @@
   },
   "promptsSettings.unsavedChanges": {
     "defaultMessage": "Kaydedilmemiş değişiklikleriniz var"
+  },
+  "providerCard.deprecatedReplacement": {
+    "defaultMessage": "Kullanımdan kaldırıldı — bunun yerine {replacement} kullanın."
   },
   "providerCard.unknownProvider": {
     "defaultMessage": "Bilinmeyen Sağlayıcı"
@@ -2780,8 +2945,17 @@
   "providerConfigForm.continue": {
     "defaultMessage": "Devam et"
   },
+  "providerConfigForm.deviceCodeAndEnter": {
+    "defaultMessage": "ve girin:"
+  },
+  "providerConfigForm.deviceCodeCopy": {
+    "defaultMessage": "Kopyala"
+  },
   "providerConfigForm.deviceCodeFlowHint": {
     "defaultMessage": "Bir tarayıcı penceresi açılacak. Doğrulama kodu burada görünecek; oturum açmayı tamamlamak için kodu girin."
+  },
+  "providerConfigForm.deviceCodeVisit": {
+    "defaultMessage": "Ziyaret edin"
   },
   "providerConfigForm.noApiKey": {
     "defaultMessage": "API anahtarınız yok mu?"
@@ -2793,7 +2967,7 @@
     "defaultMessage": "Oturum açılıyor..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Bu sağlayıcının goose'a entegre olması için API anahtarlarınızı ekleyin"
+    "defaultMessage": "Bu sağlayıcının orion'a entegre olması için API anahtarlarınızı ekleyin"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Oturum açma işlemini tamamlamanız için bir tarayıcı penceresi açılacaktır."
@@ -2807,6 +2981,9 @@
   "providerConfigurationModal.checkConfigAgain": {
     "defaultMessage": "Bu sağlayıcıyı kullanmak için yapılandırmanızı tekrar kontrol edin."
   },
+  "providerConfigurationModal.chooseModel": {
+    "defaultMessage": "Modeli seçin"
+  },
   "providerConfigurationModal.close": {
     "defaultMessage": "Kapat"
   },
@@ -2819,8 +2996,17 @@
   "providerConfigurationModal.deleteConfirmation": {
     "defaultMessage": "Bu, mevcut sağlayıcı yapılandırmasını kalıcı olarak silecektir."
   },
+  "providerConfigurationModal.deviceCodeAndEnter": {
+    "defaultMessage": "ve girin:"
+  },
+  "providerConfigurationModal.deviceCodeCopy": {
+    "defaultMessage": "Kopyala"
+  },
   "providerConfigurationModal.deviceCodeFlowHint": {
     "defaultMessage": "Bir tarayıcı penceresi açılacak. Doğrulama kodu burada görünecek; oturum açmayı tamamlamak için kodu girin."
+  },
+  "providerConfigurationModal.deviceCodeVisit": {
+    "defaultMessage": "Ziyaret edin"
   },
   "providerConfigurationModal.errorCheckingConfig": {
     "defaultMessage": "Bu sağlayıcı yapılandırması kontrol edilirken bir hata oluştu."
@@ -2829,7 +3015,7 @@
     "defaultMessage": "Hata"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Bu sağlayıcı goose dışında yapılandırılmıştır. Şu adımları izleyin:"
+    "defaultMessage": "Bu sağlayıcı orion dışında yapılandırılmıştır. Şu adımları izleyin:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Geri Dön"
@@ -2913,7 +3099,7 @@
     "defaultMessage": "Sağlayıcılar yükleniyor..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "goose'yi kullanmaya başlamak için bir yapay zeka modeli sağlayıcısı seçin. Her sağlayıcı tarafından oluşturulan ve yerel olarak şifrelenecek ve saklanacak API anahtarlarını kullanmanız gerekecektir. Sağlayıcınızı istediğiniz zaman ayarlardan değiştirebilirsiniz."
+    "defaultMessage": "orion'yi kullanmaya başlamak için bir yapay zeka modeli sağlayıcısı seçin. Her sağlayıcı tarafından oluşturulan ve yerel olarak şifrelenecek ve saklanacak API anahtarlarını kullanmanız gerekecektir. Sağlayıcınızı istediğiniz zaman ayarlardan değiştirebilirsiniz."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Diğer sağlayıcılar"
@@ -3486,7 +3672,7 @@
     "defaultMessage": "Derin bağlantı"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "goose://tarif bağlantısını buraya yapıştırın..."
+    "defaultMessage": "orion://tarif bağlantısını buraya yapıştırın..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "Programı Düzenle"
@@ -3501,7 +3687,7 @@
     "defaultMessage": "Seçilen dosya okunamadı."
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "Geçersiz derin bağlantı. Lütfen goose://tarif bağlantısını kullanın."
+    "defaultMessage": "Geçersiz derin bağlantı. Lütfen orion://tarif bağlantısını kullanın."
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "Geçersiz dosya türü: Lütfen bir YAML dosyası seçin (.yaml veya.yml)"
@@ -3843,7 +4029,7 @@
     "defaultMessage": "Sohbet geçmişi"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Goose ile geçmiş konuşmalarınızı görüntüleyin ve arayın. Aramak için {shortcut}."
+    "defaultMessage": "Orion ile geçmiş konuşmalarınızı görüntüleyin ve arayın. Aramak için {shortcut}."
   },
   "sessions.close": {
     "defaultMessage": "Kapat"
@@ -3935,8 +4121,98 @@
   "sessions.toast.updated": {
     "defaultMessage": "Oturum açıklaması başarıyla güncellendi"
   },
+  "settings.agentLoop.operations.auto.placeholder": {
+    "defaultMessage": "Otomatik"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
+    "defaultMessage": "Yapılandırıldı"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.label": {
+    "defaultMessage": "TypeSafe API anahtarı"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
+    "defaultMessage": "API anahtarını girin"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
+    "defaultMessage": "Anahtarı kaldır"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.save": {
+    "defaultMessage": "Anahtarı kaydet"
+  },
+  "settings.agentLoop.operations.autoEffort.description": {
+    "defaultMessage": "Her istek için düşünme düzeyini seçmek üzere Jev’i kullanır. İstek metni TypeSafe AI’a gönderilir; beceri ve tarif eğik çizgi komutları genişletilmiş yerel talimatlarını içerir."
+  },
+  "settings.agentLoop.operations.autoEffort.title": {
+    "defaultMessage": "Otomatik düşünme düzeyi"
+  },
+  "settings.agentLoop.operations.blockLimit.label": {
+    "defaultMessage": "Engelleme sınırı"
+  },
+  "settings.agentLoop.operations.contextCompaction.description": {
+    "defaultMessage": "Bağlam penceresi dolmadan önce konuşma geçmişini özetler."
+  },
+  "settings.agentLoop.operations.contextCompaction.title": {
+    "defaultMessage": "Bağlam sıkıştırma"
+  },
+  "settings.agentLoop.operations.cutoff.label": {
+    "defaultMessage": "Kesme noktası"
+  },
+  "settings.agentLoop.operations.enable": {
+    "defaultMessage": "{operation} etkinleştir"
+  },
+  "settings.agentLoop.operations.failureTimeout.label": {
+    "defaultMessage": "Başarısızlık zaman aşımı"
+  },
+  "settings.agentLoop.operations.heading": {
+    "defaultMessage": "Yapılandırılabilir işlemler"
+  },
+  "settings.agentLoop.operations.maxTurns.description": {
+    "defaultMessage": "Otonom çalışmayı durdurur ve devam etmeden önce kullanıcıya sorar."
+  },
+  "settings.agentLoop.operations.maxTurns.title": {
+    "defaultMessage": "Maksimum tur"
+  },
+  "settings.agentLoop.operations.recipeRetry.description": {
+    "defaultMessage": "Yapılandırılmış bir başarı denetimi başarısız olduğunda tarif denetimlerini yeniden çalıştırır."
+  },
+  "settings.agentLoop.operations.recipeRetry.title": {
+    "defaultMessage": "Tarifi yeniden dene"
+  },
+  "settings.agentLoop.operations.retryTimeout.label": {
+    "defaultMessage": "Yeniden deneme zaman aşımı"
+  },
+  "settings.agentLoop.operations.slashCommands.description": {
+    "defaultMessage": "/compact, /skills ve tarif kısayolları gibi komutları tanır."
+  },
+  "settings.agentLoop.operations.slashCommands.title": {
+    "defaultMessage": "Eğik çizgi komutları"
+  },
+  "settings.agentLoop.operations.stopHooks.description": {
+    "defaultMessage": "Kancaların tamamlanmayı engellemesine izin verirken sonsuz durdurma döngülerini önler."
+  },
+  "settings.agentLoop.operations.stopHooks.title": {
+    "defaultMessage": "Durdurma kancaları"
+  },
+  "settings.agentLoop.operations.threshold.label": {
+    "defaultMessage": "Eşik %"
+  },
+  "settings.agentLoop.operations.tokenLimit.label": {
+    "defaultMessage": "Jeton sınırı"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.description": {
+    "defaultMessage": "Bağlamdan tasarruf etmek için eski araç isteklerini ve yanıtlarını özetler. Boş bırakıldığında kesme noktası otomatik belirlenir."
+  },
+  "settings.agentLoop.operations.toolPairCompaction.title": {
+    "defaultMessage": "Araç çifti sıkıştırma"
+  },
+  "settings.agentLoop.operations.turns.label": {
+    "defaultMessage": "Turlar"
+  },
+  "settings.agentLoop.title": {
+    "defaultMessage": "Ajan döngüsü"
+  },
   "settings.appearance.description": {
-    "defaultMessage": "goose'nin sisteminizde nasıl görüneceğini yapılandırın"
+    "defaultMessage": "orion'nin sisteminizde nasıl görüneceğini yapılandırın"
   },
   "settings.appearance.title": {
     "defaultMessage": "Görünüm"
@@ -3951,13 +4227,13 @@
     "defaultMessage": "Maliyet Takibi"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Dock'ta goose'yi göster"
+    "defaultMessage": "Dock'ta orion'yi göster"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Bağlantı noktası simgesi"
   },
   "settings.help.description": {
-    "defaultMessage": "Sorunları bildirerek veya yeni özellikler talep ederek goose'yi geliştirmemize yardımcı olun"
+    "defaultMessage": "Sorunları bildirerek veya yeni özellikler talep ederek orion'yi geliştirmemize yardımcı olun"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Hata Bildir"
@@ -3969,7 +4245,7 @@
     "defaultMessage": "Yardım ve geri bildirim"
   },
   "settings.language.description": {
-    "defaultMessage": "goose için görüntüleme dilini seçin"
+    "defaultMessage": "orion için görüntüleme dilini seçin"
   },
   "settings.language.dutch": {
     "defaultMessage": "Felemenkçe"
@@ -4029,7 +4305,7 @@
     "defaultMessage": "Çince (Geleneksel)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Menü çubuğunda goose'yi göster"
+    "defaultMessage": "Menü çubuğunda orion'yi göster"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Menü çubuğu simgesi"
@@ -4050,7 +4326,7 @@
     "defaultMessage": "Bildirimler'e tıklayın"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Uygulama listesinde goose'yi bulun ve seçin"
+    "defaultMessage": "Uygulama listesinde orion'yi bulun ve seçin"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Bildirimleri etkinleştirin ve ayarları istediğiniz gibi yapın"
@@ -4068,7 +4344,7 @@
     "defaultMessage": "Sistem > Bildirimler'e gidin"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Uygulama listesinde goose'yi bulun ve seçin"
+    "defaultMessage": "Uygulama listesinde orion'yi bulun ve seçin"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Bildirimleri açın ve ayarları istediğiniz gibi yapın"
@@ -4077,7 +4353,7 @@
     "defaultMessage": "Ayarları Aç"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Pencere arka plandayken Goose bir görevi tamamladığında bildirim al"
+    "defaultMessage": "Pencere arka plandayken Orion bir görevi tamamladığında bildirim al"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Görev tamamlama bildirimleri"
@@ -4086,22 +4362,16 @@
     "defaultMessage": "Bildirimler"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "goose bir görevi çalıştırırken bilgisayarınızı uyanık tutun (ekran hala kilitlenebilir)"
+    "defaultMessage": "orion bir görevi çalıştırırken bilgisayarınızı uyanık tutun (ekran hala kilitlenebilir)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Uykuyu Önleyin"
   },
   "settings.theme.description": {
-    "defaultMessage": "goose'nin görünümünü ve hissini özelleştirin"
+    "defaultMessage": "orion'nin görünümünü ve hissini özelleştirin"
   },
   "settings.theme.title": {
     "defaultMessage": "Tema"
-  },
-  "settings.updates.description": {
-    "defaultMessage": "goose'nin en iyi şekilde çalışmasını sağlamak için güncellemeleri kontrol edin ve yükleyin"
-  },
-  "settings.updates.title": {
-    "defaultMessage": "Güncellemeler"
   },
   "settings.version.title": {
     "defaultMessage": "Sürüm"
@@ -4179,7 +4449,7 @@
     "defaultMessage": "Eşleşen beceri bulunamadı"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "Beceriler ~/.config/agents/skills/,.goose/skills/ veya desteklenen diğer dizinlerdeki SKILL.md dosyalarından yüklenir."
+    "defaultMessage": "Beceriler ~/.config/agents/skills/,.orion/skills/ veya desteklenen diğer dizinlerdeki SKILL.md dosyalarından yüklenir."
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "Hiçbir beceri yüklü değil"
@@ -4188,7 +4458,7 @@
     "defaultMessage": "Arama becerileri..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Goose yeteneklerini genişleten yüklü becerileri görüntüleyin. Aramak için {shortcut}."
+    "defaultMessage": "Orion yeteneklerini genişleten yüklü becerileri görüntüleyin. Aramak için {shortcut}."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Beceriler"
@@ -4445,96 +4715,6 @@
   "systemMemoryBars.vram": {
     "defaultMessage": "VRAM"
   },
-  "modelLoader.contextLength": {
-    "defaultMessage": "Bağlam uzunluğu (token)"
-  },
-  "modelLoader.description": {
-    "defaultMessage": "LM Studio içinde modelleri yükleyin veya kaldırın. Kaldırma GPU ve sistem belleğini boşaltır, ancak sürmekte olan yanıtı durdurur."
-  },
-  "modelLoader.gpuOffload": {
-    "defaultMessage": "GPU offload"
-  },
-  "modelLoader.gpuAuto": {
-    "defaultMessage": "Otomatik"
-  },
-  "modelLoader.gpuAutoCalculating": {
-    "defaultMessage": "Hesaplanıyor…"
-  },
-  "modelLoader.gpuOffloadAbout": {
-    "defaultMessage": "GPU offload hakkında"
-  },
-  "modelLoader.gpuOffloadHelp": {
-    "defaultMessage": "Modelin GPU üzerinde çalışan kısmı. 1 veya max her şeyi GPU üzerine koyar: en hızlısıdır ama en çok VRAM gerekir. 0 veya off her şeyi CPU üzerinde tutar. Kabaca, boş VRAM değerini modelin bağlam uzunluğunuzdaki bellek ihtiyacına bölün. Yükleme başarısız olursa veya VRAM biterse değeri düşürün. Otomatik bunu sizin için hesaplar."
-  },
-  "modelLoader.load": {
-    "defaultMessage": "Yükle"
-  },
-  "modelLoader.loadedNow": {
-    "defaultMessage": "Yüklendi: {name} ({context} token)"
-  },
-  "modelLoader.loading": {
-    "defaultMessage": "Yükleniyor…"
-  },
-  "modelLoader.model": {
-    "defaultMessage": "Model"
-  },
-  "modelLoader.none": {
-    "defaultMessage": "Yüklü model yok"
-  },
-  "modelLoader.nothingLoaded": {
-    "defaultMessage": "Yüklü model yok."
-  },
-  "modelLoader.title": {
-    "defaultMessage": "Yerel modeller"
-  },
-  "modelLoader.unavailable": {
-    "defaultMessage": "LM Studio bulunamadı. Kurun ve bir kez çalıştırın."
-  },
-  "modelLoader.unload": {
-    "defaultMessage": "Tümünü kaldır"
-  },
-  "modelLoader.unloading": {
-    "defaultMessage": "Kaldırılıyor…"
-  },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "goose'nin iyileştirilmesine yardımcı olmak için anonim kullanım verilerini paylaşmak ister misiniz? Konuşmalarınızı, kodlarınızı veya kişisel verilerinizi asla toplamıyoruz."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "goose'nin iyileştirilmesine yardımcı olun"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Daha fazla bilgi edinin"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Evet, anonim kullanım verilerini paylaş"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "Hayır teşekkürler"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Yapılandırma Hatası"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Verilerinizin nasıl kullanıldığını kontrol edin"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Daha fazla bilgi edinin"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Telemetri ayarları yüklenemedi."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Gizlilik"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Anonim kullanım istatistiklerini paylaşarak goose'nin geliştirilmesine yardımcı olun."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Anonim kullanım verileri"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Telemetri ayarları güncellenemedi."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -4607,65 +4787,8 @@
   "toolConfirmation.allowToolCallWithName": {
     "defaultMessage": "{toolName}'ye izin verilsin mi?"
   },
-  "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose, {toolName}'yi aramak istiyor. İzin vermek?"
-  },
-  "updateSection.autoDownload": {
-    "defaultMessage": "Güncelleme arka planda otomatik olarak indirilecektir."
-  },
-  "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "Otomatik indirmeler GOOSE_DISABLE_AUTO_DOWNLOAD ortam değişkeni aracılığıyla devre dışı bırakılmıştır."
-  },
-  "updateSection.autoDownloadDisabledNote": {
-    "defaultMessage": "Otomatik indirme devre dışı. Manuel olarak indirmek için \"Şimdi İndir\"e tıklayın."
-  },
-  "updateSection.checkForUpdates": {
-    "defaultMessage": "Güncellemeleri Kontrol Et"
-  },
-  "updateSection.checking": {
-    "defaultMessage": "Güncellemeler kontrol ediliyor..."
-  },
-  "updateSection.currentVersion": {
-    "defaultMessage": "Güncel sürüm"
-  },
-  "updateSection.disableAutoDownload": {
-    "defaultMessage": "Otomatik güncelleme indirmelerini devre dışı bırak"
-  },
-  "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Etkinleştirildiğinde, Goose yeni sürümleri bildirir ancak bunları otomatik olarak indirmez."
-  },
-  "updateSection.downloadNow": {
-    "defaultMessage": "Şimdi İndir"
-  },
-  "updateSection.downloadReady": {
-    "defaultMessage": "Güncelleme indirildi ve kuruluma hazır!"
-  },
-  "updateSection.downloadingProgress": {
-    "defaultMessage": "Güncelleme indiriliyor... {percent}%"
-  },
-  "updateSection.downloadingUpdate": {
-    "defaultMessage": "Güncelleme indiriliyor..."
-  },
-  "updateSection.installAndRestart": {
-    "defaultMessage": "Yükle ve Yeniden Başlat"
-  },
-  "updateSection.latestVersion": {
-    "defaultMessage": "En son sürümü çalıştırıyorsunuz!"
-  },
-  "updateSection.loading": {
-    "defaultMessage": "Yükleniyor..."
-  },
-  "updateSection.upToDate": {
-    "defaultMessage": "(güncel)"
-  },
-  "updateSection.updateAvailable": {
-    "defaultMessage": "Güncelleme mevcut!"
-  },
-  "updateSection.versionAvailable": {
-    "defaultMessage": "→ {version} mevcut"
-  },
-  "updateSection.versionIsAvailable": {
-    "defaultMessage": "Sürüm {version} mevcut"
+  "toolConfirmation.orionWouldLikeToCallWithName": {
+    "defaultMessage": "Orion, {toolName}'yi aramak istiyor. İzin vermek?"
   },
   "userMessage.cancel": {
     "defaultMessage": "İptal"
@@ -4717,200 +4840,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "Görseli mesajdan kaldır"
-  },
-  "modelsBottomBar.recentModels": {
-    "defaultMessage": "Son kullanılan"
-  },
-  "providerConfigurationModal.chooseModel": {
-    "defaultMessage": "Modeli seçin"
-  },
-  "providerCard.deprecatedReplacement": {
-    "defaultMessage": "Kullanımdan kaldırıldı — bunun yerine {replacement} kullanın."
-  },
-  "acpReadinessPanel.adapterFound": {
-    "defaultMessage": "ACP bağdaştırıcısı bulundu"
-  },
-  "acpReadinessPanel.adapterNotFound": {
-    "defaultMessage": "ACP bağdaştırıcısı bulunamadı"
-  },
-  "acpReadinessPanel.authenticationHelp": {
-    "defaultMessage": "Sağlayıcı CLI üzerinden oturum açın, ardından tekrar kontrol edin."
-  },
-  "acpReadinessPanel.checkAgain": {
-    "defaultMessage": "Tekrar kontrol et"
-  },
-  "acpReadinessPanel.checking": {
-    "defaultMessage": "Kontrol ediliyor..."
-  },
-  "acpReadinessPanel.connected": {
-    "defaultMessage": "Başarıyla bağlanıldı"
-  },
-  "acpReadinessPanel.connectionNotChecked": {
-    "defaultMessage": "Devam etmeden önce hesap bağlantınızı kontrol edin."
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "ve girin:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Kopyala"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Ziyaret edin"
-  },
-  "providerConfigurationModal.deviceCodeAndEnter": {
-    "defaultMessage": "ve girin:"
-  },
-  "providerConfigurationModal.deviceCodeCopy": {
-    "defaultMessage": "Kopyala"
-  },
-  "providerConfigurationModal.deviceCodeVisit": {
-    "defaultMessage": "Ziyaret edin"
-  },
-  "contextWindowIndicator.open": {
-    "defaultMessage": "{limit} jetonun {used} kadarı kullanıldı. Bağlam penceresindekileri göster"
-  },
-  "contextXray.compactNow": {
-    "defaultMessage": "Şimdi sıkıştır"
-  },
-  "contextXray.free": {
-    "defaultMessage": "Boş"
-  },
-  "contextXray.loadError": {
-    "defaultMessage": "Bağlam raporu yüklenemedi."
-  },
-  "contextXray.modelSummary": {
-    "defaultMessage": "{model} · {limit} jetonluk bağlam penceresi"
-  },
-  "contextXray.refresh": {
-    "defaultMessage": "Yenile"
-  },
-  "contextXray.retry": {
-    "defaultMessage": "Yeniden dene"
-  },
-  "contextXray.title": {
-    "defaultMessage": "Bağlam penceresi"
-  },
-  "contextXray.tokenizerNote": {
-    "defaultMessage": "Jeton sayıları o200k belirteçleyicisiyle tahmin edilir."
-  },
-  "contextXray.usage": {
-    "defaultMessage": "/ {limit} jeton · bağlam penceresinin {percent} kadarı"
-  },
-  "contextXray.category.additionalInstructions": {
-    "defaultMessage": "Talimatlar ve ipuçları"
-  },
-  "contextXray.category.compactionSummary": {
-    "defaultMessage": "Sıkıştırma özeti"
-  },
-  "contextXray.category.extensionInstructions": {
-    "defaultMessage": "Uzantı talimatları"
-  },
-  "contextXray.category.messages": {
-    "defaultMessage": "Sohbet"
-  },
-  "contextXray.category.systemPrompt": {
-    "defaultMessage": "Sistem istemi"
-  },
-  "contextXray.category.toolDefinitions": {
-    "defaultMessage": "Araç tanımları"
-  },
-  "contextXray.category.turnContext": {
-    "defaultMessage": "Tur bağlamı"
-  },
-  "settings.agentLoop.operations.auto.placeholder": {
-    "defaultMessage": "Otomatik"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
-    "defaultMessage": "Yapılandırıldı"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.label": {
-    "defaultMessage": "TypeSafe API anahtarı"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
-    "defaultMessage": "API anahtarını girin"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
-    "defaultMessage": "Anahtarı kaldır"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.save": {
-    "defaultMessage": "Anahtarı kaydet"
-  },
-  "settings.agentLoop.operations.autoEffort.description": {
-    "defaultMessage": "Her istek için düşünme düzeyini seçmek üzere Jev’i kullanır. İstek metni TypeSafe AI’a gönderilir; beceri ve tarif eğik çizgi komutları genişletilmiş yerel talimatlarını içerir."
-  },
-  "settings.agentLoop.operations.autoEffort.title": {
-    "defaultMessage": "Otomatik düşünme düzeyi"
-  },
-  "settings.agentLoop.operations.blockLimit.label": {
-    "defaultMessage": "Engelleme sınırı"
-  },
-  "settings.agentLoop.operations.contextCompaction.description": {
-    "defaultMessage": "Bağlam penceresi dolmadan önce konuşma geçmişini özetler."
-  },
-  "settings.agentLoop.operations.contextCompaction.title": {
-    "defaultMessage": "Bağlam sıkıştırma"
-  },
-  "settings.agentLoop.operations.cutoff.label": {
-    "defaultMessage": "Kesme noktası"
-  },
-  "settings.agentLoop.operations.enable": {
-    "defaultMessage": "{operation} etkinleştir"
-  },
-  "settings.agentLoop.operations.failureTimeout.label": {
-    "defaultMessage": "Başarısızlık zaman aşımı"
-  },
-  "settings.agentLoop.operations.heading": {
-    "defaultMessage": "Yapılandırılabilir işlemler"
-  },
-  "settings.agentLoop.operations.maxTurns.description": {
-    "defaultMessage": "Otonom çalışmayı durdurur ve devam etmeden önce kullanıcıya sorar."
-  },
-  "settings.agentLoop.operations.maxTurns.title": {
-    "defaultMessage": "Maksimum tur"
-  },
-  "settings.agentLoop.operations.recipeRetry.description": {
-    "defaultMessage": "Yapılandırılmış bir başarı denetimi başarısız olduğunda tarif denetimlerini yeniden çalıştırır."
-  },
-  "settings.agentLoop.operations.recipeRetry.title": {
-    "defaultMessage": "Tarifi yeniden dene"
-  },
-  "settings.agentLoop.operations.retryTimeout.label": {
-    "defaultMessage": "Yeniden deneme zaman aşımı"
-  },
-  "settings.agentLoop.operations.slashCommands.description": {
-    "defaultMessage": "/compact, /skills ve tarif kısayolları gibi komutları tanır."
-  },
-  "settings.agentLoop.operations.slashCommands.title": {
-    "defaultMessage": "Eğik çizgi komutları"
-  },
-  "settings.agentLoop.operations.stopHooks.description": {
-    "defaultMessage": "Kancaların tamamlanmayı engellemesine izin verirken sonsuz durdurma döngülerini önler."
-  },
-  "settings.agentLoop.operations.stopHooks.title": {
-    "defaultMessage": "Durdurma kancaları"
-  },
-  "settings.agentLoop.operations.threshold.label": {
-    "defaultMessage": "Eşik %"
-  },
-  "settings.agentLoop.operations.tokenLimit.label": {
-    "defaultMessage": "Jeton sınırı"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "Bağlamdan tasarruf etmek için eski araç isteklerini ve yanıtlarını özetler. Boş bırakıldığında kesme noktası otomatik belirlenir."
-  },
-  "settings.agentLoop.operations.toolPairCompaction.title": {
-    "defaultMessage": "Araç çifti sıkıştırma"
-  },
-  "settings.agentLoop.operations.turns.label": {
-    "defaultMessage": "Turlar"
-  },
-  "settings.agentLoop.title": {
-    "defaultMessage": "Ajan döngüsü"
-  },
-  "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} kendi konuşma geçmişini tutar ve goose'dan yalnızca en son istemi alır; bu nedenle ayrıştırılacak bir istek yok."
-  },
-  "contextXray.autoCompactionPending": {
-    "defaultMessage": "Otomatik sıkıştırma eşiği aşıldı: bir sonraki istek gönderilmeden önce konuşma sıkıştırılır."
   }
 }

@@ -23,7 +23,7 @@ use tracing::warn;
 use crate::action_required_manager::ActionRequiredManager;
 use crate::extension::ExtensionConfig as TransportConfig;
 use crate::extension::{name_to_key, ExtensionError, ExtensionResult};
-use crate::mcp::client::{ConnectContext, GooseMcpClientCapabilities, McpClientTrait};
+use crate::mcp::client::{ConnectContext, McpClientTrait, OrionMcpClientCapabilities};
 pub use container::Container;
 use oi_kit_provider_types::conversation::message::Message;
 use rmcp::model::{CallToolResult, MetaObject, ServerConfig, Tool};
@@ -35,7 +35,6 @@ pub mod client;
 pub mod container;
 mod host;
 mod lease;
-pub mod malware_check;
 mod operation;
 mod stdio;
 mod streamable_http;
@@ -337,7 +336,7 @@ impl<C: ExtensionSpec> Extension<C> {
 pub struct ClientContext {
     pub name: String,
     pub version: String,
-    pub capabilities: GooseMcpClientCapabilities,
+    pub capabilities: OrionMcpClientCapabilities,
 }
 
 impl ClientContext {
@@ -345,7 +344,7 @@ impl ClientContext {
         Self {
             name: name.into(),
             version: version.into(),
-            capabilities: GooseMcpClientCapabilities::default(),
+            capabilities: OrionMcpClientCapabilities::default(),
         }
     }
 
@@ -373,7 +372,7 @@ impl ClientContext {
 
 #[derive(Debug, Clone, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct GooseMcpAppToolAttachment {
+pub struct OrionMcpAppToolAttachment {
     pub tool_name: String,
     pub tool_name_is_actual: bool,
     pub extension_name: String,
@@ -386,7 +385,7 @@ pub struct GooseMcpAppToolAttachment {
     pub read_error: Option<String>,
 }
 
-pub const TRUSTED_TOOL_UPDATE_META_KEY: &str = "__goose_tool_update_meta";
+pub const TRUSTED_TOOL_UPDATE_META_KEY: &str = "__orion_tool_update_meta";
 
 type Slots<C> = IndexMap<String, Arc<ExtensionSlot<C>>>;
 type ScopeKey = (String, String);
@@ -404,7 +403,7 @@ pub struct ExtensionManager<C: ExtensionSpec> {
     clients: std::sync::Mutex<HashMap<String, Arc<ClientContext>>>,
 }
 
-const TOOL_EXTENSION_META_KEY: &str = "goose_extension";
+const TOOL_EXTENSION_META_KEY: &str = "orion_extension";
 
 pub fn get_tool_owner(tool: &Tool) -> Option<String> {
     tool.meta
@@ -434,7 +433,7 @@ pub fn recover_mangled_tool_name<'a>(
 
     let mut matched: Option<&str> = None;
     for (name, owner) in tools {
-        // Prefixed tools: the model turns Goose's "__" separator into a dot
+        // Prefixed tools: the model turns Orion's "__" separator into a dot
         // ("developer__shell" -> "developer.shell").
         let separator_mangled = name
             .split_once("__")
@@ -485,18 +484,18 @@ fn remove_untrusted_mcp_app_meta(result: &mut CallToolResult) {
 
     meta.0.remove(TRUSTED_TOOL_UPDATE_META_KEY);
 
-    let remove_goose = meta
+    let remove_orion = meta
         .0
-        .get_mut("goose")
+        .get_mut("orion")
         .and_then(Value::as_object_mut)
-        .map(|goose_meta| {
-            goose_meta.remove("mcpApp");
-            goose_meta.is_empty()
+        .map(|orion_meta| {
+            orion_meta.remove("mcpApp");
+            orion_meta.is_empty()
         })
         .unwrap_or(false);
 
-    if remove_goose {
-        meta.0.remove("goose");
+    if remove_orion {
+        meta.0.remove("orion");
     }
 
     if meta.0.is_empty() {
@@ -506,7 +505,7 @@ fn remove_untrusted_mcp_app_meta(result: &mut CallToolResult) {
 
 fn insert_trusted_tool_update_meta(
     result: &mut CallToolResult,
-    attachment: &GooseMcpAppToolAttachment,
+    attachment: &OrionMcpAppToolAttachment,
 ) {
     let Ok(attachment_value) = serde_json::to_value(attachment) else {
         return;

@@ -1,25 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useConfig } from '../ConfigContext';
 import { useModelAndProvider } from '../ModelAndProviderContext';
 import { acpListProviderDetails, acpReadDefaults, acpSaveDefaults } from '../../acp/providers';
-import { Goose } from '../icons';
+import { Orion } from '../icons';
 import { Button } from '../ui/button';
 import ProviderSelector from './ProviderSelector';
 import OnboardingSuccess from './OnboardingSuccess';
-import {
-  trackOnboardingStarted,
-  trackOnboardingCompleted,
-  trackOnboardingProviderSelected,
-  trackTelemetryPreference,
-  setTelemetryEnabled as setAnalyticsTelemetryEnabled,
-} from '../../utils/analytics';
 import { defineMessages, useIntl } from '../../i18n';
 
 const i18n = defineMessages({
   welcomeTitle: {
     id: 'onboardingGuard.welcomeTitle',
-    defaultMessage: 'Welcome to goose',
+    defaultMessage: 'Welcome to orion',
   },
   welcomeDescription: {
     id: 'onboardingGuard.welcomeDescription',
@@ -27,7 +19,7 @@ const i18n = defineMessages({
   },
   checkProviderErrorTitle: {
     id: 'onboardingGuard.checkProviderErrorTitle',
-    defaultMessage: 'Unable to connect to Goose server',
+    defaultMessage: 'Unable to connect to Orion server',
   },
   checkProviderErrorDescription: {
     id: 'onboardingGuard.checkProviderErrorDescription',
@@ -39,8 +31,6 @@ const i18n = defineMessages({
   },
 });
 
-const TELEMETRY_CONFIG_KEY = 'GOOSE_TELEMETRY_ENABLED';
-
 interface OnboardingGuardProps {
   children: React.ReactNode;
 }
@@ -48,19 +38,15 @@ interface OnboardingGuardProps {
 export default function OnboardingGuard({ children }: OnboardingGuardProps) {
   const intl = useIntl();
   const navigate = useNavigate();
-  const { upsert } = useConfig();
   const { getFallbackModelAndProvider, refreshCurrentModelAndProvider } = useModelAndProvider();
 
   const [isCheckingProvider, setIsCheckingProvider] = useState(true);
   const [hasProvider, setHasProvider] = useState(false);
   const [checkProviderError, setCheckProviderError] = useState(false);
   const [hasSelection, setHasSelection] = useState(false);
-  const [configuredProvider, setConfiguredProvider] = useState<string | null>(null);
   const [configuredProviderDisplayName, setConfiguredProviderDisplayName] = useState<string | null>(
     null
   );
-  const [configuredModel, setConfiguredModel] = useState<string | null>(null);
-  const hasTrackedOnboardingStart = useRef(false);
 
   const checkProvider = async (retries = 3, delay = 1000) => {
     setIsCheckingProvider(true);
@@ -105,38 +91,16 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (!isCheckingProvider && !hasProvider && !checkProviderError && !hasTrackedOnboardingStart.current) {
-      trackOnboardingStarted();
-      hasTrackedOnboardingStart.current = true;
-    }
-  }, [isCheckingProvider, hasProvider, checkProviderError]);
-
   const handleConfigured = async (providerName: string, modelId?: string) => {
-    trackOnboardingProviderSelected({ provider: providerName });
     const providers = await acpListProviderDetails();
     const matchedProvider = providers.find((p) => p.name === providerName);
     const resolvedModel = modelId ?? matchedProvider?.metadata.default_model ?? null;
     await acpSaveDefaults(providerName, resolvedModel);
-    setConfiguredModel(resolvedModel);
     await refreshCurrentModelAndProvider();
-    setConfiguredProvider(providerName);
     setConfiguredProviderDisplayName(matchedProvider?.metadata.display_name || providerName);
   };
 
-  const finishOnboarding = async (telemetryEnabled: boolean) => {
-    try {
-      await upsert(TELEMETRY_CONFIG_KEY, telemetryEnabled, false);
-    } catch (error) {
-      console.error('Failed to save telemetry preference:', error);
-    }
-    trackTelemetryPreference(telemetryEnabled, 'onboarding');
-    if (configuredProvider) {
-      trackOnboardingCompleted(configuredProvider, configuredModel ?? undefined);
-    }
-    if (!telemetryEnabled) {
-      setAnalyticsTelemetryEnabled(false);
-    }
+  const finishOnboarding = () => {
     navigate('/', { replace: true });
     setHasProvider(true);
   };
@@ -150,13 +114,15 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
       <div className="h-screen w-full bg-background-default flex flex-col items-center justify-center">
         <div className="text-center max-w-md">
           <div className="mb-4">
-            <Goose className="size-8 mx-auto" />
+            <Orion className="size-8 mx-auto" />
           </div>
-          <h1 className="text-xl font-light mb-3">{intl.formatMessage(i18n.checkProviderErrorTitle)}</h1>
-          <p className="text-text-muted mb-6">{intl.formatMessage(i18n.checkProviderErrorDescription)}</p>
-          <Button onClick={() => checkProvider()}>
-            {intl.formatMessage(i18n.retry)}
-          </Button>
+          <h1 className="text-xl font-light mb-3">
+            {intl.formatMessage(i18n.checkProviderErrorTitle)}
+          </h1>
+          <p className="text-text-muted mb-6">
+            {intl.formatMessage(i18n.checkProviderErrorDescription)}
+          </p>
+          <Button onClick={() => checkProvider()}>{intl.formatMessage(i18n.retry)}</Button>
         </div>
       </div>
     );
@@ -183,9 +149,11 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
               className={`text-left transition-all duration-500 ease-in-out overflow-hidden ${hasSelection ? 'max-h-0 opacity-0 mb-0' : 'max-h-60 opacity-100 mb-8'}`}
             >
               <div className="mb-4">
-                <Goose className="size-8" />
+                <Orion className="size-8" />
               </div>
-              <h1 className="text-2xl sm:text-4xl font-light mb-3">{intl.formatMessage(i18n.welcomeTitle)}</h1>
+              <h1 className="text-2xl sm:text-4xl font-light mb-3">
+                {intl.formatMessage(i18n.welcomeTitle)}
+              </h1>
               <p className="text-text-muted text-base sm:text-lg">
                 {intl.formatMessage(i18n.welcomeDescription)}
               </p>

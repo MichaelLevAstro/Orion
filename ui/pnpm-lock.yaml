@@ -23,9 +23,9 @@ importers:
 
   desktop:
     dependencies:
-      '@aaif/goose-acp-client':
+      '@aaif/orion-acp-client':
         specifier: workspace:*
-        version: link:../goose-acp-client
+        version: link:../orion-acp-client
       '@agentclientprotocol/sdk':
         specifier: 2.9.1
         version: 2.9.1(zod@4.6.7)
@@ -349,7 +349,7 @@ importers:
         specifier: ^5.1.1
         version: 5.1.1(@opentelemetry/api@1.9.0)(@types/node@26.6.6)(@vitest/coverage-v8@5.1.1)(@vitest/ui@5.1.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))
 
-  goose-acp:
+  orion-acp:
     devDependencies:
       '@types/node':
         specifier: ^26.6.6
@@ -361,23 +361,23 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
     optionalDependencies:
-      '@aaif/goose-binary-darwin-arm64':
+      '@aaif/orion-binary-darwin-arm64':
         specifier: workspace:*
-        version: link:../goose-binary/goose-binary-darwin-arm64
-      '@aaif/goose-binary-darwin-x64':
+        version: link:../orion-binary/orion-binary-darwin-arm64
+      '@aaif/orion-binary-darwin-x64':
         specifier: workspace:*
-        version: link:../goose-binary/goose-binary-darwin-x64
-      '@aaif/goose-binary-linux-arm64':
+        version: link:../orion-binary/orion-binary-darwin-x64
+      '@aaif/orion-binary-linux-arm64':
         specifier: workspace:*
-        version: link:../goose-binary/goose-binary-linux-arm64
-      '@aaif/goose-binary-linux-x64':
+        version: link:../orion-binary/orion-binary-linux-arm64
+      '@aaif/orion-binary-linux-x64':
         specifier: workspace:*
-        version: link:../goose-binary/goose-binary-linux-x64
-      '@aaif/goose-binary-win32-x64':
+        version: link:../orion-binary/orion-binary-linux-x64
+      '@aaif/orion-binary-win32-x64':
         specifier: workspace:*
-        version: link:../goose-binary/goose-binary-win32-x64
+        version: link:../orion-binary/orion-binary-win32-x64
 
-  goose-acp-client:
+  orion-acp-client:
     dependencies:
       '@modelcontextprotocol/ext-apps':
         specifier: ^1.7.5
@@ -408,15 +408,15 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
-  goose-binary/goose-binary-darwin-arm64: {}
+  orion-binary/orion-binary-darwin-arm64: {}
 
-  goose-binary/goose-binary-darwin-x64: {}
+  orion-binary/orion-binary-darwin-x64: {}
 
-  goose-binary/goose-binary-linux-arm64: {}
+  orion-binary/orion-binary-linux-arm64: {}
 
-  goose-binary/goose-binary-linux-x64: {}
+  orion-binary/orion-binary-linux-x64: {}
 
-  goose-binary/goose-binary-win32-x64: {}
+  orion-binary/orion-binary-win32-x64: {}
 
 packages:
 

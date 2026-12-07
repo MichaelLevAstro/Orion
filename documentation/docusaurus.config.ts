@@ -15,20 +15,20 @@ type SidebarItem = {
 };
 
 const config: Config = {
-  title: "goose | Your open source AI agent",
+  title: "orion | Your open source AI agent",
   tagline: "your local AI agent, automating engineering tasks seamlessly",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
-  url: "https://goose-docs.ai/",
+  url: "https://orion-docs.ai/",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: process.env.TARGET_PATH || "/",
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: "aaif-goose", // Usually your GitHub org/user name.
-  projectName: "goose", // Usually your repo name.
+  organizationName: "aaif-orion", // Usually your GitHub org/user name.
+  projectName: "orion", // Usually your repo name.
 
   onBrokenLinks: "throw",
 
@@ -178,8 +178,8 @@ const config: Config = {
             to: "/docs/oi-kit/reference/",
           },
           {
-            from: "/docs/getting-started/using-goose-free",
-            to: "/docs/getting-started/providers#using-goose-for-free",
+            from: "/docs/getting-started/using-orion-free",
+            to: "/docs/getting-started/providers#using-orion-for-free",
           },
           {
             from: "/v1/docs/getting-started/providers",
@@ -214,7 +214,7 @@ const config: Config = {
             to: "/docs/mcp/computer-controller-mcp",
           },
           {
-            from: "/docs/guides/managing-goose-sessions",
+            from: "/docs/guides/managing-orion-sessions",
             to: "/docs/guides/sessions/session-management",
           },
           {
@@ -222,7 +222,7 @@ const config: Config = {
             to: "/docs/guides/sessions/smart-context-management",
           },
           {
-            from: "/docs/guides/share-goose-sessions",
+            from: "/docs/guides/share-orion-sessions",
             to: "/docs/guides/recipes/session-recipes",
           },
           {
@@ -250,8 +250,8 @@ const config: Config = {
             to: "/docs/guides/managing-tools/adjust-tool-output",
           },
           {
-            from: "/docs/guides/goose-in-docker",
-            to: "/docs/tutorials/goose-in-docker",
+            from: "/docs/guides/orion-in-docker",
+            to: "/docs/tutorials/orion-in-docker",
           },
           {
             from: "/docs/guides/multi-model/creating-plans",
@@ -286,12 +286,12 @@ const config: Config = {
             to: "/docs/guides/context-engineering/prompt-templates",
           },
           {
-            from: "/docs/guides/goose-permissions",
-            to: "/docs/guides/managing-tools/goose-permissions",
+            from: "/docs/guides/orion-permissions",
+            to: "/docs/guides/managing-tools/orion-permissions",
           },
           {
-            from: "/docs/guides/using-goosehints",
-            to: "/docs/guides/context-engineering/using-goosehints",
+            from: "/docs/guides/using-orionhints",
+            to: "/docs/guides/context-engineering/using-orionhints",
           },
           {
             from: "/docs/guides/managing-tools/hooks",
@@ -470,7 +470,7 @@ const config: Config = {
     navbar: {
       title: "",
       logo: {
-        alt: "goose Logo", // TODO: replace logo assets with AAIF branding
+        alt: "orion Logo", // TODO: replace logo assets with AAIF branding
         src: "img/logo_light.png",
         srcDark: "img/logo_dark.png",
       },
@@ -502,7 +502,7 @@ const config: Config = {
           position: "right",
         },
         {
-          href: "https://github.com/aaif-goose/goose",
+          href: "https://github.com/aaif-orion/orion",
           label: "GitHub",
           position: "right",
         },
@@ -514,7 +514,7 @@ const config: Config = {
           title: "Quick Links",
           items: [
             {
-              label: "Install goose",
+              label: "Install orion",
               to: "docs/getting-started/installation",
             },
             {
@@ -540,15 +540,15 @@ const config: Config = {
             },
             {
               label: "YouTube",
-              href: "https://www.youtube.com/@goose-oss",
+              href: "https://www.youtube.com/@orion-oss",
             },
             {
               label: "LinkedIn",
-              href: "https://www.linkedin.com/company/goose-oss",
+              href: "https://www.linkedin.com/company/orion-oss",
             },
             {
               label: "Twitter / X",
-              href: "https://x.com/goose_oss",
+              href: "https://x.com/orion_oss",
             },
             {
               label: "BlueSky",
@@ -569,7 +569,7 @@ const config: Config = {
             },
             {
               label: "GitHub",
-              href: "https://github.com/aaif-goose/goose",
+              href: "https://github.com/aaif-orion/orion",
             },
           ],
         },

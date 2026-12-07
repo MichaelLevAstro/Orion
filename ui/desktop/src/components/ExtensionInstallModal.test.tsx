@@ -43,7 +43,7 @@ describe('ExtensionInstallModal', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockElectron.getConfig.mockReturnValue({
-      GOOSE_ALLOWLIST_WARNING: false,
+      ORION_ALLOWLIST_WARNING: false,
     });
   });
 
@@ -62,7 +62,7 @@ describe('ExtensionInstallModal', () => {
       const eventHandler = getAddExtensionEventHandler();
 
       await act(async () => {
-        await eventHandler({}, 'goose://extension?cmd=npx&arg=test-extension&name=TestExt');
+        await eventHandler({}, 'orion://extension?cmd=npx&arg=test-extension&name=TestExt');
       });
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('ExtensionInstallModal', () => {
       const eventHandler = getAddExtensionEventHandler();
 
       await act(async () => {
-        await eventHandler({}, 'goose://extension?cmd=npx&arg=test-extension&name=AllowedExt');
+        await eventHandler({}, 'orion://extension?cmd=npx&arg=test-extension&name=AllowedExt');
       });
 
       expect(screen.getByText('Confirm Extension Installation')).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('ExtensionInstallModal', () => {
 
     it('should handle warning mode', async () => {
       mockElectron.getConfig.mockReturnValue({
-        GOOSE_ALLOWLIST_WARNING: true,
+        ORION_ALLOWLIST_WARNING: true,
       });
       mockElectron.getAllowedExtensions.mockResolvedValue(['uvx allowed-package']);
 
@@ -103,7 +103,7 @@ describe('ExtensionInstallModal', () => {
       await act(async () => {
         await eventHandler(
           {},
-          'goose://extension?cmd=npx&arg=untrusted-extension&name=UntrustedExt'
+          'orion://extension?cmd=npx&arg=untrusted-extension&name=UntrustedExt'
         );
       });
 
@@ -122,7 +122,7 @@ describe('ExtensionInstallModal', () => {
       const eventHandler = getAddExtensionEventHandler();
 
       await act(async () => {
-        await eventHandler({}, 'goose://extension?cmd=npx&arg=blocked-extension&name=BlockedExt');
+        await eventHandler({}, 'orion://extension?cmd=npx&arg=blocked-extension&name=BlockedExt');
       });
 
       expect(screen.getByText('Extension Installation Blocked')).toBeInTheDocument();
@@ -141,7 +141,7 @@ describe('ExtensionInstallModal', () => {
       const eventHandler = getAddExtensionEventHandler();
 
       await act(async () => {
-        await eventHandler({}, 'goose://extension?cmd=npx&arg=blocked-extension&name=BlockedExt');
+        await eventHandler({}, 'orion://extension?cmd=npx&arg=blocked-extension&name=BlockedExt');
       });
 
       expect(screen.getByText('Extension Installation Blocked')).toBeInTheDocument();
@@ -150,7 +150,7 @@ describe('ExtensionInstallModal', () => {
 
     it('should block installation and show policy error when allowlist fetch fails', async () => {
       mockElectron.getAllowedExtensions.mockRejectedValue(
-        new Error('GOOSE_ALLOWLIST must use HTTPS: http://example.com/policy.yaml')
+        new Error('ORION_ALLOWLIST must use HTTPS: http://example.com/policy.yaml')
       );
 
       renderWithIntl(
@@ -160,7 +160,7 @@ describe('ExtensionInstallModal', () => {
       const eventHandler = getAddExtensionEventHandler();
 
       await act(async () => {
-        await eventHandler({}, 'goose://extension?cmd=npx&arg=some-extension&name=SomeExt');
+        await eventHandler({}, 'orion://extension?cmd=npx&arg=some-extension&name=SomeExt');
       });
 
       expect(screen.getByText('Extension Policy Unavailable')).toBeInTheDocument();
@@ -181,7 +181,7 @@ describe('ExtensionInstallModal', () => {
       const eventHandler = getAddExtensionEventHandler();
 
       await act(async () => {
-        await eventHandler({}, 'goose://extension?cmd=npx&arg=test&name=Test');
+        await eventHandler({}, 'orion://extension?cmd=npx&arg=test&name=Test');
       });
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -204,7 +204,7 @@ describe('ExtensionInstallModal', () => {
       const eventHandler = getAddExtensionEventHandler();
 
       await act(async () => {
-        await eventHandler({}, 'goose://extension?cmd=npx&arg=test&name=Test');
+        await eventHandler({}, 'orion://extension?cmd=npx&arg=test&name=Test');
       });
 
       await act(async () => {
@@ -212,7 +212,7 @@ describe('ExtensionInstallModal', () => {
       });
 
       expect(addExtensionFromDeepLink).toHaveBeenCalledWith(
-        'goose://extension?cmd=npx&arg=test&name=Test',
+        'orion://extension?cmd=npx&arg=test&name=Test',
         mockAddExtension,
         expect.any(Function)
       );

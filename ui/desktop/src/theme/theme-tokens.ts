@@ -10,7 +10,7 @@
  * class generation — it does NOT define values.
  *
  * These tokens serve two purposes:
- *  1. Goose desktop — applied to :root per resolved theme.
+ *  1. Orion desktop — applied to :root per resolved theme.
  *  2. MCP apps — encoded as light-dark() in hostContext.styles.variables.
  */
 import type {
@@ -260,8 +260,10 @@ const auraColorTokens: ColorTokens = {
 
 // Aura is monospace-first — override the shared sans family.
 const auraFontTokens: Partial<Pick<ThemeTokens, BaseTokenKey>> = {
-  '--font-sans': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
-  '--font-mono': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-sans':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-mono':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
 };
 
 // ---------------------------------------------------------------------------
@@ -295,38 +297,6 @@ export const themes: Record<ThemeId, ThemeDefinition> = {
 // Helpers
 // ---------------------------------------------------------------------------
 
-// @font-face rules passed to MCP apps so sandboxed iframes can load host fonts.
-const HOST_FONT_CSS = `
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Light.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Light.woff) format('woff');
-  font-weight: 300;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Regular.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Regular.woff) format('woff');
-  font-weight: 400;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Medium.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Medium.woff) format('woff');
-  font-weight: 500;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Bold.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Bold.woff) format('woff');
-  font-weight: 700;
-  font-style: normal;
-}
-`.trim();
-
 /**
  * Build the McpUiHostStyles object for MCP apps.
  *
@@ -336,7 +306,6 @@ const HOST_FONT_CSS = `
  * so light-dark() can't express them — emit that theme's concrete token values
  * instead. Non-color keys always use the theme's own values so overrides like
  * Aura's monospace font family reach the guest.
- * css.fonts provides @font-face rules so sandboxed apps can load host fonts.
  */
 export function buildMcpHostStyles(themeId: ThemeId = 'light'): McpUiHostStyles {
   const tokens = (themes[themeId] ?? themes.light).tokens;
@@ -349,7 +318,7 @@ export function buildMcpHostStyles(themeId: ThemeId = 'light'): McpUiHostStyles 
       variables[key] = tokens[key];
     }
   }
-  return { variables, css: { fonts: HOST_FONT_CSS } };
+  return { variables };
 }
 
 /**

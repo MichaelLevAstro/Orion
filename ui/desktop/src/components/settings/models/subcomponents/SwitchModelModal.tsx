@@ -28,7 +28,6 @@ import Model, {
 } from '../modelInterface';
 import { getPredefinedModelsFromEnv, shouldShowPredefinedModels } from '../predefinedModelsUtils';
 import type { ProviderDetails, ProviderType, ThinkingEffort } from '../../../../types/providers';
-import { trackModelChanged } from '../../../../utils/analytics';
 import { addToRecentModels } from '../../../../utils/recentModels';
 
 const i18n = defineMessages({
@@ -426,7 +425,6 @@ export const SwitchModelModal = ({
 
       const success = await changeModel(sessionId, modelObj);
       if (success) {
-        trackModelChanged(modelObj.provider || '', modelObj.name);
         if (currentModel && currentProvider) {
           const current = (await window.electron.getSetting('recentModels')) ?? [];
           await window.electron.setSetting(

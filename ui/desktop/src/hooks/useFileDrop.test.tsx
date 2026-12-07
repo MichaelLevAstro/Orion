@@ -12,7 +12,7 @@ import { useFileDrop } from './useFileDrop';
 
 const setExternalBackend = (external: boolean) => {
   (window as unknown as { appConfig: unknown }).appConfig = {
-    get: (key: string) => (key === 'GOOSE_EXTERNAL_BACKEND' ? external : undefined),
+    get: (key: string) => (key === 'ORION_EXTERNAL_BACKEND' ? external : undefined),
   };
 };
 

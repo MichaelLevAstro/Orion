@@ -1,9 +1,9 @@
-import type { GooseSessionNotification_unstable } from '@aaif/goose-acp-client';
+import type { OrionSessionNotification_unstable } from '@aaif/orion-acp-client';
 
 export type LiveVoiceInteractionEndedNotification = {
   sessionId: string;
   update: Extract<
-    GooseSessionNotification_unstable['update'],
+    OrionSessionNotification_unstable['update'],
     { sessionUpdate: 'live_voice_interaction_ended' }
   >;
 };

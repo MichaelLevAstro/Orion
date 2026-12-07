@@ -1,4 +1,25 @@
 {
+  "acpReadinessPanel.adapterFound": {
+    "defaultMessage": "已找到 ACP 轉接器"
+  },
+  "acpReadinessPanel.adapterNotFound": {
+    "defaultMessage": "找不到 ACP 轉接器"
+  },
+  "acpReadinessPanel.authenticationHelp": {
+    "defaultMessage": "請透過提供者 CLI 登入，然後再次檢查。"
+  },
+  "acpReadinessPanel.checkAgain": {
+    "defaultMessage": "再次檢查"
+  },
+  "acpReadinessPanel.checking": {
+    "defaultMessage": "正在檢查…"
+  },
+  "acpReadinessPanel.connected": {
+    "defaultMessage": "連線成功"
+  },
+  "acpReadinessPanel.connectionNotChecked": {
+    "defaultMessage": "請先檢查帳戶連線，然後再繼續。"
+  },
   "announcementModal.gotIt": {
     "defaultMessage": "知道了！"
   },
@@ -18,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "來自您 MCP 伺服器的應用程式，以及由 goose 自行建立的應用程式。您可以透過聊天介面要求它建立新的應用程式，它們便會出現在這裡。"
+    "defaultMessage": "來自您 MCP 伺服器的應用程式，以及由 orion 自行建立的應用程式。您可以透過聊天介面要求它建立新的應用程式，它們便會出現在這裡。"
   },
   "appsView.errorLoading": {
     "defaultMessage": "載入應用程式時發生錯誤：{error}"
@@ -36,7 +57,7 @@
     "defaultMessage": "正在載入應用程式…"
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "開啟聊天並向 goose 索取您想要的應用程式。它可以為您建立一個，並顯示在這裡。或者，如果有人分享了應用程式，您可以使用上方的按鈕匯入。"
+    "defaultMessage": "開啟聊天並向 orion 索取您想要的應用程式。它可以為您建立一個，並顯示在這裡。或者，如果有人分享了應用程式，您可以使用上方的按鈕匯入。"
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "沒有可用的應用程式"
@@ -75,7 +96,7 @@
     "defaultMessage": "憑證已刪除"
   },
   "authSettings.description": {
-    "defaultMessage": "管理 goose 在本機儲存的供應商憑證。"
+    "defaultMessage": "管理 orion 在本機儲存的供應商憑證。"
   },
   "authSettings.empty": {
     "defaultMessage": "找不到本機儲存的供應商憑證。"
@@ -162,10 +183,10 @@
     "defaultMessage": "啟動"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "按一下這裡讓 Goose 重新回到焦點。"
+    "defaultMessage": "按一下這裡讓 Orion 重新回到焦點。"
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose 已完成工作。"
+    "defaultMessage": "Orion 已完成工作。"
   },
   "chatInput.dictationError": {
     "defaultMessage": "聽寫錯誤"
@@ -213,13 +234,13 @@
     "defaultMessage": "正在等待影像儲存…"
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "選擇 Goose 用於新工作階段的預設模式。現有的工作階段會維持目前的模式。"
+    "defaultMessage": "選擇 Orion 用於新工作階段的預設模式。現有的工作階段會維持目前的模式。"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "預設模式"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "選擇 Goose 設定回應格式與樣式的方式"
+    "defaultMessage": "選擇 Orion 設定回應格式與樣式的方式"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "回應樣式"
@@ -240,10 +261,10 @@
     "defaultMessage": "設定編輯器"
   },
   "configSettings.description": {
-    "defaultMessage": "編輯您的 goose 設定"
+    "defaultMessage": "編輯您的 orion 設定"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "編輯您的 goose 設定（{provider} 的目前設定）"
+    "defaultMessage": "編輯您的 orion 設定（{provider} 的目前設定）"
   },
   "configSettings.done": {
     "defaultMessage": "完成"
@@ -308,6 +329,63 @@
   "confirmationModal.processing": {
     "defaultMessage": "正在處理…"
   },
+  "contextWindowIndicator.open": {
+    "defaultMessage": "已使用 {used} / {limit} 個 token。查看上下文視窗內容"
+  },
+  "contextXray.autoCompactionPending": {
+    "defaultMessage": "已超過自動壓縮閾值：在送出下一個請求之前會先壓縮對話。"
+  },
+  "contextXray.category.additionalInstructions": {
+    "defaultMessage": "指令與提示"
+  },
+  "contextXray.category.compactionSummary": {
+    "defaultMessage": "壓縮摘要"
+  },
+  "contextXray.category.extensionInstructions": {
+    "defaultMessage": "擴充功能指令"
+  },
+  "contextXray.category.messages": {
+    "defaultMessage": "對話"
+  },
+  "contextXray.category.systemPrompt": {
+    "defaultMessage": "系統提示詞"
+  },
+  "contextXray.category.toolDefinitions": {
+    "defaultMessage": "工具定義"
+  },
+  "contextXray.category.turnContext": {
+    "defaultMessage": "回合上下文"
+  },
+  "contextXray.compactNow": {
+    "defaultMessage": "立即壓縮"
+  },
+  "contextXray.free": {
+    "defaultMessage": "空閒"
+  },
+  "contextXray.loadError": {
+    "defaultMessage": "無法載入上下文報告。"
+  },
+  "contextXray.modelSummary": {
+    "defaultMessage": "{model} · {limit} token 上下文視窗"
+  },
+  "contextXray.providerManagesContext": {
+    "defaultMessage": "{provider} 自行保存對話歷史，只從 orion 接收最新的提示，因此沒有可拆解的請求。"
+  },
+  "contextXray.refresh": {
+    "defaultMessage": "重新整理"
+  },
+  "contextXray.retry": {
+    "defaultMessage": "重試"
+  },
+  "contextXray.title": {
+    "defaultMessage": "上下文視窗"
+  },
+  "contextXray.tokenizerNote": {
+    "defaultMessage": "token 數量由 o200k 分詞器估算。"
+  },
+  "contextXray.usage": {
+    "defaultMessage": "/ {limit} 個 token · 佔上下文視窗的 {percent}"
+  },
   "conversationLimitsDropdown.conversationLimits": {
     "defaultMessage": "對話限制"
   },
@@ -315,7 +393,7 @@
     "defaultMessage": "最大回合數"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Goose 要求使用者輸入前的最大代理回合數"
+    "defaultMessage": "Orion 要求使用者輸入前的最大代理回合數"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "{model} 無可用的費用資料（輸入 {inputTokens} 個詞元，輸出 {outputTokens} 個詞元）"
@@ -771,7 +849,7 @@
     "defaultMessage": "編輯 {name} 設定"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "開始使用 goose！"
+    "defaultMessage": "開始使用 orion！"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API 主機"
@@ -911,11 +989,11 @@
   "dirSwitcher.enterPath": {
     "defaultMessage": "Enter path"
   },
-  "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
-  },
   "dirSwitcher.enterPathInvalid": {
     "defaultMessage": "Working directory must be an absolute path"
+  },
+  "dirSwitcher.enterPathPlaceholder": {
+    "defaultMessage": "Enter an absolute path (e.g. /home/orion/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "無法更新工作目錄"
@@ -931,30 +1009,6 @@
   },
   "dirSwitcher.recentDirectories": {
     "defaultMessage": "最近的目錄"
-  },
-  "finalOutputLine.notCollected": {
-    "defaultMessage": "未收集到結構化結果"
-  },
-  "finalOutputLine.rejected": {
-    "defaultMessage": "結構化結果遭到拒絕"
-  },
-  "finalOutputLine.returned": {
-    "defaultMessage": "已傳回結構化結果"
-  },
-  "finalOutputLine.returning": {
-    "defaultMessage": "正在傳回結構化結果…"
-  },
-  "gitBranchIndicator.failedToSwitch": {
-    "defaultMessage": "無法切換至 {branch}"
-  },
-  "gitBranchIndicator.noBranchesFound": {
-    "defaultMessage": "找不到分支"
-  },
-  "gitBranchIndicator.searchBranches": {
-    "defaultMessage": "搜尋分支…"
-  },
-  "gitBranchIndicator.uncommittedChanges": {
-    "defaultMessage": "你可能有尚未提交的變更。"
   },
   "elicitationRequest.accept": {
     "defaultMessage": "接受"
@@ -1014,7 +1068,7 @@
     "defaultMessage": "發生錯誤。"
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Goose v{version} 發生錯誤。"
+    "defaultMessage": "Orion v{version} 發生錯誤。"
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk！"
@@ -1098,7 +1152,7 @@
     "defaultMessage": "確定"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the GOOSE_ALLOWLIST configuration."
+    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the ORION_ALLOWLIST configuration."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extension Policy Unavailable"
@@ -1203,7 +1257,7 @@
     "defaultMessage": "在此啟用的擴充功能會作為新聊天的預設值。您也可以在聊天期間切換使用中的擴充功能。"
   },
   "extensionsView.description": {
-    "defaultMessage": "這些擴充功能使用模型內容協定 (MCP)。它們可透過三個主要元件擴充 Goose 的能力：提示、資源與工具。{searchShortcut} 即可搜尋。"
+    "defaultMessage": "這些擴充功能使用模型內容協定 (MCP)。它們可透過三個主要元件擴充 Orion 的能力：提示、資源與工具。{searchShortcut} 即可搜尋。"
   },
   "extensionsView.heading": {
     "defaultMessage": "擴充功能"
@@ -1221,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:… 或 sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "goose 預設會為您啟動伺服器，使用此選項以連線至外部 goose 伺服器"
+    "defaultMessage": "orion 預設會為您啟動伺服器，使用此選項以連線至外部 orion 伺服器"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "變更需要重新啟動 Goose 才會生效。新的聊天視窗將連線至外部伺服器。"
+    "defaultMessage": "變更需要重新啟動 Orion 才會生效。新的聊天視窗將連線至外部伺服器。"
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "密鑰"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "在 Goose 伺服器上設定的密鑰 (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "在 Orion 伺服器上設定的密鑰 (ORION_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "輸入伺服器的密鑰"
@@ -1242,10 +1296,10 @@
     "defaultMessage": "伺服器 URL"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Orion checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Goose 伺服器"
+    "defaultMessage": "Orion 伺服器"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1260,7 +1314,7 @@
     "defaultMessage": "使用外部伺服器"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "連線至在其他位置執行的 goose 伺服器（需要重新啟動應用程式）"
+    "defaultMessage": "連線至在其他位置執行的 orion 伺服器（需要重新啟動應用程式）"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "遠端工作目錄（選用）"
@@ -1269,73 +1323,37 @@
     "defaultMessage": "外部後端上的絕對路徑。留空時將傳送本機工作目錄。"
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/orion/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "連線到外部後端時只能附加圖片"
   },
-  "goosehintsModal.close": {
-    "defaultMessage": "關閉"
+  "finalOutputLine.notCollected": {
+    "defaultMessage": "未收集到結構化結果"
   },
-  "goosehintsModal.developer": {
-    "defaultMessage": "開發者"
+  "finalOutputLine.rejected": {
+    "defaultMessage": "結構化結果遭到拒絕"
   },
-  "goosehintsModal.dialogDescription": {
-    "defaultMessage": "提供有關您專案的額外內容，以改善與 Goose 的溝通"
+  "finalOutputLine.returned": {
+    "defaultMessage": "已傳回結構化結果"
   },
-  "goosehintsModal.dialogTitle": {
-    "defaultMessage": "設定專案提示 (.goosehints)"
+  "finalOutputLine.returning": {
+    "defaultMessage": "正在傳回結構化結果…"
   },
-  "goosehintsModal.errorReading": {
-    "defaultMessage": "讀取 .goosehints 檔案時發生錯誤：{error}"
+  "gitBranchIndicator.failedToSwitch": {
+    "defaultMessage": "無法切換至 {branch}"
   },
-  "goosehintsModal.failedToAccess": {
-    "defaultMessage": "無法存取 .goosehints 檔案"
+  "gitBranchIndicator.noBranchesFound": {
+    "defaultMessage": "找不到分支"
   },
-  "goosehintsModal.failedToSave": {
-    "defaultMessage": "無法儲存 .goosehints 檔案"
+  "gitBranchIndicator.searchBranches": {
+    "defaultMessage": "搜尋分支…"
   },
-  "goosehintsModal.fileCreating": {
-    "defaultMessage": "正在於此處建立新的 .goosehints 檔案：{filePath}"
+  "gitBranchIndicator.uncommittedChanges": {
+    "defaultMessage": "你可能有尚未提交的變更。"
   },
-  "goosehintsModal.fileFound": {
-    "defaultMessage": "在此處找到 .goosehints 檔案：{filePath}"
-  },
-  "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints 是一個文字檔，用於提供有關您專案的額外內容，並改善與 Goose 的溝通。"
-  },
-  "goosehintsModal.helpText2": {
-    "defaultMessage": "請確認擴充功能頁面中已啟用 {bold} 擴充功能。使用 .goosehints 需要此擴充功能。您需要重新啟動工作階段，.goosehints 的更新才會生效。"
-  },
-  "goosehintsModal.helpText3": {
-    "defaultMessage": "如需更多資訊，請參閱 {link}。"
-  },
-  "goosehintsModal.helpTextLink": {
-    "defaultMessage": "使用 .goosehints"
-  },
-  "goosehintsModal.placeholder": {
-    "defaultMessage": "在此輸入專案提示…"
-  },
-  "goosehintsModal.save": {
-    "defaultMessage": "儲存"
-  },
-  "goosehintsModal.savedSuccessfully": {
-    "defaultMessage": "已成功儲存"
-  },
-  "goosehintsModal.saving": {
-    "defaultMessage": "正在儲存…"
-  },
-  "goosehintsSection.configure": {
-    "defaultMessage": "設定"
-  },
-  "goosehintsSection.description": {
-    "defaultMessage": "設定您專案的 .goosehints 檔案，為 Goose 提供額外內容"
-  },
-  "goosehintsSection.title": {
-    "defaultMessage": "專案提示 (.goosehints)"
-  },
-  "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "詢問 goose"
+  "groupedExtensionLoadingToast.askOrion": {
+    "defaultMessage": "詢問 orion"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "收合詳細資料"
@@ -1455,7 +1473,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose 圖片"
+    "defaultMessage": "orion 圖片"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "按一下以收合"
@@ -1470,10 +1488,10 @@
     "defaultMessage": "取消"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "貼上以「goose://recipe?config=」開頭的食譜深層連結"
+    "defaultMessage": "貼上以「orion://recipe?config=」開頭的食譜深層連結"
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "在此貼上您的 goose://recipe?config=… 深層連結"
+    "defaultMessage": "在此貼上您的 orion://recipe?config=… 深層連結"
   },
   "importRecipeForm.example": {
     "defaultMessage": "範例"
@@ -1503,7 +1521,7 @@
     "defaultMessage": "食譜檔案"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "在將食譜檔案加入您的 goose 介面之前，請務必檢閱其內容。"
+    "defaultMessage": "在將食譜檔案加入您的 orion 介面之前，請務必檢閱其內容。"
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "您的 YAML 或 JSON 檔案應遵循此結構。必填欄位為：title、description，以及 instructions 或 prompt 其中之一。"
@@ -1614,13 +1632,13 @@
     "defaultMessage": "應用程式快速鍵"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "這些快速鍵在 Goose 為使用中的應用程式時生效"
+    "defaultMessage": "這些快速鍵在 Orion 為使用中的應用程式時生效"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "全域快速鍵"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "這些快速鍵在整個系統都可使用，即使 Goose 並非焦點視窗"
+    "defaultMessage": "這些快速鍵在整個系統都可使用，即使 Orion 並非焦點視窗"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "搜尋快速鍵"
@@ -1662,10 +1680,10 @@
     "defaultMessage": "尋找上一個"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "從任何位置將 Goose 視窗帶到前景"
+    "defaultMessage": "從任何位置將 Orion 視窗帶到前景"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "聚焦 Goose 視窗"
+    "defaultMessage": "聚焦 Orion 視窗"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "載入中…"
@@ -1677,7 +1695,7 @@
     "defaultMessage": "新對話"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "開啟新的 Goose 視窗"
+    "defaultMessage": "開啟新的 Orion 視窗"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "新對話視窗"
@@ -1716,7 +1734,7 @@
     "defaultMessage": "重設為預設值"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "變更應用程式快速鍵（例如「新對話」、「設定」等）需要重新啟動 Goose 才會生效。全域快速鍵（聚焦視窗、快速啟動器）則會立即生效。"
+    "defaultMessage": "變更應用程式快速鍵（例如「新對話」、「設定」等）需要重新啟動 Orion 才會生效。全域快速鍵（聚焦視窗、快速啟動器）則會立即生效。"
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "需要重新啟動"
@@ -1746,7 +1764,7 @@
     "defaultMessage": "切換導覽"
   },
   "launcher.placeholder": {
-    "defaultMessage": "向 goose 詢問任何問題…"
+    "defaultMessage": "向 orion 詢問任何問題…"
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
@@ -1773,31 +1791,31 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "與 Goose 進行即時語音對話"
+    "defaultMessage": "與 Orion 進行即時語音對話"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "即時語音"
   },
-  "loadingGoose.compacting": {
-    "defaultMessage": "goose 正在壓縮對話…"
+  "loadingOrion.compacting": {
+    "defaultMessage": "orion 正在壓縮對話…"
   },
-  "loadingGoose.idle": {
-    "defaultMessage": "goose 正在處理…"
+  "loadingOrion.idle": {
+    "defaultMessage": "orion 正在處理…"
   },
-  "loadingGoose.loadingConversation": {
+  "loadingOrion.loadingConversation": {
     "defaultMessage": "正在載入對話…"
   },
-  "loadingGoose.restartingAgent": {
+  "loadingOrion.restartingAgent": {
     "defaultMessage": "正在重新啟動工作階段…"
   },
-  "loadingGoose.streaming": {
-    "defaultMessage": "goose 正在處理…"
+  "loadingOrion.streaming": {
+    "defaultMessage": "orion 正在處理…"
   },
-  "loadingGoose.thinking": {
-    "defaultMessage": "goose 正在思考…"
+  "loadingOrion.thinking": {
+    "defaultMessage": "orion 正在思考…"
   },
-  "loadingGoose.waiting": {
-    "defaultMessage": "goose 正在等待…"
+  "loadingOrion.waiting": {
+    "defaultMessage": "orion 正在等待…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "要刪除此模型嗎？您之後可以重新下載。"
@@ -2009,6 +2027,18 @@
   "messageCopyLink.copy": {
     "defaultMessage": "複製"
   },
+  "messageList.hiddenMessages": {
+    "defaultMessage": "已隱藏 {count, plural, other {# 則訊息}}"
+  },
+  "messageList.modelChanged": {
+    "defaultMessage": "模型已變更：{previousModel} → {currentModel}"
+  },
+  "messageList.requestedModel": {
+    "defaultMessage": "{model} (已請求)"
+  },
+  "messageList.showAllMessages": {
+    "defaultMessage": "全部顯示"
+  },
   "messageQueue.cancel": {
     "defaultMessage": "取消"
   },
@@ -2179,6 +2209,57 @@
   },
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "供應商名稱查詢"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "上下文長度（token）"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "在 LM Studio 中載入或卸載模型。卸載會釋放 GPU 與系統記憶體，但會中斷進行中的回覆。"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "自動"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "計算中…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "關於 GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "模型在 GPU 上執行的比例。1 或 max 會將全部放在 GPU：速度最快，但需要最多顯示記憶體。0 或 off 會全部留在 CPU。粗略做法是用可用顯示記憶體除以模型在你所選上下文長度下所需的記憶體。若載入失敗或顯示記憶體不足，請調低此值。「自動」會替你計算。"
+  },
+  "modelLoader.load": {
+    "defaultMessage": "載入"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "已載入：{name}（{context} 個 token）"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "載入中…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "模型"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "未載入模型"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "目前沒有載入任何模型。"
+  },
+  "modelLoader.title": {
+    "defaultMessage": "本機模型"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "找不到 LM Studio。請安裝並執行一次。"
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "全部卸載"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "卸載中…"
   },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "設定供應商"
@@ -2354,6 +2435,9 @@
   "modelsBottomBar.localModelSettingsTitle": {
     "defaultMessage": "本機模型設定 — {modelName}"
   },
+  "modelsBottomBar.recentModels": {
+    "defaultMessage": "最近"
+  },
   "modelsBottomBar.resolvedModel": {
     "defaultMessage": "已解析的模型"
   },
@@ -2429,11 +2513,83 @@
   "navigationPanel.untitledSession": {
     "defaultMessage": "未命名工作階段"
   },
+  "networkDock.hide": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkDock.show": {
+    "defaultMessage": "Show network panel"
+  },
+  "networkPanel.appBadge": {
+    "defaultMessage": "app"
+  },
+  "networkPanel.backendBadge": {
+    "defaultMessage": "backend"
+  },
+  "networkPanel.backendUnavailable": {
+    "defaultMessage": "Backend log unavailable: {error}"
+  },
+  "networkPanel.body": {
+    "defaultMessage": "Body"
+  },
+  "networkPanel.bodyUnavailable": {
+    "defaultMessage": "Response bodies are not visible for app-level requests."
+  },
+  "networkPanel.clear": {
+    "defaultMessage": "Clear log"
+  },
+  "networkPanel.close": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkPanel.empty": {
+    "defaultMessage": "No network calls yet."
+  },
+  "networkPanel.failed": {
+    "defaultMessage": "Failed"
+  },
+  "networkPanel.filterPlaceholder": {
+    "defaultMessage": "Filter by host, path or method"
+  },
+  "networkPanel.headers": {
+    "defaultMessage": "Headers"
+  },
+  "networkPanel.noBody": {
+    "defaultMessage": "No body"
+  },
+  "networkPanel.pause": {
+    "defaultMessage": "Pause updates"
+  },
+  "networkPanel.request": {
+    "defaultMessage": "Request"
+  },
+  "networkPanel.response": {
+    "defaultMessage": "Response"
+  },
+  "networkPanel.resume": {
+    "defaultMessage": "Resume updates"
+  },
+  "networkPanel.showLocal": {
+    "defaultMessage": "Show local traffic"
+  },
+  "networkPanel.streaming": {
+    "defaultMessage": "Streaming…"
+  },
+  "networkPanel.summary": {
+    "defaultMessage": "{calls,plural,one{# call · {failed} failed} other{# calls · {failed} failed}}"
+  },
+  "networkPanel.title": {
+    "defaultMessage": "Network"
+  },
+  "networkPanel.truncated": {
+    "defaultMessage": "Showing the first part of {bytes} total."
+  },
+  "networkPanel.waiting": {
+    "defaultMessage": "Waiting for response…"
+  },
   "onboardingGuard.checkProviderErrorDescription": {
     "defaultMessage": "伺服器可能正在啟動或暫時無法使用。"
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "無法連線到 Goose 伺服器"
+    "defaultMessage": "無法連線到 Orion 伺服器"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "重試"
@@ -2442,10 +2598,10 @@
     "defaultMessage": "您的本機 AI 代理。連線 AI 模型供應商即可開始使用。"
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "歡迎使用 goose"
+    "defaultMessage": "歡迎使用 orion"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "一切就緒，您可以開始使用 goose 了。"
+    "defaultMessage": "一切就緒，您可以開始使用 orion 了。"
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "已連線到 {providerName}"
@@ -2453,20 +2609,68 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "開始使用"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "瞭解更多"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "本機模型已就緒"
   },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "匿名使用資料有助於改善 goose。我們絕不會收集您的對話、程式碼或個人資料。"
+  "orionhintsModal.close": {
+    "defaultMessage": "關閉"
   },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "隱私權"
+  "orionhintsModal.developer": {
+    "defaultMessage": "開發者"
   },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "分享匿名使用資料"
+  "orionhintsModal.dialogDescription": {
+    "defaultMessage": "提供有關您專案的額外內容，以改善與 Orion 的溝通"
+  },
+  "orionhintsModal.dialogTitle": {
+    "defaultMessage": "設定專案提示 (.orionhints)"
+  },
+  "orionhintsModal.errorReading": {
+    "defaultMessage": "讀取 .orionhints 檔案時發生錯誤：{error}"
+  },
+  "orionhintsModal.failedToAccess": {
+    "defaultMessage": "無法存取 .orionhints 檔案"
+  },
+  "orionhintsModal.failedToSave": {
+    "defaultMessage": "無法儲存 .orionhints 檔案"
+  },
+  "orionhintsModal.fileCreating": {
+    "defaultMessage": "正在於此處建立新的 .orionhints 檔案：{filePath}"
+  },
+  "orionhintsModal.fileFound": {
+    "defaultMessage": "在此處找到 .orionhints 檔案：{filePath}"
+  },
+  "orionhintsModal.helpText1": {
+    "defaultMessage": ".orionhints 是一個文字檔，用於提供有關您專案的額外內容，並改善與 Orion 的溝通。"
+  },
+  "orionhintsModal.helpText2": {
+    "defaultMessage": "請確認擴充功能頁面中已啟用 {bold} 擴充功能。使用 .orionhints 需要此擴充功能。您需要重新啟動工作階段，.orionhints 的更新才會生效。"
+  },
+  "orionhintsModal.helpText3": {
+    "defaultMessage": "如需更多資訊，請參閱 {link}。"
+  },
+  "orionhintsModal.helpTextLink": {
+    "defaultMessage": "使用 .orionhints"
+  },
+  "orionhintsModal.placeholder": {
+    "defaultMessage": "在此輸入專案提示…"
+  },
+  "orionhintsModal.save": {
+    "defaultMessage": "儲存"
+  },
+  "orionhintsModal.savedSuccessfully": {
+    "defaultMessage": "已成功儲存"
+  },
+  "orionhintsModal.saving": {
+    "defaultMessage": "正在儲存…"
+  },
+  "orionhintsSection.configure": {
+    "defaultMessage": "設定"
+  },
+  "orionhintsSection.description": {
+    "defaultMessage": "設定您專案的 .orionhints 檔案，為 Orion 提供額外內容"
+  },
+  "orionhintsSection.title": {
+    "defaultMessage": "專案提示 (.orionhints)"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "預設值"
@@ -2612,48 +2816,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "將傳遞給提供者的隱藏指示，用於引導並為您的回應補充背景資訊。"
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "錯誤類型（例如「rate_limit」、「auth」－不含詳細資料）"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "擴充功能與工具使用次數（僅名稱）"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "作業系統、版本與架構"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "所使用的提供者與模型"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "工作階段指標（持續時間、互動次數、詞元用量）"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "goose 版本與安裝方式"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "匿名使用資料有助於我們瞭解 goose 的使用情況並找出可改善的方面。"
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "我們絕不會收集您的對話、程式碼、工具引數、錯誤訊息或任何個人資料。您隨時可以在「設定」中變更此設定。"
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "隱私權詳細資料"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "我們收集的內容："
-  },
-  "messageList.hiddenMessages": {
-    "defaultMessage": "已隱藏 {count, plural, other {# 則訊息}}"
-  },
-  "messageList.modelChanged": {
-    "defaultMessage": "模型已變更：{previousModel} → {currentModel}"
-  },
-  "messageList.requestedModel": {
-    "defaultMessage": "{model} (已請求)"
-  },
-  "messageList.showAllMessages": {
-    "defaultMessage": "全部顯示"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "所有提示已重設為預設值"
   },
@@ -2703,7 +2865,7 @@
     "defaultMessage": "無法儲存提示"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "自訂在不同情境中定義 goose 行為的提示。這些提示使用 Jinja2 範本語法。修改範本變數時請務必小心，因為不正確的變更可能會破壞功能。請與社群分享任何改善內容。"
+    "defaultMessage": "自訂在不同情境中定義 orion 行為的提示。這些提示使用 Jinja2 範本語法。修改範本變數時請務必小心，因為不正確的變更可能會破壞功能。請與社群分享任何改善內容。"
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "提示編輯"
@@ -2731,6 +2893,9 @@
   },
   "promptsSettings.unsavedChanges": {
     "defaultMessage": "您有未儲存的變更"
+  },
+  "providerCard.deprecatedReplacement": {
+    "defaultMessage": "已棄用 — 請改用 {replacement}。"
   },
   "providerCard.unknownProvider": {
     "defaultMessage": "未知的提供者"
@@ -2780,8 +2945,17 @@
   "providerConfigForm.continue": {
     "defaultMessage": "繼續"
   },
+  "providerConfigForm.deviceCodeAndEnter": {
+    "defaultMessage": "並輸入："
+  },
+  "providerConfigForm.deviceCodeCopy": {
+    "defaultMessage": "複製"
+  },
   "providerConfigForm.deviceCodeFlowHint": {
     "defaultMessage": "將開啟瀏覽器視窗。驗證碼會顯示在此處，輸入驗證碼即可完成登入。"
+  },
+  "providerConfigForm.deviceCodeVisit": {
+    "defaultMessage": "前往"
   },
   "providerConfigForm.noApiKey": {
     "defaultMessage": "沒有 API 金鑰嗎？"
@@ -2793,7 +2967,7 @@
     "defaultMessage": "正在登入..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "新增此提供者的 API 金鑰以整合至 goose"
+    "defaultMessage": "新增此提供者的 API 金鑰以整合至 orion"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "將開啟瀏覽器視窗供您完成登入。"
@@ -2807,6 +2981,9 @@
   "providerConfigurationModal.checkConfigAgain": {
     "defaultMessage": "再次檢查您的組態以使用此提供者。"
   },
+  "providerConfigurationModal.chooseModel": {
+    "defaultMessage": "選擇模型"
+  },
   "providerConfigurationModal.close": {
     "defaultMessage": "關閉"
   },
@@ -2819,8 +2996,17 @@
   "providerConfigurationModal.deleteConfirmation": {
     "defaultMessage": "這將永久刪除目前的提供者組態。"
   },
+  "providerConfigurationModal.deviceCodeAndEnter": {
+    "defaultMessage": "並輸入："
+  },
+  "providerConfigurationModal.deviceCodeCopy": {
+    "defaultMessage": "複製"
+  },
   "providerConfigurationModal.deviceCodeFlowHint": {
     "defaultMessage": "將開啟瀏覽器視窗。驗證碼會顯示在此處，輸入驗證碼即可完成登入。"
+  },
+  "providerConfigurationModal.deviceCodeVisit": {
+    "defaultMessage": "前往"
   },
   "providerConfigurationModal.errorCheckingConfig": {
     "defaultMessage": "檢查此提供者組態時發生錯誤。"
@@ -2829,7 +3015,7 @@
     "defaultMessage": "錯誤"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "此提供者是在 goose 之外設定的。請依照下列步驟操作："
+    "defaultMessage": "此提供者是在 orion 之外設定的。請依照下列步驟操作："
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "返回"
@@ -2913,7 +3099,7 @@
     "defaultMessage": "正在載入提供者..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "選取一個 AI 模型提供者以開始使用 goose。您需要使用各提供者產生的 API 金鑰，這些金鑰將會加密並儲存在本機。您隨時可以在設定中變更提供者。"
+    "defaultMessage": "選取一個 AI 模型提供者以開始使用 orion。您需要使用各提供者產生的 API 金鑰，這些金鑰將會加密並儲存在本機。您隨時可以在設定中變更提供者。"
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "其他提供者"
@@ -3486,7 +3672,7 @@
     "defaultMessage": "深層連結"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "在此貼上 goose://recipe 連結…"
+    "defaultMessage": "在此貼上 orion://recipe 連結…"
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "編輯排程"
@@ -3501,7 +3687,7 @@
     "defaultMessage": "無法讀取所選檔案。"
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "無效的深層連結。請使用 goose://recipe 連結。"
+    "defaultMessage": "無效的深層連結。請使用 orion://recipe 連結。"
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "無效的檔案類型：請選擇 YAML 檔案（.yaml 或 .yml）"
@@ -3843,7 +4029,7 @@
     "defaultMessage": "聊天記錄"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "檢視並搜尋您與 Goose 過去的對話。{shortcut} 即可搜尋。"
+    "defaultMessage": "檢視並搜尋您與 Orion 過去的對話。{shortcut} 即可搜尋。"
   },
   "sessions.close": {
     "defaultMessage": "關閉"
@@ -3935,8 +4121,98 @@
   "sessions.toast.updated": {
     "defaultMessage": "已成功更新工作階段描述"
   },
+  "settings.agentLoop.operations.auto.placeholder": {
+    "defaultMessage": "自動"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
+    "defaultMessage": "已設定"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.label": {
+    "defaultMessage": "TypeSafe API 金鑰"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
+    "defaultMessage": "輸入 API 金鑰"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
+    "defaultMessage": "移除金鑰"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.save": {
+    "defaultMessage": "儲存金鑰"
+  },
+  "settings.agentLoop.operations.autoEffort.description": {
+    "defaultMessage": "使用 Jev 為每個請求選擇思考層級。請求文字會傳送至 TypeSafe AI；技能和配方斜線命令會包含展開後的本機指示。"
+  },
+  "settings.agentLoop.operations.autoEffort.title": {
+    "defaultMessage": "自動思考層級"
+  },
+  "settings.agentLoop.operations.blockLimit.label": {
+    "defaultMessage": "封鎖上限"
+  },
+  "settings.agentLoop.operations.contextCompaction.description": {
+    "defaultMessage": "在內容視窗填滿前摘要對話記錄。"
+  },
+  "settings.agentLoop.operations.contextCompaction.title": {
+    "defaultMessage": "內容壓縮"
+  },
+  "settings.agentLoop.operations.cutoff.label": {
+    "defaultMessage": "截斷值"
+  },
+  "settings.agentLoop.operations.enable": {
+    "defaultMessage": "啟用{operation}"
+  },
+  "settings.agentLoop.operations.failureTimeout.label": {
+    "defaultMessage": "失敗逾時"
+  },
+  "settings.agentLoop.operations.heading": {
+    "defaultMessage": "可設定的操作"
+  },
+  "settings.agentLoop.operations.maxTurns.description": {
+    "defaultMessage": "停止自主工作，並在繼續前詢問使用者。"
+  },
+  "settings.agentLoop.operations.maxTurns.title": {
+    "defaultMessage": "最大回合數"
+  },
+  "settings.agentLoop.operations.recipeRetry.description": {
+    "defaultMessage": "當設定的成功檢查失敗時，重新執行配方檢查。"
+  },
+  "settings.agentLoop.operations.recipeRetry.title": {
+    "defaultMessage": "重試配方"
+  },
+  "settings.agentLoop.operations.retryTimeout.label": {
+    "defaultMessage": "重試逾時"
+  },
+  "settings.agentLoop.operations.slashCommands.description": {
+    "defaultMessage": "辨識 /compact、/skills 和配方捷徑等命令。"
+  },
+  "settings.agentLoop.operations.slashCommands.title": {
+    "defaultMessage": "斜線命令"
+  },
+  "settings.agentLoop.operations.stopHooks.description": {
+    "defaultMessage": "允許掛鉤阻止完成，同時避免無限停止循環。"
+  },
+  "settings.agentLoop.operations.stopHooks.title": {
+    "defaultMessage": "停止掛鉤"
+  },
+  "settings.agentLoop.operations.threshold.label": {
+    "defaultMessage": "閾值 %"
+  },
+  "settings.agentLoop.operations.tokenLimit.label": {
+    "defaultMessage": "詞元上限"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.description": {
+    "defaultMessage": "摘要較早的工具請求和回應以節省內容。留空時自動設定截斷值。"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.title": {
+    "defaultMessage": "工具配對壓縮"
+  },
+  "settings.agentLoop.operations.turns.label": {
+    "defaultMessage": "回合"
+  },
+  "settings.agentLoop.title": {
+    "defaultMessage": "代理程式迴圈"
+  },
   "settings.appearance.description": {
-    "defaultMessage": "設定 goose 在您系統上的顯示方式"
+    "defaultMessage": "設定 orion 在您系統上的顯示方式"
   },
   "settings.appearance.title": {
     "defaultMessage": "外觀"
@@ -3951,13 +4227,13 @@
     "defaultMessage": "費用追蹤"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "在 Dock 中顯示 goose"
+    "defaultMessage": "在 Dock 中顯示 orion"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Dock 圖示"
   },
   "settings.help.description": {
-    "defaultMessage": "回報問題或申請新功能，協助我們改善 goose"
+    "defaultMessage": "回報問題或申請新功能，協助我們改善 orion"
   },
   "settings.help.reportBug": {
     "defaultMessage": "回報錯誤"
@@ -3969,7 +4245,7 @@
     "defaultMessage": "說明與意見回饋"
   },
   "settings.language.description": {
-    "defaultMessage": "選擇 goose 的顯示語言"
+    "defaultMessage": "選擇 orion 的顯示語言"
   },
   "settings.language.dutch": {
     "defaultMessage": "荷蘭語"
@@ -4029,7 +4305,7 @@
     "defaultMessage": "中文（繁體）"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "在選單列中顯示 goose"
+    "defaultMessage": "在選單列中顯示 orion"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "選單列圖示"
@@ -4050,7 +4326,7 @@
     "defaultMessage": "點選「通知」"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "在應用程式清單中找到並選取 goose"
+    "defaultMessage": "在應用程式清單中找到並選取 orion"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "啟用通知並依需求調整設定"
@@ -4068,7 +4344,7 @@
     "defaultMessage": "前往「系統」>「通知」"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "在應用程式清單中找到並選取 goose"
+    "defaultMessage": "在應用程式清單中找到並選取 orion"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "開啟通知並依需求調整設定"
@@ -4077,7 +4353,7 @@
     "defaultMessage": "開啟設定"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "當視窗在背景執行時，Goose 完成工作後發出通知"
+    "defaultMessage": "當視窗在背景執行時，Orion 完成工作後發出通知"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "工作完成通知"
@@ -4086,22 +4362,16 @@
     "defaultMessage": "通知"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "在 goose 執行工作時讓電腦保持喚醒狀態（螢幕仍可鎖定）"
+    "defaultMessage": "在 orion 執行工作時讓電腦保持喚醒狀態（螢幕仍可鎖定）"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "防止睡眠"
   },
   "settings.theme.description": {
-    "defaultMessage": "自訂 goose 的外觀與風格"
+    "defaultMessage": "自訂 orion 的外觀與風格"
   },
   "settings.theme.title": {
     "defaultMessage": "佈景主題"
-  },
-  "settings.updates.description": {
-    "defaultMessage": "檢查並安裝更新，讓 goose 保持最佳運作狀態"
-  },
-  "settings.updates.title": {
-    "defaultMessage": "更新"
   },
   "settings.version.title": {
     "defaultMessage": "版本"
@@ -4179,7 +4449,7 @@
     "defaultMessage": "找不到符合的技能"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "技能會從 ~/.config/agents/skills/、.goose/skills/ 或其他支援目錄中的 SKILL.md 檔案載入。"
+    "defaultMessage": "技能會從 ~/.config/agents/skills/、.orion/skills/ 或其他支援目錄中的 SKILL.md 檔案載入。"
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "未安裝任何技能"
@@ -4188,7 +4458,7 @@
     "defaultMessage": "搜尋技能..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "檢視可擴充 Goose 功能的已安裝技能。{shortcut} 即可搜尋。"
+    "defaultMessage": "檢視可擴充 Orion 功能的已安裝技能。{shortcut} 即可搜尋。"
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "技能"
@@ -4445,96 +4715,6 @@
   "systemMemoryBars.vram": {
     "defaultMessage": "VRAM"
   },
-  "modelLoader.contextLength": {
-    "defaultMessage": "上下文長度（token）"
-  },
-  "modelLoader.description": {
-    "defaultMessage": "在 LM Studio 中載入或卸載模型。卸載會釋放 GPU 與系統記憶體，但會中斷進行中的回覆。"
-  },
-  "modelLoader.gpuOffload": {
-    "defaultMessage": "GPU offload"
-  },
-  "modelLoader.gpuAuto": {
-    "defaultMessage": "自動"
-  },
-  "modelLoader.gpuAutoCalculating": {
-    "defaultMessage": "計算中…"
-  },
-  "modelLoader.gpuOffloadAbout": {
-    "defaultMessage": "關於 GPU offload"
-  },
-  "modelLoader.gpuOffloadHelp": {
-    "defaultMessage": "模型在 GPU 上執行的比例。1 或 max 會將全部放在 GPU：速度最快，但需要最多顯示記憶體。0 或 off 會全部留在 CPU。粗略做法是用可用顯示記憶體除以模型在你所選上下文長度下所需的記憶體。若載入失敗或顯示記憶體不足，請調低此值。「自動」會替你計算。"
-  },
-  "modelLoader.load": {
-    "defaultMessage": "載入"
-  },
-  "modelLoader.loadedNow": {
-    "defaultMessage": "已載入：{name}（{context} 個 token）"
-  },
-  "modelLoader.loading": {
-    "defaultMessage": "載入中…"
-  },
-  "modelLoader.model": {
-    "defaultMessage": "模型"
-  },
-  "modelLoader.none": {
-    "defaultMessage": "未載入模型"
-  },
-  "modelLoader.nothingLoaded": {
-    "defaultMessage": "目前沒有載入任何模型。"
-  },
-  "modelLoader.title": {
-    "defaultMessage": "本機模型"
-  },
-  "modelLoader.unavailable": {
-    "defaultMessage": "找不到 LM Studio。請安裝並執行一次。"
-  },
-  "modelLoader.unload": {
-    "defaultMessage": "全部卸載"
-  },
-  "modelLoader.unloading": {
-    "defaultMessage": "卸載中…"
-  },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "您願意分享匿名使用資料以協助改善 goose 嗎？我們絕不會收集您的對話、程式碼或個人資料。"
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "協助改善 goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "瞭解詳情"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "好的，分享匿名使用資料"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "不用了，謝謝"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "設定錯誤"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "控制您的資料使用方式"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "瞭解詳情"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "無法載入遙測設定。"
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "隱私"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "分享匿名使用統計資料以協助改善 goose。"
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "匿名使用資料"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "無法更新遙測設定。"
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -4607,65 +4787,8 @@
   "toolConfirmation.allowToolCallWithName": {
     "defaultMessage": "允許 {toolName}？"
   },
-  "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose 想要呼叫 {toolName}。要允許嗎？"
-  },
-  "updateSection.autoDownload": {
-    "defaultMessage": "Goose 會在背景下載更新，並於您下次結束或重新啟動時安裝。"
-  },
-  "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "已透過 GOOSE_DISABLE_AUTO_DOWNLOAD 環境變數停用自動下載。"
-  },
-  "updateSection.autoDownloadDisabledNote": {
-    "defaultMessage": "已停用自動下載。請點選「立即下載」以手動下載。"
-  },
-  "updateSection.checkForUpdates": {
-    "defaultMessage": "檢查更新"
-  },
-  "updateSection.checking": {
-    "defaultMessage": "正在檢查更新..."
-  },
-  "updateSection.currentVersion": {
-    "defaultMessage": "目前版本"
-  },
-  "updateSection.disableAutoDownload": {
-    "defaultMessage": "停用自動下載更新"
-  },
-  "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "啟用後，Goose 會通知您有新版本，但不會自動下載。"
-  },
-  "updateSection.downloadNow": {
-    "defaultMessage": "立即下載"
-  },
-  "updateSection.downloadReady": {
-    "defaultMessage": "更新已下載完成並可供安裝！"
-  },
-  "updateSection.downloadingProgress": {
-    "defaultMessage": "正在下載更新... {percent}%"
-  },
-  "updateSection.downloadingUpdate": {
-    "defaultMessage": "正在下載更新..."
-  },
-  "updateSection.installAndRestart": {
-    "defaultMessage": "安裝並重新啟動"
-  },
-  "updateSection.latestVersion": {
-    "defaultMessage": "您執行的是最新版本！"
-  },
-  "updateSection.loading": {
-    "defaultMessage": "載入中..."
-  },
-  "updateSection.upToDate": {
-    "defaultMessage": "（為最新版本）"
-  },
-  "updateSection.updateAvailable": {
-    "defaultMessage": "有可用的更新！"
-  },
-  "updateSection.versionAvailable": {
-    "defaultMessage": "→ 有可用的 {version}"
-  },
-  "updateSection.versionIsAvailable": {
-    "defaultMessage": "{version} 版本已可使用"
+  "toolConfirmation.orionWouldLikeToCallWithName": {
+    "defaultMessage": "Orion 想要呼叫 {toolName}。要允許嗎？"
   },
   "userMessage.cancel": {
     "defaultMessage": "取消"
@@ -4717,200 +4840,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "從訊息中移除圖片"
-  },
-  "modelsBottomBar.recentModels": {
-    "defaultMessage": "最近"
-  },
-  "providerConfigurationModal.chooseModel": {
-    "defaultMessage": "選擇模型"
-  },
-  "providerCard.deprecatedReplacement": {
-    "defaultMessage": "已棄用 — 請改用 {replacement}。"
-  },
-  "acpReadinessPanel.adapterFound": {
-    "defaultMessage": "已找到 ACP 轉接器"
-  },
-  "acpReadinessPanel.adapterNotFound": {
-    "defaultMessage": "找不到 ACP 轉接器"
-  },
-  "acpReadinessPanel.authenticationHelp": {
-    "defaultMessage": "請透過提供者 CLI 登入，然後再次檢查。"
-  },
-  "acpReadinessPanel.checkAgain": {
-    "defaultMessage": "再次檢查"
-  },
-  "acpReadinessPanel.checking": {
-    "defaultMessage": "正在檢查…"
-  },
-  "acpReadinessPanel.connected": {
-    "defaultMessage": "連線成功"
-  },
-  "acpReadinessPanel.connectionNotChecked": {
-    "defaultMessage": "請先檢查帳戶連線，然後再繼續。"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "並輸入："
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "複製"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "前往"
-  },
-  "providerConfigurationModal.deviceCodeAndEnter": {
-    "defaultMessage": "並輸入："
-  },
-  "providerConfigurationModal.deviceCodeCopy": {
-    "defaultMessage": "複製"
-  },
-  "providerConfigurationModal.deviceCodeVisit": {
-    "defaultMessage": "前往"
-  },
-  "contextWindowIndicator.open": {
-    "defaultMessage": "已使用 {used} / {limit} 個 token。查看上下文視窗內容"
-  },
-  "contextXray.compactNow": {
-    "defaultMessage": "立即壓縮"
-  },
-  "contextXray.free": {
-    "defaultMessage": "空閒"
-  },
-  "contextXray.loadError": {
-    "defaultMessage": "無法載入上下文報告。"
-  },
-  "contextXray.modelSummary": {
-    "defaultMessage": "{model} · {limit} token 上下文視窗"
-  },
-  "contextXray.refresh": {
-    "defaultMessage": "重新整理"
-  },
-  "contextXray.retry": {
-    "defaultMessage": "重試"
-  },
-  "contextXray.title": {
-    "defaultMessage": "上下文視窗"
-  },
-  "contextXray.tokenizerNote": {
-    "defaultMessage": "token 數量由 o200k 分詞器估算。"
-  },
-  "contextXray.usage": {
-    "defaultMessage": "/ {limit} 個 token · 佔上下文視窗的 {percent}"
-  },
-  "contextXray.category.additionalInstructions": {
-    "defaultMessage": "指令與提示"
-  },
-  "contextXray.category.compactionSummary": {
-    "defaultMessage": "壓縮摘要"
-  },
-  "contextXray.category.extensionInstructions": {
-    "defaultMessage": "擴充功能指令"
-  },
-  "contextXray.category.messages": {
-    "defaultMessage": "對話"
-  },
-  "contextXray.category.systemPrompt": {
-    "defaultMessage": "系統提示詞"
-  },
-  "contextXray.category.toolDefinitions": {
-    "defaultMessage": "工具定義"
-  },
-  "contextXray.category.turnContext": {
-    "defaultMessage": "回合上下文"
-  },
-  "settings.agentLoop.operations.auto.placeholder": {
-    "defaultMessage": "自動"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
-    "defaultMessage": "已設定"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.label": {
-    "defaultMessage": "TypeSafe API 金鑰"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
-    "defaultMessage": "輸入 API 金鑰"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
-    "defaultMessage": "移除金鑰"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.save": {
-    "defaultMessage": "儲存金鑰"
-  },
-  "settings.agentLoop.operations.autoEffort.description": {
-    "defaultMessage": "使用 Jev 為每個請求選擇思考層級。請求文字會傳送至 TypeSafe AI；技能和配方斜線命令會包含展開後的本機指示。"
-  },
-  "settings.agentLoop.operations.autoEffort.title": {
-    "defaultMessage": "自動思考層級"
-  },
-  "settings.agentLoop.operations.blockLimit.label": {
-    "defaultMessage": "封鎖上限"
-  },
-  "settings.agentLoop.operations.contextCompaction.description": {
-    "defaultMessage": "在內容視窗填滿前摘要對話記錄。"
-  },
-  "settings.agentLoop.operations.contextCompaction.title": {
-    "defaultMessage": "內容壓縮"
-  },
-  "settings.agentLoop.operations.cutoff.label": {
-    "defaultMessage": "截斷值"
-  },
-  "settings.agentLoop.operations.enable": {
-    "defaultMessage": "啟用{operation}"
-  },
-  "settings.agentLoop.operations.failureTimeout.label": {
-    "defaultMessage": "失敗逾時"
-  },
-  "settings.agentLoop.operations.heading": {
-    "defaultMessage": "可設定的操作"
-  },
-  "settings.agentLoop.operations.maxTurns.description": {
-    "defaultMessage": "停止自主工作，並在繼續前詢問使用者。"
-  },
-  "settings.agentLoop.operations.maxTurns.title": {
-    "defaultMessage": "最大回合數"
-  },
-  "settings.agentLoop.operations.recipeRetry.description": {
-    "defaultMessage": "當設定的成功檢查失敗時，重新執行配方檢查。"
-  },
-  "settings.agentLoop.operations.recipeRetry.title": {
-    "defaultMessage": "重試配方"
-  },
-  "settings.agentLoop.operations.retryTimeout.label": {
-    "defaultMessage": "重試逾時"
-  },
-  "settings.agentLoop.operations.slashCommands.description": {
-    "defaultMessage": "辨識 /compact、/skills 和配方捷徑等命令。"
-  },
-  "settings.agentLoop.operations.slashCommands.title": {
-    "defaultMessage": "斜線命令"
-  },
-  "settings.agentLoop.operations.stopHooks.description": {
-    "defaultMessage": "允許掛鉤阻止完成，同時避免無限停止循環。"
-  },
-  "settings.agentLoop.operations.stopHooks.title": {
-    "defaultMessage": "停止掛鉤"
-  },
-  "settings.agentLoop.operations.threshold.label": {
-    "defaultMessage": "閾值 %"
-  },
-  "settings.agentLoop.operations.tokenLimit.label": {
-    "defaultMessage": "詞元上限"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "摘要較早的工具請求和回應以節省內容。留空時自動設定截斷值。"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.title": {
-    "defaultMessage": "工具配對壓縮"
-  },
-  "settings.agentLoop.operations.turns.label": {
-    "defaultMessage": "回合"
-  },
-  "settings.agentLoop.title": {
-    "defaultMessage": "代理程式迴圈"
-  },
-  "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} 自行保存對話歷史，只從 goose 接收最新的提示，因此沒有可拆解的請求。"
-  },
-  "contextXray.autoCompactionPending": {
-    "defaultMessage": "已超過自動壓縮閾值：在送出下一個請求之前會先壓縮對話。"
   }
 }

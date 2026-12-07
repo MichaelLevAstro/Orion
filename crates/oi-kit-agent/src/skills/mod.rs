@@ -12,7 +12,7 @@ pub use operation::{SkillOperation, SkillSource, LOAD_SKILL_TOOL_NAME};
 
 use anyhow::Result;
 use arguments::apply_skill_arguments;
-use goose_acp_types::custom_requests::SourceEntry;
+use orion_acp_types::custom_requests::SourceEntry;
 use std::path::Path;
 
 fn skill_argument_names(skill: &SourceEntry) -> Vec<String> {

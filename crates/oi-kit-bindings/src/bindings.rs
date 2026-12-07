@@ -1,7 +1,7 @@
 //! In-process uniffi bindings for oi-kit.
 //!
 //! This is the API surface exposed to Python and Kotlin. It focuses on native
-//! Goose providers and mirrors the provider message/tool/streaming model closely
+//! Orion providers and mirrors the provider message/tool/streaming model closely
 //! enough for Kotlin agent frameworks to avoid JSON-only shims for common paths.
 
 use std::{collections::HashMap, future::Future, sync::Arc, sync::OnceLock, time::Duration};
@@ -11,18 +11,18 @@ use futures::StreamExt;
 use oi_kit_providers::{
     anthropic::AnthropicProviderBuilder,
     api_client::{ApiClient, AuthMethod},
-    base::{MessageStream, ModelInfo, Provider as GooseProvider},
+    base::{MessageStream, ModelInfo, Provider as OrionProvider},
     conversation::{
-        message::{Message, MessageContent as GooseMessageContent},
+        message::{Message, MessageContent as OrionMessageContent},
         token_usage::ProviderUsage,
     },
-    databricks::DatabricksProvider as GooseDatabricksProvider,
+    databricks::DatabricksProvider as OrionDatabricksProvider,
     databricks_auth::DatabricksAuth,
-    databricks_v2::DatabricksV2Provider as GooseDatabricksV2Provider,
+    databricks_v2::DatabricksV2Provider as OrionDatabricksV2Provider,
     decision::{
-        DecisionAnswer as GooseDecisionAnswer, DecisionProvider as GooseDecisionProvider,
-        DecisionQuestion as GooseDecisionQuestion, DecisionRequest as GooseDecisionRequest,
-        NoulCriteria as GooseNoulCriteria,
+        DecisionAnswer as OrionDecisionAnswer, DecisionProvider as OrionDecisionProvider,
+        DecisionQuestion as OrionDecisionQuestion, DecisionRequest as OrionDecisionRequest,
+        NoulCriteria as OrionNoulCriteria,
     },
     declarative::{DeclarativeProviderConfig, EnvKeyResolver},
     documents::{document_media_type_is_supported, SUPPORTED_DOCUMENT_MEDIA_TYPES},
@@ -248,26 +248,26 @@ pub enum MessageContent {
 }
 
 impl ProviderMessage {
-    fn to_goose_message(&self) -> Result<Option<Message>, OiKitError> {
+    fn to_orion_message(&self) -> Result<Option<Message>, OiKitError> {
         let role = match self.role {
             MessageRole::User | MessageRole::Tool => Role::User,
             MessageRole::Assistant => Role::Assistant,
         };
         let mut message = Message::new(role, chrono_now(), Vec::new());
         for content in &self.content {
-            message = message.with_content(content.to_goose_content()?);
+            message = message.with_content(content.to_orion_content()?);
         }
         Ok(Some(message))
     }
 }
 
 impl MessageContent {
-    fn to_goose_content(&self) -> Result<GooseMessageContent, OiKitError> {
+    fn to_orion_content(&self) -> Result<OrionMessageContent, OiKitError> {
         match self {
             MessageContent::Text { text } => {
-                Ok(GooseMessageContent::text(sanitize_unicode_tags(text)))
+                Ok(OrionMessageContent::text(sanitize_unicode_tags(text)))
             }
-            MessageContent::Image { mime_type, data } => Ok(GooseMessageContent::image(
+            MessageContent::Image { mime_type, data } => Ok(OrionMessageContent::image(
                 base64::engine::general_purpose::STANDARD.encode(data),
                 mime_type.clone(),
             )),
@@ -282,7 +282,7 @@ impl MessageContent {
                         SUPPORTED_DOCUMENT_MEDIA_TYPES.join(", ")
                     )));
                 }
-                Ok(GooseMessageContent::document(
+                Ok(OrionMessageContent::document(
                     base64::engine::general_purpose::STANDARD.encode(data),
                     mime_type.clone(),
                     name.clone(),
@@ -306,7 +306,7 @@ impl MessageContent {
                         Ok(CallToolRequestParams::new(name.clone()).with_arguments(arguments))
                     }
                 };
-                Ok(GooseMessageContent::tool_request_with_metadata(
+                Ok(OrionMessageContent::tool_request_with_metadata(
                     id.clone(),
                     tool_call,
                     metadata.as_ref(),
@@ -327,17 +327,17 @@ impl MessageContent {
                         None,
                     ))
                 };
-                Ok(GooseMessageContent::tool_response(id.clone(), tool_result))
+                Ok(OrionMessageContent::tool_response(id.clone(), tool_result))
             }
             MessageContent::Thinking {
                 thinking,
                 signature,
-            } => Ok(GooseMessageContent::thinking(
+            } => Ok(OrionMessageContent::thinking(
                 thinking.clone(),
                 signature.clone(),
             )),
             MessageContent::RedactedThinking { data } => {
-                Ok(GooseMessageContent::redacted_thinking(data.clone()))
+                Ok(OrionMessageContent::redacted_thinking(data.clone()))
             }
         }
     }
@@ -346,18 +346,18 @@ impl MessageContent {
     /// an assistant turn without reparsing `message_json`. Thinking signatures
     /// and redacted payloads are carried through verbatim: providers reject
     /// replayed thinking blocks whose signature was dropped or altered.
-    fn from_goose_content(content: &GooseMessageContent) -> Option<Self> {
+    fn from_orion_content(content: &OrionMessageContent) -> Option<Self> {
         match content {
-            GooseMessageContent::Text(text) => Some(MessageContent::Text {
+            OrionMessageContent::Text(text) => Some(MessageContent::Text {
                 text: text.text.clone(),
             }),
-            GooseMessageContent::Image(image) => Some(MessageContent::Image {
+            OrionMessageContent::Image(image) => Some(MessageContent::Image {
                 mime_type: image.mime_type.clone(),
                 data: base64::engine::general_purpose::STANDARD
                     .decode(&image.data)
                     .ok()?,
             }),
-            GooseMessageContent::ToolRequest(request) => {
+            OrionMessageContent::ToolRequest(request) => {
                 let provider_metadata_json = request
                     .metadata
                     .as_ref()
@@ -382,11 +382,11 @@ impl MessageContent {
                     }),
                 }
             }
-            GooseMessageContent::Thinking(thinking) => Some(MessageContent::Thinking {
+            OrionMessageContent::Thinking(thinking) => Some(MessageContent::Thinking {
                 thinking: thinking.thinking.clone(),
                 signature: thinking.signature.clone(),
             }),
-            GooseMessageContent::RedactedThinking(redacted) => {
+            OrionMessageContent::RedactedThinking(redacted) => {
                 Some(MessageContent::RedactedThinking {
                     data: redacted.data.clone(),
                 })
@@ -453,7 +453,7 @@ pub struct ProviderTool {
 }
 
 impl ProviderTool {
-    fn to_goose_tool(&self) -> Result<Tool, OiKitError> {
+    fn to_orion_tool(&self) -> Result<Tool, OiKitError> {
         let schema = parse_json_object(&self.input_schema_json)?;
         let mut tool = Tool::new(self.name.clone(), self.description.clone(), schema);
         if let Some(annotations_json) = &self.annotations_json {
@@ -517,7 +517,7 @@ impl From<ModelInfo> for ProviderModelInfo {
 }
 
 impl ProviderModelConfig {
-    fn to_goose_model_config(
+    fn to_orion_model_config(
         &self,
         provider_name: &str,
         declared: &DeclaredVision,
@@ -764,12 +764,12 @@ struct DeclaredVision {
 }
 
 struct ProviderHandle {
-    provider: Arc<dyn GooseProvider>,
+    provider: Arc<dyn OrionProvider>,
     declared: DeclaredVision,
 }
 
 impl ProviderHandle {
-    fn new(provider: Box<dyn GooseProvider>, declared: DeclaredVision) -> Self {
+    fn new(provider: Box<dyn OrionProvider>, declared: DeclaredVision) -> Self {
         Self {
             provider: Arc::from(provider),
             declared,
@@ -781,7 +781,7 @@ impl ProviderHandle {
     }
 
     fn model_config(&self, model: &ProviderModelConfig) -> Result<ModelConfig, OiKitError> {
-        model.to_goose_model_config(self.provider.get_name(), &self.declared)
+        model.to_orion_model_config(self.provider.get_name(), &self.declared)
     }
 
     async fn context_limit(&self, model: ProviderModelConfig) -> Result<usize, OiKitError> {
@@ -884,7 +884,7 @@ impl ProviderHandle {
             content: message
                 .content
                 .iter()
-                .filter_map(MessageContent::from_goose_content)
+                .filter_map(MessageContent::from_orion_content)
                 .collect(),
             usage: Some(Usage::from_provider_usage(&usage)?),
         };
@@ -922,12 +922,12 @@ where
 fn convert_messages(messages: Vec<ProviderMessage>) -> Result<Vec<Message>, OiKitError> {
     messages
         .iter()
-        .filter_map(|message| message.to_goose_message().transpose())
+        .filter_map(|message| message.to_orion_message().transpose())
         .collect()
 }
 
 fn convert_tools(tools: Vec<ProviderTool>) -> Result<Vec<Tool>, OiKitError> {
-    tools.iter().map(ProviderTool::to_goose_tool).collect()
+    tools.iter().map(ProviderTool::to_orion_tool).collect()
 }
 
 #[derive(Debug, Clone, uniffi::Enum)]
@@ -988,7 +988,7 @@ pub struct DecisionResponse {
     pub provider: Option<String>,
 }
 
-impl TryFrom<DecisionRequest> for GooseDecisionRequest {
+impl TryFrom<DecisionRequest> for OrionDecisionRequest {
     type Error = OiKitError;
 
     fn try_from(value: DecisionRequest) -> Result<Self, Self::Error> {
@@ -1004,7 +1004,7 @@ impl TryFrom<DecisionRequest> for GooseDecisionRequest {
     }
 }
 
-impl From<DecisionQuestion> for GooseDecisionQuestion {
+impl From<DecisionQuestion> for OrionDecisionQuestion {
     fn from(value: DecisionQuestion) -> Self {
         match value {
             DecisionQuestion::Noul {
@@ -1012,7 +1012,7 @@ impl From<DecisionQuestion> for GooseDecisionQuestion {
                 criteria,
             } => Self::Noul {
                 instructions,
-                criteria: criteria.map(|criteria| GooseNoulCriteria {
+                criteria: criteria.map(|criteria| OrionNoulCriteria {
                     true_description: criteria.true_description,
                     false_description: criteria.false_description,
                 }),
@@ -1053,11 +1053,11 @@ impl From<oi_kit_providers::decision::DecisionResponse> for DecisionResponse {
     }
 }
 
-impl From<GooseDecisionAnswer> for DecisionAnswer {
-    fn from(value: GooseDecisionAnswer) -> Self {
+impl From<OrionDecisionAnswer> for DecisionAnswer {
+    fn from(value: OrionDecisionAnswer) -> Self {
         match value {
-            GooseDecisionAnswer::Noul { noul } => Self::Noul { noul },
-            GooseDecisionAnswer::Choice {
+            OrionDecisionAnswer::Noul { noul } => Self::Noul { noul },
+            OrionDecisionAnswer::Choice {
                 choice,
                 confidence,
                 probabilities,
@@ -1066,7 +1066,7 @@ impl From<GooseDecisionAnswer> for DecisionAnswer {
                 confidence,
                 probabilities,
             },
-            GooseDecisionAnswer::Score {
+            OrionDecisionAnswer::Score {
                 score,
                 confidence,
                 legend,
@@ -1092,7 +1092,7 @@ impl From<GooseDecisionAnswer> for DecisionAnswer {
 
 #[derive(uniffi::Object)]
 pub struct DecisionProvider {
-    provider: Arc<dyn GooseDecisionProvider>,
+    provider: Arc<dyn OrionDecisionProvider>,
 }
 
 #[uniffi::export]
@@ -1115,11 +1115,11 @@ pub struct Provider {
 }
 
 impl Provider {
-    fn new(provider: Box<dyn GooseProvider>) -> Arc<Self> {
+    fn new(provider: Box<dyn OrionProvider>) -> Arc<Self> {
         Self::new_declarative(provider, DeclaredVision::default())
     }
 
-    fn new_declarative(provider: Box<dyn GooseProvider>, declared: DeclaredVision) -> Arc<Self> {
+    fn new_declarative(provider: Box<dyn OrionProvider>, declared: DeclaredVision) -> Arc<Self> {
         Arc::new(Self {
             handle: ProviderHandle::new(provider, declared),
         })
@@ -1194,7 +1194,7 @@ impl Provider {
     ) -> Result<CompactionSummary, OiKitError> {
         let messages: Vec<Message> = messages
             .iter()
-            .map(CompactionMessage::to_goose_message)
+            .map(CompactionMessage::to_orion_message)
             .collect();
         let templates = templates.map(Into::into).unwrap_or_default();
         let model = oi_kit_context_management::ProviderModel::new(
@@ -1228,7 +1228,7 @@ pub struct CompactionMessage {
 }
 
 impl CompactionMessage {
-    fn to_goose_message(&self) -> Message {
+    fn to_orion_message(&self) -> Message {
         let role = match self.role {
             MessageRole::User | MessageRole::Tool => Role::User,
             MessageRole::Assistant => Role::Assistant,
@@ -1292,7 +1292,7 @@ pub fn declarative_provider_from_json(json: String) -> Result<Arc<Provider>, OiK
     Ok(Provider::new_declarative(provider, declared))
 }
 
-fn decision_provider(provider: impl GooseDecisionProvider + 'static) -> Arc<DecisionProvider> {
+fn decision_provider(provider: impl OrionDecisionProvider + 'static) -> Arc<DecisionProvider> {
     Arc::new(DecisionProvider {
         provider: Arc::new(provider),
     })
@@ -1511,8 +1511,8 @@ pub fn databricks_default_model() -> String {
 
 #[uniffi::export]
 pub fn databricks_provider(host: String, token: String) -> Result<Arc<Provider>, OiKitError> {
-    let retry_config = GooseDatabricksProvider::load_retry_config(|key| std::env::var(key).ok());
-    let provider = GooseDatabricksProvider::new(
+    let retry_config = OrionDatabricksProvider::load_retry_config(|key| std::env::var(key).ok());
+    let provider = OrionDatabricksProvider::new(
         host,
         DatabricksAuth::token(token),
         retry_config,
@@ -1539,8 +1539,8 @@ pub fn databricks_v2_provider(
     token: String,
     gateway_path: Option<String>,
 ) -> Result<Arc<Provider>, OiKitError> {
-    let retry_config = GooseDatabricksV2Provider::load_retry_config(|key| std::env::var(key).ok());
-    let provider = GooseDatabricksV2Provider::new(
+    let retry_config = OrionDatabricksV2Provider::load_retry_config(|key| std::env::var(key).ok());
+    let provider = OrionDatabricksV2Provider::new(
         host,
         DatabricksAuth::token(token),
         retry_config,
@@ -1654,12 +1654,12 @@ fn message_to_chunks(message: Message) -> Vec<StreamChunk> {
         .content
         .into_iter()
         .filter_map(|content| match content {
-            GooseMessageContent::Text(text) if !text.text.is_empty() => {
+            OrionMessageContent::Text(text) if !text.text.is_empty() => {
                 Some(StreamChunk::TextChunk {
                     text: text.text.clone(),
                 })
             }
-            GooseMessageContent::ToolRequest(request) => {
+            OrionMessageContent::ToolRequest(request) => {
                 let index = request.provider_index();
                 let provider_metadata_json = request
                     .metadata
@@ -1687,11 +1687,11 @@ fn message_to_chunks(message: Message) -> Vec<StreamChunk> {
                     }),
                 }
             }
-            GooseMessageContent::Thinking(thinking) => Some(StreamChunk::ThinkingChunk {
+            OrionMessageContent::Thinking(thinking) => Some(StreamChunk::ThinkingChunk {
                 thinking: thinking.thinking,
                 signature: thinking.signature,
             }),
-            GooseMessageContent::RedactedThinking(redacted) => {
+            OrionMessageContent::RedactedThinking(redacted) => {
                 Some(StreamChunk::RedactedThinkingChunk {
                     data: redacted.data,
                 })
@@ -1778,7 +1778,7 @@ mod tests {
         };
 
         assert!(config
-            .to_goose_model_config("openai", &DeclaredVision::default())
+            .to_orion_model_config("openai", &DeclaredVision::default())
             .is_err());
     }
 
@@ -1790,7 +1790,7 @@ mod tests {
             ..base_model_config()
         };
         config
-            .to_goose_model_config("fireworks-live", declared)
+            .to_orion_model_config("fireworks-live", declared)
             .unwrap()
             .supports_vision
     }
@@ -1854,7 +1854,7 @@ mod tests {
                 text: "what is the capital of France?".to_string(),
             }],
         }
-        .to_goose_message()
+        .to_orion_message()
         .unwrap()
         .unwrap();
 
@@ -1871,11 +1871,11 @@ mod tests {
                 name: Some("q3-report.pdf".to_string()),
             }],
         }
-        .to_goose_message()
+        .to_orion_message()
         .unwrap()
         .unwrap();
 
-        let GooseMessageContent::Document(document) = &message.content[0] else {
+        let OrionMessageContent::Document(document) = &message.content[0] else {
             panic!("expected document content");
         };
         assert_eq!(document.mime_type, "application/pdf");
@@ -1898,7 +1898,7 @@ mod tests {
                 name: Some("q3-report.pdf".to_string()),
             }],
         }
-        .to_goose_message()
+        .to_orion_message()
         .unwrap()
         .unwrap();
 
@@ -1919,7 +1919,7 @@ mod tests {
             data: b"rows".to_vec(),
             name: Some("rows.csv".to_string()),
         }
-        .to_goose_content()
+        .to_orion_content()
         .unwrap_err();
 
         assert!(error.to_string().contains("text/csv"), "{error}");
@@ -1935,7 +1935,7 @@ mod tests {
                 .to_string(),
             annotations_json: None,
         }
-        .to_goose_tool()
+        .to_orion_tool()
         .unwrap();
 
         assert_eq!(tool.name.as_ref(), "lookup");
@@ -1986,10 +1986,10 @@ mod tests {
             success: true,
             content_json: r#"{"type":"text","text":"done"}"#.to_string(),
         }
-        .to_goose_content()
+        .to_orion_content()
         .unwrap();
 
-        let GooseMessageContent::ToolResponse(response) = content else {
+        let OrionMessageContent::ToolResponse(response) = content else {
             panic!("expected tool response");
         };
         let result = response.tool_result.unwrap();
@@ -2001,11 +2001,11 @@ mod tests {
         cache_read: Option<i64>,
         cache_write: Option<i64>,
     ) -> ProviderUsage {
-        use oi_kit_providers::conversation::token_usage::Usage as GooseUsage;
+        use oi_kit_providers::conversation::token_usage::Usage as OrionUsage;
 
         ProviderUsage::new(
             "test-model".to_string(),
-            GooseUsage::new(Some(100), Some(20), Some(120))
+            OrionUsage::new(Some(100), Some(20), Some(120))
                 .with_cache_tokens(cache_read, cache_write),
         )
     }
@@ -2038,14 +2038,14 @@ mod tests {
             signature: "ErUBCkYIBRgCIkAe0pAQ==".to_string(),
         };
 
-        let goose = original.to_goose_content().unwrap();
-        let GooseMessageContent::Thinking(thinking) = &goose else {
+        let orion = original.to_orion_content().unwrap();
+        let OrionMessageContent::Thinking(thinking) = &orion else {
             panic!("expected thinking content");
         };
         assert_eq!(thinking.thinking, "step one, then step two");
         assert_eq!(thinking.signature, "ErUBCkYIBRgCIkAe0pAQ==");
 
-        let round_tripped = MessageContent::from_goose_content(&goose).unwrap();
+        let round_tripped = MessageContent::from_orion_content(&orion).unwrap();
         let MessageContent::Thinking {
             thinking,
             signature,
@@ -2063,13 +2063,13 @@ mod tests {
             data: "EroBCkYIBRgCKkBb0pAQopaque".to_string(),
         };
 
-        let goose = original.to_goose_content().unwrap();
-        let GooseMessageContent::RedactedThinking(redacted) = &goose else {
+        let orion = original.to_orion_content().unwrap();
+        let OrionMessageContent::RedactedThinking(redacted) = &orion else {
             panic!("expected redacted thinking content");
         };
         assert_eq!(redacted.data, "EroBCkYIBRgCKkBb0pAQopaque");
 
-        let round_tripped = MessageContent::from_goose_content(&goose).unwrap();
+        let round_tripped = MessageContent::from_orion_content(&orion).unwrap();
         let MessageContent::RedactedThinking { data } = round_tripped else {
             panic!("expected redacted thinking content");
         };
@@ -2089,8 +2089,8 @@ mod tests {
             tool_error_json: None,
         };
 
-        let goose = original.to_goose_content().unwrap();
-        let GooseMessageContent::ToolRequest(request) = &goose else {
+        let orion = original.to_orion_content().unwrap();
+        let OrionMessageContent::ToolRequest(request) = &orion else {
             panic!("expected tool request");
         };
         assert_eq!(
@@ -2098,7 +2098,7 @@ mod tests {
             "nested_sig_xyz789"
         );
 
-        let round_tripped = MessageContent::from_goose_content(&goose).unwrap();
+        let round_tripped = MessageContent::from_orion_content(&orion).unwrap();
         let MessageContent::ToolRequest {
             provider_metadata_json,
             ..
@@ -2142,7 +2142,7 @@ mod tests {
         let content: Vec<MessageContent> = message
             .content
             .iter()
-            .filter_map(MessageContent::from_goose_content)
+            .filter_map(MessageContent::from_orion_content)
             .collect();
 
         assert_eq!(
@@ -2166,7 +2166,7 @@ mod tests {
             content,
         }])
         .unwrap();
-        let GooseMessageContent::ToolRequest(request) = &replayed[0].content[0] else {
+        let OrionMessageContent::ToolRequest(request) = &replayed[0].content[0] else {
             panic!("expected tool request");
         };
         let replayed_error = request
@@ -2247,11 +2247,11 @@ mod tests {
         let messages = convert_messages(history).unwrap();
         assert!(matches!(
             messages[1].content[0],
-            GooseMessageContent::Thinking(_)
+            OrionMessageContent::Thinking(_)
         ));
         assert!(matches!(
             messages[1].content[1],
-            GooseMessageContent::RedactedThinking(_)
+            OrionMessageContent::RedactedThinking(_)
         ));
 
         let spec = oi_kit_providers::formats::anthropic::format_messages(&messages);
@@ -2276,7 +2276,7 @@ mod tests {
         let content: Vec<MessageContent> = message
             .content
             .iter()
-            .filter_map(MessageContent::from_goose_content)
+            .filter_map(MessageContent::from_orion_content)
             .collect();
 
         assert!(matches!(

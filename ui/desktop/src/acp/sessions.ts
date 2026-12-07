@@ -6,13 +6,13 @@ import {
   type NewSessionRequest,
   type SessionInfo,
 } from '@agentclientprotocol/sdk/unstable';
-import type { GooseExtension, SessionExportFormat } from '@aaif/goose-acp-client';
+import type { OrionExtension, SessionExportFormat } from '@aaif/orion-acp-client';
 import { getAcpClient } from './acpConnection';
 import type { ExtensionLoadResult } from '../types/extensions';
 import type { Session } from '../types/session';
 import type { Recipe } from '../recipe';
 
-interface GooseSessionInfoMeta {
+interface OrionSessionInfoMeta {
   messageCount?: number;
   createdAt?: string;
   lastMessageAt?: string;
@@ -77,8 +77,8 @@ export function parseLoadMeta(response: LoadSessionResponse): LoadSessionMeta {
   return parseSessionResponseMeta(response._meta);
 }
 
-function sessionInfoMeta(s: SessionInfo): GooseSessionInfoMeta {
-  return (s._meta ?? {}) as GooseSessionInfoMeta;
+function sessionInfoMeta(s: SessionInfo): OrionSessionInfoMeta {
+  return (s._meta ?? {}) as OrionSessionInfoMeta;
 }
 
 export function sessionInfoToSession(s: SessionInfo, loadMeta: LoadSessionMeta = {}): Session {
@@ -179,7 +179,7 @@ export async function acpListRecentSessions(maxSessions: number): Promise<Sessio
 
 export async function acpGetSessionListItem(sessionId: string): Promise<SessionListItem> {
   const client = await getAcpClient();
-  const response = await client.goose.sessionInfo_unstable({ sessionId });
+  const response = await client.orion.sessionInfo_unstable({ sessionId });
   return sessionInfoToListItem(response.session);
 }
 
@@ -206,7 +206,7 @@ export function isAcpSessionLoadInFlight(sessionId: string): boolean {
 
 async function loadAcpSession(sessionId: string): Promise<AcpLoadSessionResult> {
   const client = await getAcpClient();
-  const initialSessionInfoResponse = await client.goose.sessionInfo_unstable({ sessionId });
+  const initialSessionInfoResponse = await client.orion.sessionInfo_unstable({ sessionId });
   const initialSessionInfo = initialSessionInfoResponse.session;
   const response = await client.connection.agent.request(methods.agent.session.load, {
     sessionId,
@@ -214,7 +214,7 @@ async function loadAcpSession(sessionId: string): Promise<AcpLoadSessionResult> 
     mcpServers: [],
   });
   // Loading can populate missing provider/model metadata.
-  const sessionInfoResponse = await client.goose.sessionInfo_unstable({ sessionId });
+  const sessionInfoResponse = await client.orion.sessionInfo_unstable({ sessionId });
 
   return {
     sessionInfo: sessionInfoResponse.session,
@@ -237,19 +237,19 @@ export interface AcpRecipeOptions {
 }
 
 /**
- * `gooseExtensions` is three-valued: `undefined` leaves the key out so the backend
+ * `orionExtensions` is three-valued: `undefined` leaves the key out so the backend
  * uses the configured set, while `[]` asks for a session with no extensions. The
  * backend already distinguishes the two, so the client has to as well.
  */
 export async function acpNewSession(
   cwd: string,
-  gooseExtensions: GooseExtension[] | undefined,
+  orionExtensions: OrionExtension[] | undefined,
   recipe?: AcpRecipeOptions
 ): Promise<AcpNewSessionResult> {
   const client = await getAcpClient();
-  const meta: Record<string, unknown> = { client: 'goose-desktop' };
-  if (gooseExtensions !== undefined) {
-    meta.enabledExtensions = gooseExtensions;
+  const meta: Record<string, unknown> = { client: 'orion-desktop' };
+  if (orionExtensions !== undefined) {
+    meta.enabledExtensions = orionExtensions;
   }
   if (recipe?.recipeId) {
     meta.recipeId = recipe.recipeId;
@@ -265,7 +265,7 @@ export async function acpNewSession(
   const request: NewSessionRequest = { cwd, mcpServers: [], _meta: meta };
   const response = await client.connection.agent.request(methods.agent.session.new, request);
   const sessionId = String(response.sessionId);
-  const sessionInfoResponse = await client.goose.sessionInfo_unstable({ sessionId });
+  const sessionInfoResponse = await client.orion.sessionInfo_unstable({ sessionId });
 
   return {
     sessionId,
@@ -286,12 +286,12 @@ export async function acpCloseSession(sessionId: string): Promise<void> {
 
 export async function acpRenameSession(sessionId: string, title: string): Promise<void> {
   const client = await getAcpClient();
-  await client.goose.sessionRename_unstable({ sessionId, title });
+  await client.orion.sessionRename_unstable({ sessionId, title });
 }
 
 export async function acpUpdateWorkingDir(sessionId: string, workingDir: string): Promise<void> {
   const client = await getAcpClient();
-  await client.goose.sessionWorkingDirUpdate_unstable({ sessionId, workingDir });
+  await client.orion.sessionWorkingDirUpdate_unstable({ sessionId, workingDir });
 }
 
 export async function acpTruncateSessionConversation(
@@ -299,7 +299,7 @@ export async function acpTruncateSessionConversation(
   truncateFrom: number
 ): Promise<void> {
   const client = await getAcpClient();
-  await client.goose.sessionConversationTruncate_unstable({ sessionId, truncateFrom });
+  await client.orion.sessionConversationTruncate_unstable({ sessionId, truncateFrom });
 }
 
 export async function acpForkSession(
@@ -307,7 +307,7 @@ export async function acpForkSession(
   conversationBefore?: number
 ): Promise<string> {
   const client = await getAcpClient();
-  const sessionInfo = await client.goose.sessionInfo_unstable({ sessionId });
+  const sessionInfo = await client.orion.sessionInfo_unstable({ sessionId });
   const { cwd } = sessionInfo.session;
   const request: ForkSessionRequest = { sessionId, cwd };
   if (conversationBefore !== undefined) {
@@ -322,11 +322,11 @@ export async function acpExportSession(
   format: SessionExportFormat = 'json'
 ): Promise<string> {
   const client = await getAcpClient();
-  const response = await client.goose.sessionExport_unstable({ sessionId, format });
+  const response = await client.orion.sessionExport_unstable({ sessionId, format });
   return response.data;
 }
 
 export async function acpImportSession(input: string): Promise<void> {
   const client = await getAcpClient();
-  await client.goose.sessionImport_unstable({ input });
+  await client.orion.sessionImport_unstable({ input });
 }

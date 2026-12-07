@@ -14,7 +14,7 @@ pub mod decision;
 pub mod google;
 pub use oi_kit_provider_types::{
     base, cache_semantics, canonical, context_limit, conversation, documents, errors, formats,
-    goose_mode, images, json, model, permission, request_log, retry, thinking, utils,
+    images, json, model, orion_mode, permission, request_log, retry, thinking, utils,
 };
 pub mod browser_live_transport;
 pub mod declarative;
@@ -25,6 +25,7 @@ pub mod live_transport_websocket;
 pub mod live_voice_provider;
 #[cfg(feature = "local-inference")]
 pub mod local_inference;
+pub mod netlog;
 pub mod ollama;
 pub mod openai;
 pub mod openai_compatible;

@@ -481,7 +481,7 @@ impl DatabricksV2Provider {
     }
 
     /// The gateway gives each Gemini tool call the function's name as its id, so two
-    /// `shell` calls, in one response or in two turns, share an id and goose loses all
+    /// `shell` calls, in one response or in two turns, share an id and orion loses all
     /// but one of them. The gateway pairs tool results by whatever id we send back, so
     /// give each call its own id.
     fn with_unique_tool_call_ids(stream: MessageStream) -> MessageStream {
@@ -767,8 +767,8 @@ mod tests {
     #[test]
     fn always_on_effort_mapping_preserves_supported_values() {
         for model in [
-            "catalog.schema.goose-glm-5-3",
-            "catalog.schema.goose-kimi-k3",
+            "catalog.schema.orion-glm-5-3",
+            "catalog.schema.orion-kimi-k3",
         ] {
             for (effort, expected) in [
                 (None, "max"),
@@ -805,7 +805,7 @@ mod tests {
         for model in [
             "databricks-gpt-5-5",
             "databricks-gpt5",
-            "data_workflow_tools.goose.goose-gpt-6-astra",
+            "data_workflow_tools.orion.orion-gpt-6-astra",
         ] {
             assert_eq!(
                 DatabricksV2Provider::route_for_model(model),
@@ -818,7 +818,7 @@ mod tests {
             "databricks-claude-opus-4-7",
             "databricks-claude-sonnet-4-6",
             "catalog.schema.claude-alias",
-            "data_workflow_tools.goose.goose-claude-fable-5-1",
+            "data_workflow_tools.orion.orion-claude-fable-5-1",
         ] {
             assert_eq!(
                 DatabricksV2Provider::route_for_model(model),
@@ -930,7 +930,7 @@ mod tests {
     #[test]
     fn detects_gemini_only_from_the_service_or_endpoint_name() {
         for model in [
-            "catalog.schema.goose-Gemini-3-pro",
+            "catalog.schema.orion-Gemini-3-pro",
             "databricks-gemini-3-pro",
             "gemini-3.6-flash",
         ] {
@@ -1049,7 +1049,7 @@ mod tests {
 
         #[tokio::test]
         async fn model_service_gpt_6_uses_responses_route_and_preserves_fqn() {
-            let model = "data_workflow_tools.goose.goose-gpt-6-astra";
+            let model = "data_workflow_tools.orion.orion-gpt-6-astra";
             let completed = format!(
                 r#"data: {{"type":"response.completed","sequence_number":1,"response":{{"id":"resp_1","object":"response","created_at":0,"status":"completed","model":"{model}","output":[],"usage":{{"input_tokens":1,"output_tokens":1,"total_tokens":2}}}}}}"#
             );
@@ -1076,7 +1076,7 @@ mod tests {
 
         #[tokio::test]
         async fn model_service_claude_uses_messages_route_with_cache_breakpoints() {
-            let model = "data_workflow_tools.goose.goose-claude-fable-5-1";
+            let model = "data_workflow_tools.orion.orion-claude-fable-5-1";
             let body = concat!(
                 r#"data: {"type":"message_start","message":{"id":"msg_1","role":"assistant","content":[],"usage":{"input_tokens":1,"output_tokens":0}}}"#,
                 "\n",
@@ -1203,8 +1203,8 @@ mod tests {
             assert!(matches!(error, ProviderError::RequestFailed(_)), "{error}");
         }
 
-        #[test_case::test_case("catalog.schema.goose-glm-5-3" ; "glm 5.3")]
-        #[test_case::test_case("catalog.schema.goose-kimi-k3" ; "kimi k3")]
+        #[test_case::test_case("catalog.schema.orion-glm-5-3" ; "glm 5.3")]
+        #[test_case::test_case("catalog.schema.orion-kimi-k3" ; "kimi k3")]
         #[tokio::test]
         async fn model_service_forwards_reasoning_effort(model: &str) {
             let body = "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n";
@@ -1236,7 +1236,7 @@ mod tests {
                 .expect("model service should receive reasoning effort");
         }
 
-        #[test_case::test_case("catalog.schema.goose-gemini-3-pro" ; "model service")]
+        #[test_case::test_case("catalog.schema.orion-gemini-3-pro" ; "model service")]
         #[test_case::test_case("databricks-gemini-3-pro" ; "serving endpoint")]
         #[tokio::test]
         async fn gemini_omits_stream_options_and_keeps_usage(model: &str) {
@@ -1411,7 +1411,7 @@ mod tests {
         }
 
         #[test_case::test_case("system.ai.gemini-4-carbon", true ; "gemini")]
-        #[test_case::test_case("catalog.schema.goose-glm-5-3", false ; "not gemini")]
+        #[test_case::test_case("catalog.schema.orion-glm-5-3", false ; "not gemini")]
         #[tokio::test]
         async fn gemini_tool_calls_get_unique_ids(model: &str, rewritten: bool) {
             // The gateway names each Gemini tool call after its function.
@@ -1480,7 +1480,7 @@ mod tests {
 
         #[tokio::test]
         async fn non_gemini_model_service_keeps_stream_options() {
-            let model = "catalog.schema.goose-kimi-k3";
+            let model = "catalog.schema.orion-kimi-k3";
             let body = "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n";
 
             let server = MockServer::start().await;
@@ -1614,7 +1614,7 @@ mod tests {
                 .respond_with(ResponseTemplate::new(200).set_body_json(json!({
                     "model_services": [
                         {"name": "model-services/catalog.schema.shared-model"},
-                        {"name": "model-services/data.goose.goose-kimi-k3"}
+                        {"name": "model-services/data.orion.orion-kimi-k3"}
                     ]
                 })))
                 .expect(1)
@@ -1627,7 +1627,7 @@ mod tests {
                 models,
                 vec![
                     "catalog.schema.shared-model",
-                    "data.goose.goose-kimi-k3",
+                    "data.orion.orion-kimi-k3",
                     "databricks-gpt-5-5",
                 ]
             );

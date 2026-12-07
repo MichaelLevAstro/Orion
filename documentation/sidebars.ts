@@ -11,10 +11,10 @@ const sidebars: SidebarsConfig = {
       link: { type: "doc", id: "oi-kit/demos/index" },
       items: [
         "oi-kit/demos/lifewiki",
-        "oi-kit/demos/goosebusters",
+        "oi-kit/demos/orionbusters",
         "oi-kit/demos/huddle",
         "oi-kit/demos/perception",
-        "oi-kit/demos/top-goose",
+        "oi-kit/demos/top-orion",
         "oi-kit/demos/berd",
       ],
     },

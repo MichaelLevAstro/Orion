@@ -73,20 +73,20 @@ describe('getLocale', () => {
     expect(getLocale()).toEqual({ locale: 'en', messageLocale: 'en' });
   });
 
-  it('respects GOOSE_LOCALE over navigator.languages', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'en' });
+  it('respects ORION_LOCALE over navigator.languages', () => {
+    mockAppConfig({ ORION_LOCALE: 'en' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'en', messageLocale: 'en' });
   });
 
-  it('preserves regional tag from GOOSE_LOCALE', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'en-GB' });
+  it('preserves regional tag from ORION_LOCALE', () => {
+    mockAppConfig({ ORION_LOCALE: 'en-GB' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'en-GB', messageLocale: 'en' });
   });
 
   it('uses the macOS region override for 24-hour clock formatting', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'en-US@rg=nozzzz' });
+    mockAppConfig({ ORION_LOCALE: 'en-US@rg=nozzzz' });
     vi.stubGlobal('navigator', { languages: ['en-US'] });
 
     const resolved = getLocale();
@@ -99,7 +99,7 @@ describe('getLocale', () => {
   });
 
   it('preserves the script subtag when resolving a region override', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'ru-Cyrl-RU@rg=byzzzz' });
+    mockAppConfig({ ORION_LOCALE: 'ru-Cyrl-RU@rg=byzzzz' });
     vi.stubGlobal('navigator', { languages: ['en-US'] });
     expect(getLocale()).toEqual({ locale: 'ru-Cyrl-BY', messageLocale: 'ru' });
   });
@@ -121,7 +121,7 @@ describe('getLocale', () => {
   ])(
     'keeps the Chinese catalog when applying the region override in %s',
     (tag, locale, messageLocale) => {
-      mockAppConfig({ GOOSE_LOCALE: tag });
+      mockAppConfig({ ORION_LOCALE: tag });
       vi.stubGlobal('navigator', { languages: ['xx-XX'] });
       expect(getLocale()).toEqual({ locale, messageLocale });
     }
@@ -147,7 +147,7 @@ describe('getLocale', () => {
     ['zh-MO', 'zh-TW', 'zh-TW'],
     ['de-DE-u-co-phonebk', 'de-DE-u-co-phonebk', 'de'],
   ])('keeps existing locale and catalog resolution for %s', (tag, locale, messageLocale) => {
-    mockAppConfig({ GOOSE_LOCALE: tag });
+    mockAppConfig({ ORION_LOCALE: tag });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale, messageLocale });
   });
@@ -174,7 +174,7 @@ describe('getLocale', () => {
   });
 
   it('supports explicit Turkish locale', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'tr' });
+    mockAppConfig({ ORION_LOCALE: 'tr' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'tr', messageLocale: 'tr' });
   });
@@ -185,13 +185,13 @@ describe('getLocale', () => {
   });
 
   it('supports explicit Korean locale', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'ko' });
+    mockAppConfig({ ORION_LOCALE: 'ko' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'ko', messageLocale: 'ko' });
   });
 
-  it('supports POSIX-style Korean locale from GOOSE_LOCALE', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'ko_KR' });
+  it('supports POSIX-style Korean locale from ORION_LOCALE', () => {
+    mockAppConfig({ ORION_LOCALE: 'ko_KR' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'ko-KR', messageLocale: 'ko' });
   });
@@ -201,8 +201,8 @@ describe('getLocale', () => {
     expect(getLocale()).toEqual({ locale: 'ja-JP', messageLocale: 'ja' });
   });
 
-  it('supports POSIX-style Japanese locale from GOOSE_LOCALE', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'ja_JP' });
+  it('supports POSIX-style Japanese locale from ORION_LOCALE', () => {
+    mockAppConfig({ ORION_LOCALE: 'ja_JP' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'ja-JP', messageLocale: 'ja' });
   });
@@ -213,7 +213,7 @@ describe('getLocale', () => {
   });
 
   it('supports explicit Hindi locale', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'hi' });
+    mockAppConfig({ ORION_LOCALE: 'hi' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'hi', messageLocale: 'hi' });
   });
@@ -224,14 +224,14 @@ describe('getLocale', () => {
   });
 
   it('supports explicit Spanish locale', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'es' });
+    mockAppConfig({ ORION_LOCALE: 'es' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'es', messageLocale: 'es' });
   });
 
   it('falls back to base language when locale tag is invalid BCP 47', () => {
     // "en-" is not a valid BCP 47 tag and would cause RangeError in Intl APIs
-    mockAppConfig({ GOOSE_LOCALE: 'en-' });
+    mockAppConfig({ ORION_LOCALE: 'en-' });
     vi.stubGlobal('navigator', { languages: ['xx-XX'] });
     expect(getLocale()).toEqual({ locale: 'en', messageLocale: 'en' });
   });

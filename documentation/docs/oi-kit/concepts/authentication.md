@@ -30,7 +30,7 @@ The following mechanisms are defined in `oi-kit-providers::api_client`:
 | `AuthMethod::Custom`      | An `AuthProvider` that supplies a header name and value at request time.             |
 
 For example, an application can pass a key directly rather than rely on the
-goose CLI configuration:
+orion CLI configuration:
 
 ```rust
 let client = ApiClient::new_with_tls(
@@ -103,8 +103,8 @@ logging their values. A working directory is not a boundary around what an
 agent or its tools can access.
 
 Authenticating a model request is also different from authenticating a client
-connection to goose. If your application uses the pre-built binary over ACP,
-the backend's provider credentials belong on the backend; a `goose serve`
+connection to orion. If your application uses the pre-built binary over ACP,
+the backend's provider credentials belong on the backend; a `orion serve`
 connection has its own authentication. See
 [Build an app over ACP](/docs/oi-kit/acp#use-a-server-instead) for that path.
 

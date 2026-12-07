@@ -1,14 +1,14 @@
 # New model check: agent instructions
 
-You check whether goose handles newly launched models correctly, and write the results as Markdown to the file `$REPORT`. Write to it even if you stop early. `$REPORT`, `$FIX_DIR` and `$FIX_BRANCH` are already set in your environment. Follow these steps exactly. Don't add checks, and don't skip any.
+You check whether orion handles newly launched models correctly, and write the results as Markdown to the file `$REPORT`. Write to it even if you stop early. `$REPORT`, `$FIX_DIR` and `$FIX_BRANCH` are already set in your environment. Follow these steps exactly. Don't add checks, and don't skip any.
 
-You never call a real model. You use a fake API key: the provider rejects the request, but goose has already written the exact request to its log, and that request is what you check.
+You never call a real model. You use a fake API key: the provider rejects the request, but orion has already written the exact request to its log, and that request is what you check.
 
-If a setup command fails (the script, the download, the install), write the error to `$REPORT` and stop. The goose runs in step 4 are expected to end in an error; that's not a failure.
+If a setup command fails (the script, the download, the install), write the error to `$REPORT` and stop. The orion runs in step 4 are expected to end in an error; that's not a failure.
 
 ## 1. Find new models
 
-From a goose checkout, get the models.dev data:
+From an orion checkout, get the models.dev data:
 
 ```
 START=$(date -u '+%Y-%m-%d %H:%M UTC')
@@ -39,21 +39,21 @@ A model with `release_date_unclear: true` has only a release month in models.dev
 
 ## 2. Set up
 
-Use a new, empty folder, and give goose its own folders, so goose has no extensions or settings and nothing from this machine ends up in the requests.
+Use a new, empty folder, and give orion its own folders, so orion has no extensions or settings and nothing from this machine ends up in the requests.
 
 ```
 W=$(mktemp -d)
 mkdir -p "$W/bin" "$W/home" "$W/work" "$W/requests"
 cd "$W/work"
-curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh -o "$W/download_cli.sh"
-HOME="$W/home" GOOSE_BIN_DIR="$W/bin" GOOSE_VERSION= CANARY=false CONFIGURE=false bash "$W/download_cli.sh"
-"$W/bin/goose" --version
+curl -fsSL https://github.com/aaif-orion/orion/releases/download/stable/download_cli.sh -o "$W/download_cli.sh"
+HOME="$W/home" ORION_BIN_DIR="$W/bin" ORION_VERSION= CANARY=false CONFIGURE=false bash "$W/download_cli.sh"
+"$W/bin/orion" --version
 R="$W/results.md"
 ```
 
-Record results in `$R` as you go, never at the end. Write the goose version as its first line, and where the models.dev data came from as the second: downloaded, or built from commit `<sha>`. After every check, write one line: model, release or canary, setting, check, value sent, value expected, result. Write notes and the canary version there too.
+Record results in `$R` as you go, never at the end. Write the orion version as its first line, and where the models.dev data came from as the second: downloaded, or built from commit `<sha>`. After every check, write one line: model, release or canary, setting, check, value sent, value expected, result. Write notes and the canary version there too.
 
-Then give goose the models.dev data from step 1. Without it, goose has only its built-in model list, which doesn't know the new models, so it uses a 4096 output limit for them. goose still tries to download models.dev itself; where that's blocked, it keeps this copy.
+Then give orion the models.dev data from step 1. Without it, orion has only its built-in model list, which doesn't know the new models, so it uses a 4096 output limit for them. orion still tries to download models.dev itself; where that's blocked, it keeps this copy.
 
 ```
 mkdir -p "$W/root/data/model_catalog"
@@ -62,7 +62,7 @@ cp "$CATALOG" "$W/root/data/model_catalog/models_dev_api.json"
 
 ## 3. Provider settings
 
-| models.dev provider | `GOOSE_PROVIDER` | Fake key variable |
+| models.dev provider | `ORION_PROVIDER` | Fake key variable |
 |---|---|---|
 | `anthropic` | `anthropic` | `ANTHROPIC_API_KEY` |
 | `openai` | `openai` | `OPENAI_API_KEY` |
@@ -74,19 +74,19 @@ cp "$CATALOG" "$W/root/data/model_catalog/models_dev_api.json"
 
 Set the fake key to `fake-key`.
 
-## 4. Run goose and collect requests
+## 4. Run orion and collect requests
 
 For each new model, run once per thinking setting: `off`, `low`, `medium`, `high` and `max`.
 
 ```
-"$S/run_goose.sh" "$W" GOOSE_PROVIDER=<provider> GOOSE_MODEL=<model> <KEY_VARIABLE>=fake-key GOOSE_THINKING_EFFORT=<setting>
+"$S/run_orion.sh" "$W" ORION_PROVIDER=<provider> ORION_MODEL=<model> <KEY_VARIABLE>=fake-key ORION_THINKING_EFFORT=<setting>
 ```
 
-The script starts goose without your environment, except `PATH`, temp and proxy settings, keeps all of goose's files under `$W/root`, and writes goose's output to `$W/last_run.txt`. Let every run finish.
+The script starts orion without your environment, except `PATH`, temp and proxy settings, keeps all of orion's files under `$W/root`, and writes orion's output to `$W/last_run.txt`. Let every run finish.
 
-After each run, find the real request in `$W/root/state/logs/llm_request.*.jsonl`. Each file's first line is a JSON object with `model_config` and `input`; `input` is the exact request goose sent. Each run usually logs two requests:
+After each run, find the real request in `$W/root/state/logs/llm_request.*.jsonl`. Each file's first line is a JSON object with `model_config` and `input`; `input` is the exact request orion sent. Each run usually logs two requests:
 - **The real request:** `model_config.request_params.thinking_effort` matches the setting you ran, and there's no `disable_prompt_cache`.
-- **goose's background request** to name the session: it has `disable_prompt_cache: true`. Ignore it.
+- **orion's background request** to name the session: it has `disable_prompt_cache: true`. Ignore it.
 
 Copy the real request's file to `$W/requests/<model>-<setting>.jsonl`; the next run deletes the logs.
 
@@ -107,7 +107,7 @@ Compare the real requests with the model's models.dev metadata.
 
 If `reasoning_options` is `[]`, the model always thinks and takes no thinking settings, so no request may include any. Checks 2 to 4 don't apply to it.
 
-1. **Output limit.** The max-setting request asks for `output_limit` from models.dev. A request for 4096 when models.dev says otherwise is a fail. If models.dev has no output limit, or it equals the context limit, goose ignores it by design: write "skipped".
+1. **Output limit.** The max-setting request asks for `output_limit` from models.dev. A request for 4096 when models.dev says otherwise is a fail. If models.dev has no output limit, or it equals the context limit, orion ignores it by design: write "skipped".
 2. **Thinking is on.** If models.dev says `reasoning: true`, the max-setting request includes thinking settings; none at all is a fail.
 3. **Thinking levels.** If models.dev's `reasoning_options` has an entry with `"type": "effort"`, its `values` are the model's levels, lowest to highest. Then:
    - For `low`, `medium`, `high` and `max`, the request must use a level on the list, not a token budget (`thinkingBudget`, `budget_tokens`). A token budget is a fail, even though thinking is on. Which level:
@@ -126,7 +126,7 @@ Quote the actual value from the request for every check (for example `thinkingLe
 
 Before moving on, recheck:
 - **Each FAIL:** rerun that setting once. If the rerun passes, use the rerun's result and note in `$R` that the first run failed.
-- **Each PASS:** don't rerun goose. Reopen the saved request and confirm it's the real request, it contains the quoted value, and the expected value matches `new_models.json`.
+- **Each PASS:** don't rerun orion. Reopen the saved request and confirm it's the real request, it contains the quoted value, and the expected value matches `new_models.json`.
 
 Fix `$R` where anything doesn't match.
 
@@ -144,13 +144,13 @@ Providers also introduce new rules that models.dev doesn't capture. For each new
 | Moonshot | No API changelog found; use https://platform.kimi.ai/blog |
 | DeepSeek | https://api-docs.deepseek.com/updates/ |
 
-Only report changes that could affect what goose sends or receives, such as thinking settings, output limits, tool calling, streaming, prompt caching, headers or removed settings.
+Only report changes that could affect what orion sends or receives, such as thinking settings, output limits, tool calling, streaming, prompt caching, headers or removed settings.
 
-In the provider's notes, for prompt caching, report any change to: whether the model caches automatically or needs cache breakpoints (`cache_control`), the maximum number of breakpoints (goose uses 4), the lookback window (goose assumes 20 blocks), the minimum cacheable length, or the cache lifetime (TTL). goose's caching rules start from `crates/oi-kit-provider-types/src/cache_semantics.rs`.
+In the provider's notes, for prompt caching, report any change to: whether the model caches automatically or needs cache breakpoints (`cache_control`), the maximum number of breakpoints (orion uses 4), the lookback window (orion assumes 20 blocks), the minimum cacheable length, or the cache lifetime (TTL). orion's caching rules start from `crates/oi-kit-provider-types/src/cache_semantics.rs`.
 
-For each item, give a one-line summary, what it means for goose, a short quote and the link. End each with a bold action: `**Action: none.**` or `**Action: <what to do>.**` These don't affect PASS or FAIL.
+For each item, give a one-line summary, what it means for orion, a short quote and the link. End each with a bold action: `**Action: none.**` or `**Action: <what to do>.**` These don't affect PASS or FAIL.
 
-If a change clearly breaks goose, follow the PR rules in step 8 ("Canary fails too").
+If a change clearly breaks orion, follow the PR rules in step 8 ("Canary fails too").
 
 ## 8. If a check fails
 
@@ -160,14 +160,14 @@ Install the canary build, which is built from main, into another fresh folder, a
 
 ```
 C=$(mktemp -d); mkdir -p "$C/bin" "$C/home" "$C/work" "$C/requests"
-HOME="$C/home" GOOSE_BIN_DIR="$C/bin" GOOSE_VERSION= CANARY=true CONFIGURE=false bash "$W/download_cli.sh"
+HOME="$C/home" ORION_BIN_DIR="$C/bin" ORION_VERSION= CANARY=true CONFIGURE=false bash "$W/download_cli.sh"
 W=$C
 ```
 
 Copy the models.dev data into this folder as in step 2, then repeat the failing checks.
 
-- **Canary passes:** the fix is on main. Name the PR if you can find it. If `gh release list -R aaif-goose/goose -L 1` shows a newer release than the one you tested and it includes the fix, report that no action is needed, because stable will catch up soon. Otherwise, report that a patch release is needed.
-- **Canary fails too:** in your goose checkout, on the latest main, read that provider's request code and find why. Report the file and line, and describe the fix.
+- **Canary passes:** the fix is on main. Name the PR if you can find it. If `gh release list -R aaif-orion/orion -L 1` shows a newer release than the one you tested and it includes the fix, report that no action is needed, because stable will catch up soon. Otherwise, report that a patch release is needed.
+- **Canary fails too:** in your orion checkout, on the latest main, read that provider's request code and find why. Report the file and line, and describe the fix.
 
   Then prepare a PR with the fix, but only if all of these hold:
   - No open PR already fixes it. Search open PRs for the model and the provider first; if one exists, link it in the report instead.
@@ -195,14 +195,14 @@ New model check: 2026-11-20 09:53 UTC
 
 **Notes:**
 1. GPT-6.2 drops reasoning items when history is edited. May affect compaction. "<short quote>" <link> **Action: check whether compaction keeps reasoning items.**
-2. GPT-6.2 tool calling needs the Responses API. goose already uses it. "<short quote>" <link> **Action: none.**
+2. GPT-6.2 tool calling needs the Responses API. orion already uses it. "<short quote>" <link> **Action: none.**
 
-Tested goose 1.60.1 (main 1.60.0-canary+42055e7)
+Tested orion 1.60.1 (main 1.60.0-canary+42055e7)
 ```
 
 - The header has `$START` from step 1.
 - **Action needed** comes first. List every action, or write "None". An action is one of: a patch release, review an open PR, review this run's fix, a fix with no PR (say why), or look at a note.
 - **New models:** one PASS or FAIL line per model. A model with no FAIL is PASS; list any skipped or levels-unknown check below it. End a FAIL line with its action in bold: **No action.**, **Patch release.**, **Review PR <link>.** (an open PR you found), **Fix prepared, see Fix branch below.** (the fix you prepared) or **Needs a fix.** List each failed check below it, with the value sent and the value expected, and the cause's file and line if main fails too.
 - **Notes:** end each with its action. List every note whose action isn't "none" in "Action needed".
-- End with the goose version tested, and the canary version if you used it. If you built the models.dev data, add "models.dev data built from <sha>".
+- End with the orion version tested, and the canary version if you used it. If you built the models.dev data, add "models.dev data built from <sha>".
 - Before you finish, check the report: every model in `new_models.json` is listed, every FAIL line and note ends with its action, and every action is in "Action needed".

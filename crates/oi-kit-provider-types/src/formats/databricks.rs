@@ -4,7 +4,7 @@ use crate::formats::anthropic::{
     adaptive_output_effort, model_supports_temperature, requires_explicit_thinking_disable,
     thinking_block_is_stale, thinking_budget_tokens, thinking_type_for_provider, ThinkingType,
 };
-use crate::model::{is_goose_internal_request_param, ModelConfig};
+use crate::model::{is_orion_internal_request_param, ModelConfig};
 
 use crate::documents::{
     convert_document, document_media_type_is_supported, unsupported_document_text, DocumentFormat,
@@ -645,7 +645,7 @@ pub fn create_request_for_provider(
     if let Some(params) = &model_config.request_params {
         if let Some(obj) = payload.as_object_mut() {
             for (key, value) in params {
-                if is_goose_internal_request_param(key) {
+                if is_orion_internal_request_param(key) {
                     continue;
                 }
                 obj.insert(key.clone(), value.clone());
@@ -1568,7 +1568,7 @@ mod tests {
 
     #[test]
     fn test_create_request_adaptive_thinking_for_new_anthropic_models() -> anyhow::Result<()> {
-        let _guard = env_lock::lock_env([("GOOSE_THINKING_EFFORT", None::<&str>)]);
+        let _guard = env_lock::lock_env([("ORION_THINKING_EFFORT", None::<&str>)]);
 
         for name in [
             "databricks-claude-opus-4-7",
@@ -1598,7 +1598,7 @@ mod tests {
     #[test]
     fn test_create_request_always_on_adaptive_off_effort_falls_back_to_high() -> anyhow::Result<()>
     {
-        let _guard = env_lock::lock_env([("GOOSE_THINKING_EFFORT", None::<&str>)]);
+        let _guard = env_lock::lock_env([("ORION_THINKING_EFFORT", None::<&str>)]);
         let mut model_config = ModelConfig::new("databricks-claude-fable-5");
         model_config.max_tokens = Some(4096);
         let mut params = std::collections::HashMap::new();
@@ -1615,7 +1615,7 @@ mod tests {
 
     #[test]
     fn test_create_request_disabled_thinking_omits_display() -> anyhow::Result<()> {
-        let _guard = env_lock::lock_env([("GOOSE_THINKING_EFFORT", None::<&str>)]);
+        let _guard = env_lock::lock_env([("ORION_THINKING_EFFORT", None::<&str>)]);
         let mut params = std::collections::HashMap::new();
         params.insert("thinking_effort".to_string(), serde_json::json!("off"));
 
@@ -1881,7 +1881,7 @@ mod tests {
         assert!(is_claude_model("databricks-claude-sonnet-4"));
         assert!(is_claude_model("databricks-claude-sonnet-4.5"));
         assert!(is_claude_model("claude-sonnet-4"));
-        assert!(is_claude_model("goose-claude-sonnet"));
+        assert!(is_claude_model("orion-claude-sonnet"));
         assert!(!is_claude_model("gpt-4o"));
         assert!(!is_claude_model("gemini-2-5-flash"));
         assert!(!is_claude_model("databricks-meta-llama-3-3-70b"));

@@ -1,4 +1,25 @@
 {
+  "acpReadinessPanel.adapterFound": {
+    "defaultMessage": "Adaptor ACP ditemukan"
+  },
+  "acpReadinessPanel.adapterNotFound": {
+    "defaultMessage": "Adaptor ACP tidak ditemukan"
+  },
+  "acpReadinessPanel.authenticationHelp": {
+    "defaultMessage": "Masuk melalui CLI penyedia, lalu periksa lagi."
+  },
+  "acpReadinessPanel.checkAgain": {
+    "defaultMessage": "Periksa lagi"
+  },
+  "acpReadinessPanel.checking": {
+    "defaultMessage": "Memeriksa..."
+  },
+  "acpReadinessPanel.connected": {
+    "defaultMessage": "Berhasil terhubung"
+  },
+  "acpReadinessPanel.connectionNotChecked": {
+    "defaultMessage": "Periksa koneksi akun Anda sebelum melanjutkan."
+  },
   "announcementModal.gotIt": {
     "defaultMessage": "Mengerti!"
   },
@@ -18,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "Aplikasi dari server MCP Anda dan Aplikasi yang dibuat oleh goose sendiri. Anda dapat memintanya membuat aplikasi baru melalui antarmuka obrolan dan aplikasi tersebut akan muncul di sini."
+    "defaultMessage": "Aplikasi dari server MCP Anda dan Aplikasi yang dibuat oleh orion sendiri. Anda dapat memintanya membuat aplikasi baru melalui antarmuka obrolan dan aplikasi tersebut akan muncul di sini."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Kesalahan saat memuat aplikasi: {error}"
@@ -36,7 +57,7 @@
     "defaultMessage": "Memuat aplikasi..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Buka obrolan dan mintalah goose membuat aplikasi yang Anda inginkan. goose dapat membuatkannya untuk Anda dan aplikasi tersebut akan muncul di sini. Atau jika seseorang membagikan sebuah aplikasi, Anda dapat mengimpornya menggunakan tombol di atas."
+    "defaultMessage": "Buka obrolan dan mintalah orion membuat aplikasi yang Anda inginkan. orion dapat membuatkannya untuk Anda dan aplikasi tersebut akan muncul di sini. Atau jika seseorang membagikan sebuah aplikasi, Anda dapat mengimpornya menggunakan tombol di atas."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Tidak ada aplikasi yang tersedia"
@@ -75,7 +96,7 @@
     "defaultMessage": "Kredensial dihapus"
   },
   "authSettings.description": {
-    "defaultMessage": "Kelola kredensial penyedia yang disimpan secara lokal oleh goose."
+    "defaultMessage": "Kelola kredensial penyedia yang disimpan secara lokal oleh orion."
   },
   "authSettings.empty": {
     "defaultMessage": "Tidak ditemukan kredensial penyedia yang tersimpan secara lokal."
@@ -162,10 +183,10 @@
     "defaultMessage": "Jalankan"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Klik di sini untuk membawa Goose kembali ke fokus."
+    "defaultMessage": "Klik di sini untuk membawa Orion kembali ke fokus."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose telah menyelesaikan tugas."
+    "defaultMessage": "Orion telah menyelesaikan tugas."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Kesalahan Dikte"
@@ -213,13 +234,13 @@
     "defaultMessage": "Menunggu gambar disimpan..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Pilih mode default yang digunakan Goose untuk sesi baru. Sesi yang sudah ada tetap menggunakan mode saat ini."
+    "defaultMessage": "Pilih mode default yang digunakan Orion untuk sesi baru. Sesi yang sudah ada tetap menggunakan mode saat ini."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Mode Default"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Pilih bagaimana Goose memformat dan menata respons-nya"
+    "defaultMessage": "Pilih bagaimana Orion memformat dan menata respons-nya"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Gaya Respons"
@@ -240,10 +261,10 @@
     "defaultMessage": "Editor Konfigurasi"
   },
   "configSettings.description": {
-    "defaultMessage": "Edit pengaturan konfigurasi goose Anda"
+    "defaultMessage": "Edit pengaturan konfigurasi orion Anda"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Edit pengaturan konfigurasi goose Anda (pengaturan saat ini untuk {provider})"
+    "defaultMessage": "Edit pengaturan konfigurasi orion Anda (pengaturan saat ini untuk {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Selesai"
@@ -308,6 +329,63 @@
   "confirmationModal.processing": {
     "defaultMessage": "Memproses..."
   },
+  "contextWindowIndicator.open": {
+    "defaultMessage": "{used} dari {limit} token terpakai. Tampilkan isi jendela konteks"
+  },
+  "contextXray.autoCompactionPending": {
+    "defaultMessage": "Melewati ambang pemadatan otomatis: percakapan dipadatkan sebelum permintaan berikutnya dikirim."
+  },
+  "contextXray.category.additionalInstructions": {
+    "defaultMessage": "Instruksi & petunjuk"
+  },
+  "contextXray.category.compactionSummary": {
+    "defaultMessage": "Ringkasan kompaksi"
+  },
+  "contextXray.category.extensionInstructions": {
+    "defaultMessage": "Instruksi ekstensi"
+  },
+  "contextXray.category.messages": {
+    "defaultMessage": "Percakapan"
+  },
+  "contextXray.category.systemPrompt": {
+    "defaultMessage": "Prompt sistem"
+  },
+  "contextXray.category.toolDefinitions": {
+    "defaultMessage": "Definisi alat"
+  },
+  "contextXray.category.turnContext": {
+    "defaultMessage": "Konteks giliran"
+  },
+  "contextXray.compactNow": {
+    "defaultMessage": "Kompaksi sekarang"
+  },
+  "contextXray.free": {
+    "defaultMessage": "Kosong"
+  },
+  "contextXray.loadError": {
+    "defaultMessage": "Tidak dapat memuat laporan konteks."
+  },
+  "contextXray.modelSummary": {
+    "defaultMessage": "{model} · jendela konteks {limit} token"
+  },
+  "contextXray.providerManagesContext": {
+    "defaultMessage": "{provider} menyimpan riwayat percakapannya sendiri dan hanya menerima prompt terbaru dari orion, sehingga tidak ada permintaan yang bisa diuraikan."
+  },
+  "contextXray.refresh": {
+    "defaultMessage": "Muat ulang"
+  },
+  "contextXray.retry": {
+    "defaultMessage": "Coba lagi"
+  },
+  "contextXray.title": {
+    "defaultMessage": "Jendela konteks"
+  },
+  "contextXray.tokenizerNote": {
+    "defaultMessage": "Jumlah token diperkirakan dengan tokenizer o200k."
+  },
+  "contextXray.usage": {
+    "defaultMessage": "dari {limit} token · {percent} dari jendela konteks"
+  },
   "conversationLimitsDropdown.conversationLimits": {
     "defaultMessage": "Batas Percakapan"
   },
@@ -315,7 +393,7 @@
     "defaultMessage": "Giliran Maksimum"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Giliran agen maksimum sebelum Goose meminta masukan pengguna"
+    "defaultMessage": "Giliran agen maksimum sebelum Orion meminta masukan pengguna"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Data biaya tidak tersedia untuk {model} ({inputTokens} token masukan, {outputTokens} token keluaran)"
@@ -771,7 +849,7 @@
     "defaultMessage": "Edit pengaturan {name}"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Mulai dengan goose!"
+    "defaultMessage": "Mulai dengan orion!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "Host API"
@@ -911,11 +989,11 @@
   "dirSwitcher.enterPath": {
     "defaultMessage": "Enter path"
   },
-  "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
-  },
   "dirSwitcher.enterPathInvalid": {
     "defaultMessage": "Working directory must be an absolute path"
+  },
+  "dirSwitcher.enterPathPlaceholder": {
+    "defaultMessage": "Enter an absolute path (e.g. /home/orion/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "Gagal memperbarui direktori kerja"
@@ -931,30 +1009,6 @@
   },
   "dirSwitcher.recentDirectories": {
     "defaultMessage": "Direktori terbaru"
-  },
-  "finalOutputLine.notCollected": {
-    "defaultMessage": "Hasil terstruktur tidak dikumpulkan"
-  },
-  "finalOutputLine.rejected": {
-    "defaultMessage": "Hasil terstruktur ditolak"
-  },
-  "finalOutputLine.returned": {
-    "defaultMessage": "Hasil terstruktur dikembalikan"
-  },
-  "finalOutputLine.returning": {
-    "defaultMessage": "Mengembalikan hasil terstruktur…"
-  },
-  "gitBranchIndicator.failedToSwitch": {
-    "defaultMessage": "Gagal beralih ke {branch}"
-  },
-  "gitBranchIndicator.noBranchesFound": {
-    "defaultMessage": "Tidak ada branch yang ditemukan"
-  },
-  "gitBranchIndicator.searchBranches": {
-    "defaultMessage": "Cari branch…"
-  },
-  "gitBranchIndicator.uncommittedChanges": {
-    "defaultMessage": "Anda mungkin memiliki perubahan yang belum di-commit."
   },
   "elicitationRequest.accept": {
     "defaultMessage": "Terima"
@@ -1014,7 +1068,7 @@
     "defaultMessage": "Terjadi kesalahan."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Terjadi kesalahan di Goose v{version}."
+    "defaultMessage": "Terjadi kesalahan di Orion v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1098,7 +1152,7 @@
     "defaultMessage": "OK"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the GOOSE_ALLOWLIST configuration."
+    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the ORION_ALLOWLIST configuration."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extension Policy Unavailable"
@@ -1203,7 +1257,7 @@
     "defaultMessage": "Ekstensi yang diaktifkan di sini digunakan sebagai bawaan untuk obrolan baru. Anda juga dapat mengaktifkan ekstensi aktif selama obrolan."
   },
   "extensionsView.description": {
-    "defaultMessage": "Ekstensi ini menggunakan Model Context Protocol (MCP). Mereka dapat memperluas kemampuan Goose menggunakan tiga komponen utama: Prompt, Sumber Daya, dan Alat. {searchShortcut} untuk mencari."
+    "defaultMessage": "Ekstensi ini menggunakan Model Context Protocol (MCP). Mereka dapat memperluas kemampuan Orion menggunakan tiga komponen utama: Prompt, Sumber Daya, dan Alat. {searchShortcut} untuk mencari."
   },
   "extensionsView.heading": {
     "defaultMessage": "Ekstensi"
@@ -1221,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:... atau sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Secara bawaan goose menjalankan server untuk Anda, gunakan ini untuk terhubung ke server goose eksternal"
+    "defaultMessage": "Secara bawaan orion menjalankan server untuk Anda, gunakan ini untuk terhubung ke server orion eksternal"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Perubahan memerlukan mulai ulang Goose agar berlaku. Jendela obrolan baru akan terhubung ke server eksternal."
+    "defaultMessage": "Perubahan memerlukan mulai ulang Orion agar berlaku. Jendela obrolan baru akan terhubung ke server eksternal."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Kunci Rahasia"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "Kunci rahasia yang dikonfigurasi pada server Goose (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "Kunci rahasia yang dikonfigurasi pada server Orion (ORION_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Masukkan kunci rahasia server"
@@ -1242,10 +1296,10 @@
     "defaultMessage": "URL Server"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Orion checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Server Goose"
+    "defaultMessage": "Server Orion"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1260,7 +1314,7 @@
     "defaultMessage": "Gunakan server eksternal"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "Terhubung ke server goose yang berjalan di tempat lain (memerlukan mulai ulang aplikasi)"
+    "defaultMessage": "Terhubung ke server orion yang berjalan di tempat lain (memerlukan mulai ulang aplikasi)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "Direktori kerja jarak jauh (opsional)"
@@ -1269,73 +1323,37 @@
     "defaultMessage": "Jalur absolut pada backend eksternal. Biarkan kosong untuk mengirim direktori kerja lokal."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/orion/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "Hanya gambar yang dapat dilampirkan saat terhubung ke backend eksternal"
   },
-  "goosehintsModal.close": {
-    "defaultMessage": "Tutup"
+  "finalOutputLine.notCollected": {
+    "defaultMessage": "Hasil terstruktur tidak dikumpulkan"
   },
-  "goosehintsModal.developer": {
-    "defaultMessage": "Pengembang"
+  "finalOutputLine.rejected": {
+    "defaultMessage": "Hasil terstruktur ditolak"
   },
-  "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Berikan konteks tambahan tentang proyek Anda untuk meningkatkan komunikasi dengan Goose"
+  "finalOutputLine.returned": {
+    "defaultMessage": "Hasil terstruktur dikembalikan"
   },
-  "goosehintsModal.dialogTitle": {
-    "defaultMessage": "Konfigurasikan Petunjuk Proyek (.goosehints)"
+  "finalOutputLine.returning": {
+    "defaultMessage": "Mengembalikan hasil terstruktur…"
   },
-  "goosehintsModal.errorReading": {
-    "defaultMessage": "Kesalahan membaca file .goosehints: {error}"
+  "gitBranchIndicator.failedToSwitch": {
+    "defaultMessage": "Gagal beralih ke {branch}"
   },
-  "goosehintsModal.failedToAccess": {
-    "defaultMessage": "Gagal mengakses file .goosehints"
+  "gitBranchIndicator.noBranchesFound": {
+    "defaultMessage": "Tidak ada branch yang ditemukan"
   },
-  "goosehintsModal.failedToSave": {
-    "defaultMessage": "Gagal menyimpan file .goosehints"
+  "gitBranchIndicator.searchBranches": {
+    "defaultMessage": "Cari branch…"
   },
-  "goosehintsModal.fileCreating": {
-    "defaultMessage": "Membuat file .goosehints baru di: {filePath}"
+  "gitBranchIndicator.uncommittedChanges": {
+    "defaultMessage": "Anda mungkin memiliki perubahan yang belum di-commit."
   },
-  "goosehintsModal.fileFound": {
-    "defaultMessage": "File .goosehints ditemukan di: {filePath}"
-  },
-  "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints adalah file teks yang digunakan untuk memberikan konteks tambahan tentang proyek Anda dan meningkatkan komunikasi dengan Goose."
-  },
-  "goosehintsModal.helpText2": {
-    "defaultMessage": "Pastikan ekstensi {bold} diaktifkan di halaman ekstensi. Ekstensi ini diperlukan untuk menggunakan .goosehints. Anda perlu memulai ulang sesi agar pembaruan .goosehints berlaku."
-  },
-  "goosehintsModal.helpText3": {
-    "defaultMessage": "Lihat {link} untuk informasi lebih lanjut."
-  },
-  "goosehintsModal.helpTextLink": {
-    "defaultMessage": "menggunakan .goosehints"
-  },
-  "goosehintsModal.placeholder": {
-    "defaultMessage": "Masukkan petunjuk proyek di sini..."
-  },
-  "goosehintsModal.save": {
-    "defaultMessage": "Simpan"
-  },
-  "goosehintsModal.savedSuccessfully": {
-    "defaultMessage": "Berhasil disimpan"
-  },
-  "goosehintsModal.saving": {
-    "defaultMessage": "Menyimpan..."
-  },
-  "goosehintsSection.configure": {
-    "defaultMessage": "Konfigurasikan"
-  },
-  "goosehintsSection.description": {
-    "defaultMessage": "Konfigurasikan file .goosehints proyek Anda untuk memberikan konteks tambahan ke Goose"
-  },
-  "goosehintsSection.title": {
-    "defaultMessage": "Petunjuk Proyek (.goosehints)"
-  },
-  "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Tanya goose"
+  "groupedExtensionLoadingToast.askOrion": {
+    "defaultMessage": "Tanya orion"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Ciutkan detail"
@@ -1455,7 +1473,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "gambar goose"
+    "defaultMessage": "gambar orion"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Klik untuk menciutkan"
@@ -1470,10 +1488,10 @@
     "defaultMessage": "Batal"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "Tempelkan deeplink resep yang dimulai dengan \"goose://recipe?config=\""
+    "defaultMessage": "Tempelkan deeplink resep yang dimulai dengan \"orion://recipe?config=\""
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "Tempelkan deeplink goose://recipe?config=... Anda di sini"
+    "defaultMessage": "Tempelkan deeplink orion://recipe?config=... Anda di sini"
   },
   "importRecipeForm.example": {
     "defaultMessage": "contoh"
@@ -1503,7 +1521,7 @@
     "defaultMessage": "File Resep"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Pastikan Anda meninjau konten file resep sebelum menambahkannya ke antarmuka goose Anda."
+    "defaultMessage": "Pastikan Anda meninjau konten file resep sebelum menambahkannya ke antarmuka orion Anda."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "File YAML atau JSON Anda harus mengikuti struktur ini. Bidang yang diperlukan adalah: title, description, dan salah satu dari instructions atau prompt."
@@ -1614,13 +1632,13 @@
     "defaultMessage": "Pintasan Aplikasi"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Pintasan ini berfungsi saat Goose menjadi aplikasi aktif"
+    "defaultMessage": "Pintasan ini berfungsi saat Orion menjadi aplikasi aktif"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Pintasan Global"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Pintasan ini berfungsi di seluruh sistem, bahkan saat Goose tidak difokuskan"
+    "defaultMessage": "Pintasan ini berfungsi di seluruh sistem, bahkan saat Orion tidak difokuskan"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Pintasan Pencarian"
@@ -1662,10 +1680,10 @@
     "defaultMessage": "Cari Sebelumnya"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Bawa jendela Goose ke depan dari mana saja"
+    "defaultMessage": "Bawa jendela Orion ke depan dari mana saja"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Fokuskan Jendela Goose"
+    "defaultMessage": "Fokuskan Jendela Orion"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Memuat..."
@@ -1677,7 +1695,7 @@
     "defaultMessage": "Obrolan Baru"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Buka jendela Goose baru"
+    "defaultMessage": "Buka jendela Orion baru"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Jendela Obrolan Baru"
@@ -1716,7 +1734,7 @@
     "defaultMessage": "Atur Ulang ke Default"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Perubahan pada pintasan aplikasi (seperti Obrolan Baru, Pengaturan, dll.) memerlukan memulai ulang Goose agar berlaku. Pintasan global (Fokuskan Jendela, Peluncur Cepat) berfungsi segera."
+    "defaultMessage": "Perubahan pada pintasan aplikasi (seperti Obrolan Baru, Pengaturan, dll.) memerlukan memulai ulang Orion agar berlaku. Pintasan global (Fokuskan Jendela, Peluncur Cepat) berfungsi segera."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Perlu Memulai Ulang"
@@ -1746,7 +1764,7 @@
     "defaultMessage": "Alihkan Navigasi"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Tanyakan apa saja kepada goose..."
+    "defaultMessage": "Tanyakan apa saja kepada orion..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
@@ -1773,31 +1791,31 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Lakukan percakapan suara real-time dengan Goose"
+    "defaultMessage": "Lakukan percakapan suara real-time dengan Orion"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Suara langsung"
   },
-  "loadingGoose.compacting": {
-    "defaultMessage": "goose sedang meringkas percakapan..."
+  "loadingOrion.compacting": {
+    "defaultMessage": "orion sedang meringkas percakapan..."
   },
-  "loadingGoose.idle": {
-    "defaultMessage": "goose sedang mengerjakannya…"
+  "loadingOrion.idle": {
+    "defaultMessage": "orion sedang mengerjakannya…"
   },
-  "loadingGoose.loadingConversation": {
+  "loadingOrion.loadingConversation": {
     "defaultMessage": "memuat percakapan..."
   },
-  "loadingGoose.restartingAgent": {
+  "loadingOrion.restartingAgent": {
     "defaultMessage": "memulai ulang sesi..."
   },
-  "loadingGoose.streaming": {
-    "defaultMessage": "goose sedang mengerjakannya…"
+  "loadingOrion.streaming": {
+    "defaultMessage": "orion sedang mengerjakannya…"
   },
-  "loadingGoose.thinking": {
-    "defaultMessage": "goose sedang berpikir…"
+  "loadingOrion.thinking": {
+    "defaultMessage": "orion sedang berpikir…"
   },
-  "loadingGoose.waiting": {
-    "defaultMessage": "goose sedang menunggu…"
+  "loadingOrion.waiting": {
+    "defaultMessage": "orion sedang menunggu…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Hapus model ini? Anda dapat mengunduhnya kembali nanti."
@@ -2009,6 +2027,18 @@
   "messageCopyLink.copy": {
     "defaultMessage": "Salin"
   },
+  "messageList.hiddenMessages": {
+    "defaultMessage": "{count, plural, other {# pesan disembunyikan}}"
+  },
+  "messageList.modelChanged": {
+    "defaultMessage": "Model diubah: {previousModel} → {currentModel}"
+  },
+  "messageList.requestedModel": {
+    "defaultMessage": "{model} (diminta)"
+  },
+  "messageList.showAllMessages": {
+    "defaultMessage": "Tampilkan semua"
+  },
   "messageQueue.cancel": {
     "defaultMessage": "Batal"
   },
@@ -2179,6 +2209,57 @@
   },
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Pencarian nama penyedia"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Panjang konteks (token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Muat atau bongkar model di LM Studio. Membongkar membebaskan memori GPU dan sistem, tetapi menghentikan balasan yang sedang berjalan."
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Otomatis"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Menghitung…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Tentang GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Bagian model yang berjalan di GPU. 1 atau max menaruh semuanya di GPU: tercepat, tetapi butuh VRAM paling banyak. 0 atau off menyimpan semuanya di CPU. Sebagai panduan kasar, bagi VRAM yang bebas dengan memori yang dibutuhkan model pada panjang konteks Anda. Turunkan nilainya jika pemuatan gagal atau VRAM habis. Otomatis menghitungnya untuk Anda."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Muat"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Dimuat: {name} ({context} token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Memuat…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Tidak ada model dimuat"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Tidak ada model yang dimuat."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Model lokal"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio tidak ditemukan. Instal lalu jalankan sekali."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Bongkar semua"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Membongkar…"
   },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "Konfigurasikan penyedia"
@@ -2354,6 +2435,9 @@
   "modelsBottomBar.localModelSettingsTitle": {
     "defaultMessage": "Pengaturan Model Lokal — {modelName}"
   },
+  "modelsBottomBar.recentModels": {
+    "defaultMessage": "Terbaru"
+  },
   "modelsBottomBar.resolvedModel": {
     "defaultMessage": "Model yang diselesaikan"
   },
@@ -2429,11 +2513,83 @@
   "navigationPanel.untitledSession": {
     "defaultMessage": "Sesi tanpa judul"
   },
+  "networkDock.hide": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkDock.show": {
+    "defaultMessage": "Show network panel"
+  },
+  "networkPanel.appBadge": {
+    "defaultMessage": "app"
+  },
+  "networkPanel.backendBadge": {
+    "defaultMessage": "backend"
+  },
+  "networkPanel.backendUnavailable": {
+    "defaultMessage": "Backend log unavailable: {error}"
+  },
+  "networkPanel.body": {
+    "defaultMessage": "Body"
+  },
+  "networkPanel.bodyUnavailable": {
+    "defaultMessage": "Response bodies are not visible for app-level requests."
+  },
+  "networkPanel.clear": {
+    "defaultMessage": "Clear log"
+  },
+  "networkPanel.close": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkPanel.empty": {
+    "defaultMessage": "No network calls yet."
+  },
+  "networkPanel.failed": {
+    "defaultMessage": "Failed"
+  },
+  "networkPanel.filterPlaceholder": {
+    "defaultMessage": "Filter by host, path or method"
+  },
+  "networkPanel.headers": {
+    "defaultMessage": "Headers"
+  },
+  "networkPanel.noBody": {
+    "defaultMessage": "No body"
+  },
+  "networkPanel.pause": {
+    "defaultMessage": "Pause updates"
+  },
+  "networkPanel.request": {
+    "defaultMessage": "Request"
+  },
+  "networkPanel.response": {
+    "defaultMessage": "Response"
+  },
+  "networkPanel.resume": {
+    "defaultMessage": "Resume updates"
+  },
+  "networkPanel.showLocal": {
+    "defaultMessage": "Show local traffic"
+  },
+  "networkPanel.streaming": {
+    "defaultMessage": "Streaming…"
+  },
+  "networkPanel.summary": {
+    "defaultMessage": "{calls,plural,one{# call · {failed} failed} other{# calls · {failed} failed}}"
+  },
+  "networkPanel.title": {
+    "defaultMessage": "Network"
+  },
+  "networkPanel.truncated": {
+    "defaultMessage": "Showing the first part of {bytes} total."
+  },
+  "networkPanel.waiting": {
+    "defaultMessage": "Waiting for response…"
+  },
   "onboardingGuard.checkProviderErrorDescription": {
     "defaultMessage": "Server mungkin sedang dimulai atau tidak tersedia untuk sementara."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Tidak dapat terhubung ke server Goose"
+    "defaultMessage": "Tidak dapat terhubung ke server Orion"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Coba Lagi"
@@ -2442,10 +2598,10 @@
     "defaultMessage": "Agen AI lokal Anda. Hubungkan penyedia model AI untuk memulai."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Selamat datang di goose"
+    "defaultMessage": "Selamat datang di orion"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Anda siap untuk mulai menggunakan goose."
+    "defaultMessage": "Anda siap untuk mulai menggunakan orion."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Terhubung ke {providerName}"
@@ -2453,20 +2609,68 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "Mulai"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "Pelajari selengkapnya"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "Model lokal siap"
   },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Data penggunaan anonim membantu meningkatkan goose. Kami tidak pernah mengumpulkan percakapan, kode, atau data pribadi Anda."
+  "orionhintsModal.close": {
+    "defaultMessage": "Tutup"
   },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "Privasi"
+  "orionhintsModal.developer": {
+    "defaultMessage": "Pengembang"
   },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "Bagikan data penggunaan anonim"
+  "orionhintsModal.dialogDescription": {
+    "defaultMessage": "Berikan konteks tambahan tentang proyek Anda untuk meningkatkan komunikasi dengan Orion"
+  },
+  "orionhintsModal.dialogTitle": {
+    "defaultMessage": "Konfigurasikan Petunjuk Proyek (.orionhints)"
+  },
+  "orionhintsModal.errorReading": {
+    "defaultMessage": "Kesalahan membaca file .orionhints: {error}"
+  },
+  "orionhintsModal.failedToAccess": {
+    "defaultMessage": "Gagal mengakses file .orionhints"
+  },
+  "orionhintsModal.failedToSave": {
+    "defaultMessage": "Gagal menyimpan file .orionhints"
+  },
+  "orionhintsModal.fileCreating": {
+    "defaultMessage": "Membuat file .orionhints baru di: {filePath}"
+  },
+  "orionhintsModal.fileFound": {
+    "defaultMessage": "File .orionhints ditemukan di: {filePath}"
+  },
+  "orionhintsModal.helpText1": {
+    "defaultMessage": ".orionhints adalah file teks yang digunakan untuk memberikan konteks tambahan tentang proyek Anda dan meningkatkan komunikasi dengan Orion."
+  },
+  "orionhintsModal.helpText2": {
+    "defaultMessage": "Pastikan ekstensi {bold} diaktifkan di halaman ekstensi. Ekstensi ini diperlukan untuk menggunakan .orionhints. Anda perlu memulai ulang sesi agar pembaruan .orionhints berlaku."
+  },
+  "orionhintsModal.helpText3": {
+    "defaultMessage": "Lihat {link} untuk informasi lebih lanjut."
+  },
+  "orionhintsModal.helpTextLink": {
+    "defaultMessage": "menggunakan .orionhints"
+  },
+  "orionhintsModal.placeholder": {
+    "defaultMessage": "Masukkan petunjuk proyek di sini..."
+  },
+  "orionhintsModal.save": {
+    "defaultMessage": "Simpan"
+  },
+  "orionhintsModal.savedSuccessfully": {
+    "defaultMessage": "Berhasil disimpan"
+  },
+  "orionhintsModal.saving": {
+    "defaultMessage": "Menyimpan..."
+  },
+  "orionhintsSection.configure": {
+    "defaultMessage": "Konfigurasikan"
+  },
+  "orionhintsSection.description": {
+    "defaultMessage": "Konfigurasikan file .orionhints proyek Anda untuk memberikan konteks tambahan ke Orion"
+  },
+  "orionhintsSection.title": {
+    "defaultMessage": "Petunjuk Proyek (.orionhints)"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "Nilai Default"
@@ -2612,48 +2816,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "Instruksi tersembunyi yang akan diteruskan ke penyedia untuk membantu mengarahkan dan menambahkan konteks ke respons Anda."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Jenis kesalahan (mis., \"rate_limit\", \"auth\" - tanpa detail)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Jumlah penggunaan ekstensi dan alat (hanya nama)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Sistem operasi, versi, dan arsitektur"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Penyedia dan model yang digunakan"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Metrik sesi (durasi, jumlah interaksi, penggunaan token)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "Versi goose dan metode instalasi"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Data penggunaan anonim membantu kami memahami cara goose digunakan dan mengidentifikasi area yang dapat ditingkatkan."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "Kami tidak pernah mengumpulkan percakapan, kode, argumen alat, pesan kesalahan, atau data pribadi Anda. Anda dapat mengubah pengaturan ini kapan saja di Pengaturan."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Detail privasi"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Apa yang kami kumpulkan:"
-  },
-  "messageList.hiddenMessages": {
-    "defaultMessage": "{count, plural, other {# pesan disembunyikan}}"
-  },
-  "messageList.modelChanged": {
-    "defaultMessage": "Model diubah: {previousModel} → {currentModel}"
-  },
-  "messageList.requestedModel": {
-    "defaultMessage": "{model} (diminta)"
-  },
-  "messageList.showAllMessages": {
-    "defaultMessage": "Tampilkan semua"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Semua prompt disetel ulang ke default"
   },
@@ -2703,7 +2865,7 @@
     "defaultMessage": "Gagal menyimpan prompt"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Sesuaikan prompt yang menentukan perilaku goose dalam berbagai konteks. Prompt ini menggunakan sintaks templat Jinja2. Berhati-hatilah saat memodifikasi variabel templat, karena perubahan yang salah dapat merusak fungsionalitas. Mohon bagikan setiap peningkatan dengan komunitas."
+    "defaultMessage": "Sesuaikan prompt yang menentukan perilaku orion dalam berbagai konteks. Prompt ini menggunakan sintaks templat Jinja2. Berhati-hatilah saat memodifikasi variabel templat, karena perubahan yang salah dapat merusak fungsionalitas. Mohon bagikan setiap peningkatan dengan komunitas."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Pengeditan Prompt"
@@ -2731,6 +2893,9 @@
   },
   "promptsSettings.unsavedChanges": {
     "defaultMessage": "Anda memiliki perubahan yang belum disimpan"
+  },
+  "providerCard.deprecatedReplacement": {
+    "defaultMessage": "Tidak digunakan lagi — gunakan {replacement} sebagai gantinya."
   },
   "providerCard.unknownProvider": {
     "defaultMessage": "Penyedia Tidak Dikenal"
@@ -2780,8 +2945,17 @@
   "providerConfigForm.continue": {
     "defaultMessage": "Lanjutkan"
   },
+  "providerConfigForm.deviceCodeAndEnter": {
+    "defaultMessage": "dan masukkan:"
+  },
+  "providerConfigForm.deviceCodeCopy": {
+    "defaultMessage": "Salin"
+  },
   "providerConfigForm.deviceCodeFlowHint": {
     "defaultMessage": "Jendela browser akan terbuka. Kode verifikasi akan muncul di sini agar Anda dapat memasukkannya untuk menyelesaikan proses masuk."
+  },
+  "providerConfigForm.deviceCodeVisit": {
+    "defaultMessage": "Kunjungi"
   },
   "providerConfigForm.noApiKey": {
     "defaultMessage": "Tidak punya kunci API?"
@@ -2793,7 +2967,7 @@
     "defaultMessage": "Sedang masuk..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Tambahkan kunci API Anda untuk penyedia ini agar terintegrasi ke dalam goose"
+    "defaultMessage": "Tambahkan kunci API Anda untuk penyedia ini agar terintegrasi ke dalam orion"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Jendela browser akan terbuka agar Anda dapat menyelesaikan proses masuk."
@@ -2807,6 +2981,9 @@
   "providerConfigurationModal.checkConfigAgain": {
     "defaultMessage": "Periksa kembali konfigurasi Anda untuk menggunakan penyedia ini."
   },
+  "providerConfigurationModal.chooseModel": {
+    "defaultMessage": "Pilih Model"
+  },
   "providerConfigurationModal.close": {
     "defaultMessage": "Tutup"
   },
@@ -2819,8 +2996,17 @@
   "providerConfigurationModal.deleteConfirmation": {
     "defaultMessage": "Tindakan ini akan menghapus konfigurasi penyedia saat ini secara permanen."
   },
+  "providerConfigurationModal.deviceCodeAndEnter": {
+    "defaultMessage": "dan masukkan:"
+  },
+  "providerConfigurationModal.deviceCodeCopy": {
+    "defaultMessage": "Salin"
+  },
   "providerConfigurationModal.deviceCodeFlowHint": {
     "defaultMessage": "Jendela browser akan terbuka. Kode verifikasi akan muncul di sini agar Anda dapat memasukkannya untuk menyelesaikan proses masuk."
+  },
+  "providerConfigurationModal.deviceCodeVisit": {
+    "defaultMessage": "Kunjungi"
   },
   "providerConfigurationModal.errorCheckingConfig": {
     "defaultMessage": "Terjadi kesalahan saat memeriksa konfigurasi penyedia ini."
@@ -2829,7 +3015,7 @@
     "defaultMessage": "Kesalahan"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Penyedia ini dikonfigurasi di luar goose. Ikuti langkah-langkah berikut:"
+    "defaultMessage": "Penyedia ini dikonfigurasi di luar orion. Ikuti langkah-langkah berikut:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Kembali"
@@ -2913,7 +3099,7 @@
     "defaultMessage": "Memuat penyedia..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Pilih penyedia model AI untuk memulai dengan goose. Anda perlu menggunakan kunci API yang dihasilkan oleh setiap penyedia yang akan dienkripsi dan disimpan secara lokal. Anda dapat mengubah penyedia kapan saja di pengaturan."
+    "defaultMessage": "Pilih penyedia model AI untuk memulai dengan orion. Anda perlu menggunakan kunci API yang dihasilkan oleh setiap penyedia yang akan dienkripsi dan disimpan secara lokal. Anda dapat mengubah penyedia kapan saja di pengaturan."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Penyedia lain"
@@ -3486,7 +3672,7 @@
     "defaultMessage": "Tautan dalam"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "Tempel tautan goose://recipe di sini..."
+    "defaultMessage": "Tempel tautan orion://recipe di sini..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "Edit Jadwal"
@@ -3501,7 +3687,7 @@
     "defaultMessage": "Gagal membaca berkas yang dipilih."
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "Tautan dalam tidak valid. Harap gunakan tautan goose://recipe."
+    "defaultMessage": "Tautan dalam tidak valid. Harap gunakan tautan orion://recipe."
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "Jenis berkas tidak valid: Harap pilih berkas YAML (.yaml atau .yml)"
@@ -3843,7 +4029,7 @@
     "defaultMessage": "Riwayat obrolan"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Lihat dan cari percakapan Anda sebelumnya dengan Goose. {shortcut} untuk mencari."
+    "defaultMessage": "Lihat dan cari percakapan Anda sebelumnya dengan Orion. {shortcut} untuk mencari."
   },
   "sessions.close": {
     "defaultMessage": "Tutup"
@@ -3935,8 +4121,98 @@
   "sessions.toast.updated": {
     "defaultMessage": "Deskripsi sesi berhasil diperbarui"
   },
+  "settings.agentLoop.operations.auto.placeholder": {
+    "defaultMessage": "Otomatis"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
+    "defaultMessage": "Terkonfigurasi"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.label": {
+    "defaultMessage": "Kunci API TypeSafe"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
+    "defaultMessage": "Masukkan kunci API"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
+    "defaultMessage": "Hapus kunci"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.save": {
+    "defaultMessage": "Simpan kunci"
+  },
+  "settings.agentLoop.operations.autoEffort.description": {
+    "defaultMessage": "Menggunakan Jev untuk memilih tingkat penalaran bagi setiap permintaan. Teks permintaan dikirim ke TypeSafe AI; perintah garis miring skill dan resep menyertakan instruksi lokal yang telah diperluas."
+  },
+  "settings.agentLoop.operations.autoEffort.title": {
+    "defaultMessage": "Tingkat penalaran otomatis"
+  },
+  "settings.agentLoop.operations.blockLimit.label": {
+    "defaultMessage": "Batas pemblokiran"
+  },
+  "settings.agentLoop.operations.contextCompaction.description": {
+    "defaultMessage": "Meringkas riwayat percakapan sebelum jendela konteks penuh."
+  },
+  "settings.agentLoop.operations.contextCompaction.title": {
+    "defaultMessage": "Pemadatan konteks"
+  },
+  "settings.agentLoop.operations.cutoff.label": {
+    "defaultMessage": "Batas"
+  },
+  "settings.agentLoop.operations.enable": {
+    "defaultMessage": "Aktifkan {operation}"
+  },
+  "settings.agentLoop.operations.failureTimeout.label": {
+    "defaultMessage": "Batas waktu kegagalan"
+  },
+  "settings.agentLoop.operations.heading": {
+    "defaultMessage": "Operasi yang dapat dikonfigurasi"
+  },
+  "settings.agentLoop.operations.maxTurns.description": {
+    "defaultMessage": "Menghentikan kerja otonom dan meminta pengguna sebelum melanjutkan."
+  },
+  "settings.agentLoop.operations.maxTurns.title": {
+    "defaultMessage": "Putaran maksimum"
+  },
+  "settings.agentLoop.operations.recipeRetry.description": {
+    "defaultMessage": "Menjalankan ulang pemeriksaan resep saat pemeriksaan keberhasilan yang dikonfigurasi gagal."
+  },
+  "settings.agentLoop.operations.recipeRetry.title": {
+    "defaultMessage": "Coba ulang resep"
+  },
+  "settings.agentLoop.operations.retryTimeout.label": {
+    "defaultMessage": "Batas waktu coba ulang"
+  },
+  "settings.agentLoop.operations.slashCommands.description": {
+    "defaultMessage": "Mengenali perintah seperti /compact, /skills, dan pintasan resep."
+  },
+  "settings.agentLoop.operations.slashCommands.title": {
+    "defaultMessage": "Perintah garis miring"
+  },
+  "settings.agentLoop.operations.stopHooks.description": {
+    "defaultMessage": "Memungkinkan hook memblokir penyelesaian sekaligus mencegah siklus berhenti tanpa akhir."
+  },
+  "settings.agentLoop.operations.stopHooks.title": {
+    "defaultMessage": "Hook penghentian"
+  },
+  "settings.agentLoop.operations.threshold.label": {
+    "defaultMessage": "Ambang %"
+  },
+  "settings.agentLoop.operations.tokenLimit.label": {
+    "defaultMessage": "Batas token"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.description": {
+    "defaultMessage": "Meringkas permintaan dan respons alat lama untuk menghemat konteks. Batas ditentukan otomatis jika dikosongkan."
+  },
+  "settings.agentLoop.operations.toolPairCompaction.title": {
+    "defaultMessage": "Pemadatan pasangan alat"
+  },
+  "settings.agentLoop.operations.turns.label": {
+    "defaultMessage": "Putaran"
+  },
+  "settings.agentLoop.title": {
+    "defaultMessage": "Loop agen"
+  },
   "settings.appearance.description": {
-    "defaultMessage": "Konfigurasikan tampilan goose di sistem Anda"
+    "defaultMessage": "Konfigurasikan tampilan orion di sistem Anda"
   },
   "settings.appearance.title": {
     "defaultMessage": "Tampilan"
@@ -3951,13 +4227,13 @@
     "defaultMessage": "Pelacakan Biaya"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "Tampilkan goose di dock"
+    "defaultMessage": "Tampilkan orion di dock"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Ikon dock"
   },
   "settings.help.description": {
-    "defaultMessage": "Bantu kami meningkatkan goose dengan melaporkan masalah atau meminta fitur baru"
+    "defaultMessage": "Bantu kami meningkatkan orion dengan melaporkan masalah atau meminta fitur baru"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Laporkan Bug"
@@ -3969,7 +4245,7 @@
     "defaultMessage": "Bantuan & masukan"
   },
   "settings.language.description": {
-    "defaultMessage": "Pilih bahasa tampilan untuk goose"
+    "defaultMessage": "Pilih bahasa tampilan untuk orion"
   },
   "settings.language.dutch": {
     "defaultMessage": "Bahasa Belanda"
@@ -4029,7 +4305,7 @@
     "defaultMessage": "Bahasa Tionghoa (Tradisional)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "Tampilkan goose di bilah menu"
+    "defaultMessage": "Tampilkan orion di bilah menu"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Ikon bilah menu"
@@ -4050,7 +4326,7 @@
     "defaultMessage": "Klik Notifications"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Temukan dan pilih goose di daftar aplikasi"
+    "defaultMessage": "Temukan dan pilih orion di daftar aplikasi"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Aktifkan notifikasi dan sesuaikan pengaturan sesuai keinginan"
@@ -4068,7 +4344,7 @@
     "defaultMessage": "Buka System > Notifications"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Temukan dan pilih goose di daftar aplikasi"
+    "defaultMessage": "Temukan dan pilih orion di daftar aplikasi"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Aktifkan notifikasi dan sesuaikan pengaturan sesuai keinginan"
@@ -4077,7 +4353,7 @@
     "defaultMessage": "Buka Pengaturan"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Beri tahu saat Goose menyelesaikan tugas selagi jendela berada di latar belakang"
+    "defaultMessage": "Beri tahu saat Orion menyelesaikan tugas selagi jendela berada di latar belakang"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Notifikasi penyelesaian tugas"
@@ -4086,22 +4362,16 @@
     "defaultMessage": "Notifikasi"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Jaga komputer Anda tetap menyala saat goose menjalankan tugas (layar tetap dapat terkunci)"
+    "defaultMessage": "Jaga komputer Anda tetap menyala saat orion menjalankan tugas (layar tetap dapat terkunci)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Cegah Tidur"
   },
   "settings.theme.description": {
-    "defaultMessage": "Sesuaikan tampilan dan nuansa goose"
+    "defaultMessage": "Sesuaikan tampilan dan nuansa orion"
   },
   "settings.theme.title": {
     "defaultMessage": "Tema"
-  },
-  "settings.updates.description": {
-    "defaultMessage": "Periksa dan instal pembaruan agar goose berjalan optimal"
-  },
-  "settings.updates.title": {
-    "defaultMessage": "Pembaruan"
   },
   "settings.version.title": {
     "defaultMessage": "Versi"
@@ -4179,7 +4449,7 @@
     "defaultMessage": "Tidak ada keterampilan yang cocok ditemukan"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "Keterampilan dimuat dari file SKILL.md di ~/.config/agents/skills/, .goose/skills/, atau direktori lain yang didukung."
+    "defaultMessage": "Keterampilan dimuat dari file SKILL.md di ~/.config/agents/skills/, .orion/skills/, atau direktori lain yang didukung."
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "Tidak ada keterampilan yang terpasang"
@@ -4188,7 +4458,7 @@
     "defaultMessage": "Cari keterampilan..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Lihat keterampilan terpasang yang memperluas kemampuan Goose. {shortcut} untuk mencari."
+    "defaultMessage": "Lihat keterampilan terpasang yang memperluas kemampuan Orion. {shortcut} untuk mencari."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Keterampilan"
@@ -4445,96 +4715,6 @@
   "systemMemoryBars.vram": {
     "defaultMessage": "VRAM"
   },
-  "modelLoader.contextLength": {
-    "defaultMessage": "Panjang konteks (token)"
-  },
-  "modelLoader.description": {
-    "defaultMessage": "Muat atau bongkar model di LM Studio. Membongkar membebaskan memori GPU dan sistem, tetapi menghentikan balasan yang sedang berjalan."
-  },
-  "modelLoader.gpuOffload": {
-    "defaultMessage": "GPU offload"
-  },
-  "modelLoader.gpuAuto": {
-    "defaultMessage": "Otomatis"
-  },
-  "modelLoader.gpuAutoCalculating": {
-    "defaultMessage": "Menghitung…"
-  },
-  "modelLoader.gpuOffloadAbout": {
-    "defaultMessage": "Tentang GPU offload"
-  },
-  "modelLoader.gpuOffloadHelp": {
-    "defaultMessage": "Bagian model yang berjalan di GPU. 1 atau max menaruh semuanya di GPU: tercepat, tetapi butuh VRAM paling banyak. 0 atau off menyimpan semuanya di CPU. Sebagai panduan kasar, bagi VRAM yang bebas dengan memori yang dibutuhkan model pada panjang konteks Anda. Turunkan nilainya jika pemuatan gagal atau VRAM habis. Otomatis menghitungnya untuk Anda."
-  },
-  "modelLoader.load": {
-    "defaultMessage": "Muat"
-  },
-  "modelLoader.loadedNow": {
-    "defaultMessage": "Dimuat: {name} ({context} token)"
-  },
-  "modelLoader.loading": {
-    "defaultMessage": "Memuat…"
-  },
-  "modelLoader.model": {
-    "defaultMessage": "Model"
-  },
-  "modelLoader.none": {
-    "defaultMessage": "Tidak ada model dimuat"
-  },
-  "modelLoader.nothingLoaded": {
-    "defaultMessage": "Tidak ada model yang dimuat."
-  },
-  "modelLoader.title": {
-    "defaultMessage": "Model lokal"
-  },
-  "modelLoader.unavailable": {
-    "defaultMessage": "LM Studio tidak ditemukan. Instal lalu jalankan sekali."
-  },
-  "modelLoader.unload": {
-    "defaultMessage": "Bongkar semua"
-  },
-  "modelLoader.unloading": {
-    "defaultMessage": "Membongkar…"
-  },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Apakah Anda ingin membagikan data penggunaan anonim untuk membantu meningkatkan goose? Kami tidak pernah mengumpulkan percakapan, kode, atau data pribadi Anda."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Bantu tingkatkan goose"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Pelajari lebih lanjut"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Ya, bagikan data penggunaan anonim"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "Tidak, terima kasih"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Kesalahan Konfigurasi"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Kontrol bagaimana data Anda digunakan"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Pelajari lebih lanjut"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Gagal memuat pengaturan telemetri."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Privasi"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Bantu tingkatkan goose dengan membagikan statistik penggunaan anonim."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Data penggunaan anonim"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Gagal memperbarui pengaturan telemetri."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -4607,65 +4787,8 @@
   "toolConfirmation.allowToolCallWithName": {
     "defaultMessage": "Izinkan {toolName}?"
   },
-  "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose ingin memanggil {toolName}. Izinkan?"
-  },
-  "updateSection.autoDownload": {
-    "defaultMessage": "Goose akan mengunduh pembaruan di latar belakang dan menginstalnya saat Anda keluar atau memulai ulang berikutnya."
-  },
-  "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "Pengunduhan otomatis dinonaktifkan melalui variabel lingkungan GOOSE_DISABLE_AUTO_DOWNLOAD."
-  },
-  "updateSection.autoDownloadDisabledNote": {
-    "defaultMessage": "Pengunduhan otomatis dinonaktifkan. Klik \"Download Now\" untuk mengunduh secara manual."
-  },
-  "updateSection.checkForUpdates": {
-    "defaultMessage": "Periksa Pembaruan"
-  },
-  "updateSection.checking": {
-    "defaultMessage": "Memeriksa pembaruan..."
-  },
-  "updateSection.currentVersion": {
-    "defaultMessage": "Versi saat ini"
-  },
-  "updateSection.disableAutoDownload": {
-    "defaultMessage": "Nonaktifkan pengunduhan pembaruan otomatis"
-  },
-  "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Saat diaktifkan, Goose akan memberi tahu Anda tentang versi baru tetapi tidak akan mengunduhnya secara otomatis."
-  },
-  "updateSection.downloadNow": {
-    "defaultMessage": "Unduh Sekarang"
-  },
-  "updateSection.downloadReady": {
-    "defaultMessage": "Pembaruan telah diunduh dan siap dipasang!"
-  },
-  "updateSection.downloadingProgress": {
-    "defaultMessage": "Mengunduh pembaruan... {percent}%"
-  },
-  "updateSection.downloadingUpdate": {
-    "defaultMessage": "Mengunduh pembaruan..."
-  },
-  "updateSection.installAndRestart": {
-    "defaultMessage": "Instal & Mulai Ulang"
-  },
-  "updateSection.latestVersion": {
-    "defaultMessage": "Anda menjalankan versi terbaru!"
-  },
-  "updateSection.loading": {
-    "defaultMessage": "Memuat..."
-  },
-  "updateSection.upToDate": {
-    "defaultMessage": "(terbaru)"
-  },
-  "updateSection.updateAvailable": {
-    "defaultMessage": "Pembaruan tersedia!"
-  },
-  "updateSection.versionAvailable": {
-    "defaultMessage": "→ {version} tersedia"
-  },
-  "updateSection.versionIsAvailable": {
-    "defaultMessage": "Versi {version} tersedia"
+  "toolConfirmation.orionWouldLikeToCallWithName": {
+    "defaultMessage": "Orion ingin memanggil {toolName}. Izinkan?"
   },
   "userMessage.cancel": {
     "defaultMessage": "Batal"
@@ -4717,200 +4840,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "Hapus gambar dari pesan"
-  },
-  "modelsBottomBar.recentModels": {
-    "defaultMessage": "Terbaru"
-  },
-  "providerConfigurationModal.chooseModel": {
-    "defaultMessage": "Pilih Model"
-  },
-  "providerCard.deprecatedReplacement": {
-    "defaultMessage": "Tidak digunakan lagi — gunakan {replacement} sebagai gantinya."
-  },
-  "acpReadinessPanel.adapterFound": {
-    "defaultMessage": "Adaptor ACP ditemukan"
-  },
-  "acpReadinessPanel.adapterNotFound": {
-    "defaultMessage": "Adaptor ACP tidak ditemukan"
-  },
-  "acpReadinessPanel.authenticationHelp": {
-    "defaultMessage": "Masuk melalui CLI penyedia, lalu periksa lagi."
-  },
-  "acpReadinessPanel.checkAgain": {
-    "defaultMessage": "Periksa lagi"
-  },
-  "acpReadinessPanel.checking": {
-    "defaultMessage": "Memeriksa..."
-  },
-  "acpReadinessPanel.connected": {
-    "defaultMessage": "Berhasil terhubung"
-  },
-  "acpReadinessPanel.connectionNotChecked": {
-    "defaultMessage": "Periksa koneksi akun Anda sebelum melanjutkan."
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "dan masukkan:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Salin"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Kunjungi"
-  },
-  "providerConfigurationModal.deviceCodeAndEnter": {
-    "defaultMessage": "dan masukkan:"
-  },
-  "providerConfigurationModal.deviceCodeCopy": {
-    "defaultMessage": "Salin"
-  },
-  "providerConfigurationModal.deviceCodeVisit": {
-    "defaultMessage": "Kunjungi"
-  },
-  "contextWindowIndicator.open": {
-    "defaultMessage": "{used} dari {limit} token terpakai. Tampilkan isi jendela konteks"
-  },
-  "contextXray.compactNow": {
-    "defaultMessage": "Kompaksi sekarang"
-  },
-  "contextXray.free": {
-    "defaultMessage": "Kosong"
-  },
-  "contextXray.loadError": {
-    "defaultMessage": "Tidak dapat memuat laporan konteks."
-  },
-  "contextXray.modelSummary": {
-    "defaultMessage": "{model} · jendela konteks {limit} token"
-  },
-  "contextXray.refresh": {
-    "defaultMessage": "Muat ulang"
-  },
-  "contextXray.retry": {
-    "defaultMessage": "Coba lagi"
-  },
-  "contextXray.title": {
-    "defaultMessage": "Jendela konteks"
-  },
-  "contextXray.tokenizerNote": {
-    "defaultMessage": "Jumlah token diperkirakan dengan tokenizer o200k."
-  },
-  "contextXray.usage": {
-    "defaultMessage": "dari {limit} token · {percent} dari jendela konteks"
-  },
-  "contextXray.category.additionalInstructions": {
-    "defaultMessage": "Instruksi & petunjuk"
-  },
-  "contextXray.category.compactionSummary": {
-    "defaultMessage": "Ringkasan kompaksi"
-  },
-  "contextXray.category.extensionInstructions": {
-    "defaultMessage": "Instruksi ekstensi"
-  },
-  "contextXray.category.messages": {
-    "defaultMessage": "Percakapan"
-  },
-  "contextXray.category.systemPrompt": {
-    "defaultMessage": "Prompt sistem"
-  },
-  "contextXray.category.toolDefinitions": {
-    "defaultMessage": "Definisi alat"
-  },
-  "contextXray.category.turnContext": {
-    "defaultMessage": "Konteks giliran"
-  },
-  "settings.agentLoop.operations.auto.placeholder": {
-    "defaultMessage": "Otomatis"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
-    "defaultMessage": "Terkonfigurasi"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.label": {
-    "defaultMessage": "Kunci API TypeSafe"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
-    "defaultMessage": "Masukkan kunci API"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
-    "defaultMessage": "Hapus kunci"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.save": {
-    "defaultMessage": "Simpan kunci"
-  },
-  "settings.agentLoop.operations.autoEffort.description": {
-    "defaultMessage": "Menggunakan Jev untuk memilih tingkat penalaran bagi setiap permintaan. Teks permintaan dikirim ke TypeSafe AI; perintah garis miring skill dan resep menyertakan instruksi lokal yang telah diperluas."
-  },
-  "settings.agentLoop.operations.autoEffort.title": {
-    "defaultMessage": "Tingkat penalaran otomatis"
-  },
-  "settings.agentLoop.operations.blockLimit.label": {
-    "defaultMessage": "Batas pemblokiran"
-  },
-  "settings.agentLoop.operations.contextCompaction.description": {
-    "defaultMessage": "Meringkas riwayat percakapan sebelum jendela konteks penuh."
-  },
-  "settings.agentLoop.operations.contextCompaction.title": {
-    "defaultMessage": "Pemadatan konteks"
-  },
-  "settings.agentLoop.operations.cutoff.label": {
-    "defaultMessage": "Batas"
-  },
-  "settings.agentLoop.operations.enable": {
-    "defaultMessage": "Aktifkan {operation}"
-  },
-  "settings.agentLoop.operations.failureTimeout.label": {
-    "defaultMessage": "Batas waktu kegagalan"
-  },
-  "settings.agentLoop.operations.heading": {
-    "defaultMessage": "Operasi yang dapat dikonfigurasi"
-  },
-  "settings.agentLoop.operations.maxTurns.description": {
-    "defaultMessage": "Menghentikan kerja otonom dan meminta pengguna sebelum melanjutkan."
-  },
-  "settings.agentLoop.operations.maxTurns.title": {
-    "defaultMessage": "Putaran maksimum"
-  },
-  "settings.agentLoop.operations.recipeRetry.description": {
-    "defaultMessage": "Menjalankan ulang pemeriksaan resep saat pemeriksaan keberhasilan yang dikonfigurasi gagal."
-  },
-  "settings.agentLoop.operations.recipeRetry.title": {
-    "defaultMessage": "Coba ulang resep"
-  },
-  "settings.agentLoop.operations.retryTimeout.label": {
-    "defaultMessage": "Batas waktu coba ulang"
-  },
-  "settings.agentLoop.operations.slashCommands.description": {
-    "defaultMessage": "Mengenali perintah seperti /compact, /skills, dan pintasan resep."
-  },
-  "settings.agentLoop.operations.slashCommands.title": {
-    "defaultMessage": "Perintah garis miring"
-  },
-  "settings.agentLoop.operations.stopHooks.description": {
-    "defaultMessage": "Memungkinkan hook memblokir penyelesaian sekaligus mencegah siklus berhenti tanpa akhir."
-  },
-  "settings.agentLoop.operations.stopHooks.title": {
-    "defaultMessage": "Hook penghentian"
-  },
-  "settings.agentLoop.operations.threshold.label": {
-    "defaultMessage": "Ambang %"
-  },
-  "settings.agentLoop.operations.tokenLimit.label": {
-    "defaultMessage": "Batas token"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "Meringkas permintaan dan respons alat lama untuk menghemat konteks. Batas ditentukan otomatis jika dikosongkan."
-  },
-  "settings.agentLoop.operations.toolPairCompaction.title": {
-    "defaultMessage": "Pemadatan pasangan alat"
-  },
-  "settings.agentLoop.operations.turns.label": {
-    "defaultMessage": "Putaran"
-  },
-  "settings.agentLoop.title": {
-    "defaultMessage": "Loop agen"
-  },
-  "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} menyimpan riwayat percakapannya sendiri dan hanya menerima prompt terbaru dari goose, sehingga tidak ada permintaan yang bisa diuraikan."
-  },
-  "contextXray.autoCompactionPending": {
-    "defaultMessage": "Melewati ambang pemadatan otomatis: percakapan dipadatkan sebelum permintaan berikutnya dikirim."
   }
 }

@@ -17,9 +17,9 @@ use crate::{
         token_usage::{ProviderUsage, Usage},
     },
     errors::ProviderError,
-    goose_mode::GooseMode,
     maybe_send::{MaybeSend, MaybeSync},
     model::ModelConfig,
+    orion_mode::OrionMode,
     permission::PermissionConfirmation,
     retry::RetryConfig,
     thinking::ThinkingEffortSupport,
@@ -693,7 +693,7 @@ pub trait Provider: MaybeSend + MaybeSync {
     }
 
     /// Whether the provider manages its own conversation context (e.g. CLI
-    /// wrappers like Claude Code or Gemini CLI). When true, goose-side
+    /// wrappers like Claude Code or Gemini CLI). When true, orion-side
     /// context management such as tool-pair summarization is skipped because
     /// the provider's internal state is the source of truth.
     fn manages_own_context(&self) -> bool {
@@ -731,7 +731,7 @@ pub trait Provider: MaybeSend + MaybeSync {
         ))
     }
 
-    async fn update_mode(&self, _session_id: &str, _mode: GooseMode) -> Result<(), ProviderError> {
+    async fn update_mode(&self, _session_id: &str, _mode: OrionMode) -> Result<(), ProviderError> {
         Ok(())
     }
 

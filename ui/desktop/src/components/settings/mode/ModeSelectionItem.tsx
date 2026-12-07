@@ -31,13 +31,13 @@ const i18n = defineMessages({
   },
 });
 
-export interface GooseMode {
+export interface OrionMode {
   key: string;
   labelDescriptor: { id: string; defaultMessage: string };
   descriptionDescriptor: { id: string; defaultMessage: string };
 }
 
-export const all_goose_modes: GooseMode[] = [
+export const all_orion_modes: OrionMode[] = [
   {
     key: 'auto',
     labelDescriptor: i18n.autonomousLabel,
@@ -57,7 +57,7 @@ export const all_goose_modes: GooseMode[] = [
 
 interface ModeSelectionItemProps {
   currentMode: string;
-  mode: GooseMode;
+  mode: OrionMode;
   showDescription: boolean;
   isApproveModeConfigure: boolean;
   handleModeChange: (newMode: string) => void;

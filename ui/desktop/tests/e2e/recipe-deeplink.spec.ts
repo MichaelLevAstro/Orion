@@ -12,7 +12,7 @@ const recipe = {
   description: 'Test recipe',
   prompt: 'Write about {{ topic }}.',
 };
-const requestParamsMethod = '_goose/unstable/session/recipe/request-params';
+const requestParamsMethod = '_orion/unstable/session/recipe/request-params';
 
 type RequestId = string | number;
 interface AcpRequest {
@@ -82,26 +82,26 @@ function createAcpPeer() {
         case 'initialize':
           reply(id, {
             protocolVersion: 1,
-            agentCapabilities: { _meta: { goose: { recipeParameterScopes: true } } },
+            agentCapabilities: { _meta: { orion: { recipeParameterScopes: true } } },
           });
           break;
-        case '_goose/unstable/defaults/read':
+        case '_orion/unstable/defaults/read':
           reply(id, { providerId: 'test-provider', modelId: 'test-model' });
           break;
-        case '_goose/unstable/config/read-all':
+        case '_orion/unstable/config/read-all':
           reply(id, { config: {} });
           break;
-        case '_goose/unstable/config/extensions/list':
+        case '_orion/unstable/config/extensions/list':
           reply(id, { extensions: [] });
           break;
         case 'session/list':
           reply(id, { sessions: [] });
           break;
-        case '_goose/unstable/recipes/decode':
+        case '_orion/unstable/recipes/decode':
           decodedLinks.push(params!.deeplink!);
           reply(id, { recipe });
           break;
-        case '_goose/unstable/recipes/scan':
+        case '_orion/unstable/recipes/scan':
           reply(id, { has_security_warnings: false });
           break;
         case 'session/new': {
@@ -147,7 +147,7 @@ function createAcpPeer() {
           }
           break;
         }
-        case '_goose/unstable/session/info': {
+        case '_orion/unstable/session/info': {
           const sessionId = params!.sessionId!;
           const session = sessions.get(sessionId)!;
           reply(id, {
@@ -160,7 +160,7 @@ function createAcpPeer() {
           });
           break;
         }
-        case '_goose/unstable/session/working-dir/update':
+        case '_orion/unstable/session/working-dir/update':
           sessions.get(params!.sessionId!)!.cwd = params!.workingDir!;
           reply(id, {});
           break;
@@ -272,16 +272,16 @@ async function launchDesktop(testInfo: TestInfo, startupLink?: string) {
       join(profile, 'settings.json'),
       JSON.stringify({
         showMenuBarIcon: false,
-        externalGoosed: { enabled: true, url: `http://127.0.0.1:${port}`, secret: 'test-key' },
+        externalOriond: { enabled: true, url: `http://127.0.0.1:${port}`, secret: 'test-key' },
       })
     );
     electron = await _electron.launch({
       args: [appDir],
       env: {
         ...process.env,
-        GOOSE_EXTERNAL_BACKEND: '',
-        GOOSE_PATH_ROOT: profile,
-        GOOSE_LOCALE: 'en',
+        ORION_EXTERNAL_BACKEND: '',
+        ORION_PATH_ROOT: profile,
+        ORION_LOCALE: 'en',
       },
     });
     const peer = createAcpPeer();
@@ -326,7 +326,7 @@ test('opens a parameterized link in the focused chat while its existing run cont
         win.webContents.getURL().includes('resumeSessionId=original')
       )!;
       target.focus();
-      const link = 'goose://recipe?config=warm&topic=prefilled&scheduledJob=daily-recipe';
+      const link = 'orion://recipe?config=warm&topic=prefilled&scheduledJob=daily-recipe';
       if (process.platform === 'darwin') app.emit('open-url', {}, link);
       else app.emit('second-instance', {}, [link]);
     });
@@ -382,7 +382,7 @@ test('opens a blank chat in the same window when recipe parameters are cancelled
     await expect(page.getByText('Original run finished')).toBeVisible();
 
     await electron.evaluate(({ app }) => {
-      const link = 'goose://recipe?config=cancelled';
+      const link = 'orion://recipe?config=cancelled';
       if (process.platform === 'darwin') app.emit('open-url', {}, link);
       else app.emit('second-instance', {}, [link]);
     });
@@ -407,7 +407,7 @@ test('opens a blank chat in the same window when recipe parameters are cancelled
 test('preserves cold launch metadata and keeps later parameterless links empty', async ({}, testInfo) => {
   const { electron, peer, close } = await launchDesktop(
     testInfo,
-    'goose://recipe?config=cold&topic=startup&scheduledJob=cold-job'
+    'orion://recipe?config=cold&topic=startup&scheduledJob=cold-job'
   );
   try {
     const page = await electron.firstWindow();
@@ -423,8 +423,8 @@ test('preserves cold launch metadata and keeps later parameterless links empty',
       const window = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0];
       window.webContents.once('did-start-navigation', () => {
         for (const link of [
-          'goose://recipe?config=queued&topic=queued-value',
-          'goose://recipe?config=parameterless',
+          'orion://recipe?config=queued&topic=queued-value',
+          'orion://recipe?config=parameterless',
         ]) {
           if (process.platform === 'darwin') app.emit('open-url', {}, link);
           else app.emit('second-instance', {}, [link]);

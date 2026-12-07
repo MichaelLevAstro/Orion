@@ -38,8 +38,8 @@ export async function requestAcpElicitation(
     return cancelledElicitationResponse();
   }
 
-  const goose = request._meta?.goose;
-  const requester = isManagedBackend && isRecord(goose) ? goose.elicitationRequester : undefined;
+  const orion = request._meta?.orion;
+  const requester = isManagedBackend && isRecord(orion) ? orion.elicitationRequester : undefined;
   const elicitationRequest: AcpElicitationRequest = {
     id: `acp_elicitation_${uuidv7()}`,
     sessionId: request.sessionId,

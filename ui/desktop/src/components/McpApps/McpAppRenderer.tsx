@@ -12,7 +12,7 @@
  *
  * Display modes:
  * - "inline" | "fullscreen" | "pip" — standard MCP display modes
- * - "standalone" — Goose-specific mode for dedicated Electron windows
+ * - "standalone" — Orion-specific mode for dedicated Electron windows
  */
 
 import {
@@ -44,7 +44,7 @@ import FlyingBird from '../FlyingBird';
 import { formatExtensionName } from '../settings/extensions/subcomponents/ExtensionList';
 import { getContainerDimensions } from './containerDimensions';
 import {
-  GooseDisplayMode,
+  OrionDisplayMode,
   SandboxPermissions,
   McpAppToolCancelled,
   McpAppToolInput,
@@ -149,7 +149,7 @@ interface McpAppRendererProps {
   toolResult?: CallToolResult;
   toolCancelled?: McpAppToolCancelled;
   append?: (text: string) => void;
-  displayMode?: GooseDisplayMode;
+  displayMode?: OrionDisplayMode;
   cachedHtml?: string;
   onDisplayModeChange?: OnDisplayModeChange;
 }
@@ -169,7 +169,7 @@ type FallbackRequestHandler = {
   ) => Promise<Record<string, unknown>>;
 };
 
-interface GooseAppFrameProps {
+interface OrionAppFrameProps {
   html: string;
   sandbox: SandboxConfig;
   hostContext: McpUiHostContext;
@@ -211,7 +211,7 @@ function iframeHeightFor(guestHeight: number, hostContext: McpUiHostContext): nu
   return Math.max(guestHeight, dimensions.maxHeight ?? 0);
 }
 
-function GooseAppFrame({
+function OrionAppFrame({
   html,
   sandbox,
   hostContext,
@@ -227,7 +227,7 @@ function GooseAppFrame({
   onFallbackRequest,
   onSizeChanged,
   onError,
-}: GooseAppFrameProps) {
+}: OrionAppFrameProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const guestHeightRef = useRef<number | null>(null);
@@ -967,7 +967,7 @@ export default function McpAppRenderer({
     if (!sandboxConfig) return null;
 
     return (
-      <GooseAppFrame
+      <OrionAppFrame
         sandbox={sandboxConfig}
         html={html ?? ''}
         hostContext={hostContext}

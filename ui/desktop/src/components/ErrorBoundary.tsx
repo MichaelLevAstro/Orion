@@ -2,7 +2,6 @@ import React from 'react';
 import { Button } from './ui/button';
 import { AlertTriangle } from 'lucide-react';
 import { errorMessage, formatErrorForLogging } from '../utils/conversionUtils';
-import { trackErrorWithContext, trackEvent, getErrorType } from '../utils/analytics';
 import { defineMessages, useIntl } from '../i18n';
 
 const i18n = defineMessages({
@@ -12,7 +11,7 @@ const i18n = defineMessages({
   },
   errorWithVersion: {
     id: 'errorBoundary.errorWithVersion',
-    defaultMessage: 'An error occurred in Goose v{version}.',
+    defaultMessage: 'An error occurred in Orion v{version}.',
   },
   errorGeneric: {
     id: 'errorBoundary.errorGeneric',
@@ -24,20 +23,10 @@ const i18n = defineMessages({
   },
 });
 
-function getCurrentPage(): string {
-  return window.location.hash.replace('#', '') || '/';
-}
-
 // Capture unhandled promise rejections
 window.addEventListener('unhandledrejection', (event) => {
   const reasonStr = formatErrorForLogging(event.reason);
   window.electron.logInfo(`[UNHANDLED REJECTION] ${reasonStr}`);
-  trackErrorWithContext(event.reason, {
-    component: 'global',
-    page: getCurrentPage(),
-    action: 'async_operation',
-    recoverable: false,
-  });
 });
 
 // Capture global errors
@@ -45,25 +34,15 @@ window.addEventListener('error', (event) => {
   window.electron.logInfo(
     `[GLOBAL ERROR] ${event.message} at ${event.filename}:${event.lineno}:${event.colno}`
   );
-  trackErrorWithContext(event.error || event.message, {
-    component: event.filename ? event.filename.split('/').pop() : 'unknown',
-    page: getCurrentPage(),
-    action: 'script_execution',
-    recoverable: false,
-  });
 });
 
 export function ErrorUI({ error }: { error: string }) {
   const intl = useIntl();
   const handleReload = () => {
-    trackEvent({
-      name: 'app_reloaded',
-      properties: { reason: 'error_recovery' },
-    });
     window.electron.reloadApp();
   };
 
-  const version = window?.appConfig?.get('GOOSE_VERSION') as string | undefined;
+  const version = window?.appConfig?.get('ORION_VERSION') as string | undefined;
 
   return (
     <div className="fixed inset-0 w-full h-full flex flex-col items-center justify-center gap-6 bg-background">
@@ -72,7 +51,9 @@ export function ErrorUI({ error }: { error: string }) {
           <AlertTriangle className="w-8 h-8 text-destructive" />
         </div>
 
-        <h1 className="text-2xl font-semibold text-foreground dark:text-white">{intl.formatMessage(i18n.heading)}</h1>
+        <h1 className="text-2xl font-semibold text-foreground dark:text-white">
+          {intl.formatMessage(i18n.heading)}
+        </h1>
 
         <p className="text-base text-text-secondary dark:text-muted-foreground mb-2">
           {version !== undefined
@@ -106,18 +87,6 @@ export class ErrorBoundary extends React.Component<
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Send error to main process
     window.electron.logInfo(`[ERROR] ${error.toString()}\n${errorInfo.componentStack}`);
-
-    const componentMatch = errorInfo.componentStack?.match(/^\s*at\s+(\w+)/);
-    const componentName = componentMatch ? componentMatch[1] : undefined;
-
-    trackEvent({
-      name: 'app_crashed',
-      properties: {
-        error_type: getErrorType(error),
-        component: componentName,
-        page: getCurrentPage(),
-      },
-    });
   }
 
   render() {

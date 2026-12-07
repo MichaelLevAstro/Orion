@@ -26,8 +26,8 @@ export const oiKitNavbarItems = [
     activeBasePath: "blog",
   },
   {
-    href: "https://github.com/aaif-goose/goose",
+    href: "https://github.com/aaif-orion/orion",
     label: "GitHub",
   },
-  { to: "/", label: "Back to goose", exact: true },
+  { to: "/", label: "Back to orion", exact: true },
 ] satisfies NavbarItemConfig[];

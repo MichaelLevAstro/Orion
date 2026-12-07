@@ -7,37 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.0-alpha.16](https://github.com/aaif-goose/goose/compare/oi-kit-v0.1.0-alpha.15...oi-kit-v0.1.0-alpha.16) - 2026-11-25
+## [0.1.0-alpha.16](https://github.com/aaif-orion/orion/compare/oi-kit-v0.1.0-alpha.15...oi-kit-v0.1.0-alpha.16) - 2026-11-25
 
 ### Fixed
 
-- end TTFT when the first text, thinking or tool call starts ([#13780](https://github.com/aaif-goose/goose/pull/13780))
+- end TTFT when the first text, thinking or tool call starts ([#13780](https://github.com/aaif-orion/orion/pull/13780))
 
-## [0.1.0-alpha.14](https://github.com/aaif-goose/goose/compare/gdk-v0.1.0-alpha.13...gdk-v0.1.0-alpha.14) - 2026-11-16
+## [0.1.0-alpha.14](https://github.com/aaif-orion/orion/compare/gdk-v0.1.0-alpha.13...gdk-v0.1.0-alpha.14) - 2026-11-16
 
 ### Fixed
 
-- *(usage)* store token counts as i64 ([#13422](https://github.com/aaif-goose/goose/pull/13422))
+- *(usage)* store token counts as i64 ([#13422](https://github.com/aaif-orion/orion/pull/13422))
 
-## [0.1.0-alpha.13](https://github.com/aaif-goose/goose/compare/gdk-v0.1.0-alpha.12...gdk-v0.1.0-alpha.13) - 2026-10-23
+## [0.1.0-alpha.13](https://github.com/aaif-orion/orion/compare/gdk-v0.1.0-alpha.12...gdk-v0.1.0-alpha.13) - 2026-10-23
 
 ### Other
 
-- Replace PCTX code mode with a Boa JavaScript runtime ([#12952](https://github.com/aaif-goose/goose/pull/12952))
+- Replace PCTX code mode with a Boa JavaScript runtime ([#12952](https://github.com/aaif-orion/orion/pull/12952))
 
-## [0.1.0-alpha.12](https://github.com/aaif-goose/goose/compare/gdk-v0.1.0-alpha.11...gdk-v0.1.0-alpha.12) - 2026-10-13
+## [0.1.0-alpha.12](https://github.com/aaif-orion/orion/compare/gdk-v0.1.0-alpha.11...gdk-v0.1.0-alpha.12) - 2026-10-13
 
 ### Other
 
 - update Cargo.toml dependencies
 
-## [0.1.0-alpha.11](https://github.com/aaif-goose/goose/compare/gdk-v0.1.0-alpha.10...gdk-v0.1.0-alpha.11) - 2026-09-28
+## [0.1.0-alpha.11](https://github.com/aaif-orion/orion/compare/gdk-v0.1.0-alpha.10...gdk-v0.1.0-alpha.11) - 2026-09-28
 
 ### Other
 
 - update Cargo.toml dependencies
 
-## [0.1.0-alpha.9](https://github.com/aaif-goose/goose/compare/gdk-v0.1.0-alpha.8...gdk-v0.1.0-alpha.9) - 2026-09-08
+## [0.1.0-alpha.9](https://github.com/aaif-orion/orion/compare/gdk-v0.1.0-alpha.8...gdk-v0.1.0-alpha.9) - 2026-09-08
 
 ### Other
 

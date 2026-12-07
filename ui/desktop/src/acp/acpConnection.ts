@@ -1,4 +1,4 @@
-import { DEFAULT_GOOSE_MCP_HOST_CAPABILITIES } from '@aaif/goose-acp-client';
+import { DEFAULT_ORION_MCP_HOST_CAPABILITIES } from '@aaif/orion-acp-client';
 import {
   methods,
   PROTOCOL_VERSION,
@@ -6,23 +6,23 @@ import {
 } from '@agentclientprotocol/sdk/unstable';
 import { createWebSocketStream } from '@agentclientprotocol/sdk/experimental/ws-client';
 import packageJson from '../../package.json';
-import { GOOSE_SERVE_EXITED_USER_MESSAGE } from '../gooseServeLeaseRegistry';
+import { ORION_SERVE_EXITED_USER_MESSAGE } from '../orionServeLeaseRegistry';
 import {
-  handleAcpGooseSessionNotification,
+  handleAcpOrionSessionNotification,
   handleAcpProviderDeviceCodeNotification,
   handleAcpSessionNotification,
 } from './chatNotifications';
 import { requestAcpElicitation } from './elicitationRequests';
 import {
-  connectGooseAcpClient,
-  type GooseAcpCallbacks,
-  type GooseAcpClient,
-} from './gooseAcpClient';
+  connectOrionAcpClient,
+  type OrionAcpCallbacks,
+  type OrionAcpClient,
+} from './orionAcpClient';
 import { requestAcpPermission } from './permissionRequests';
 import { requestAcpRecipeParams } from './recipeParamRequests';
 
 type AcpConnection = {
-  client: GooseAcpClient;
+  client: OrionAcpClient;
   initializeResponse: InitializeResponse;
 };
 
@@ -39,7 +39,7 @@ let connectionGeneration = 0;
 let recovering = false;
 const recoveryListeners = new Set<AcpRecoveryListener>();
 
-export async function getAcpClient(): Promise<GooseAcpClient> {
+export async function getAcpClient(): Promise<OrionAcpClient> {
   return (await getConnection()).client;
 }
 
@@ -88,7 +88,7 @@ function recoverConnection(immediate: boolean): void {
   const generation = connectionGeneration;
   const recoveryAttempt = immediate
     ? openConnection(generation).catch((error) => {
-        if (generation !== connectionGeneration || isGooseServeExitedError(error)) {
+        if (generation !== connectionGeneration || isOrionServeExitedError(error)) {
           throw error;
         }
         return retryWithBackoff(generation);
@@ -140,7 +140,7 @@ async function openConnection(generation: number): Promise<AcpConnection> {
 
   // Electron treats an explicitly passed undefined protocol as a subprotocol.
   const stream = createWebSocketStream(backend.acpUrl, { protocols: [] });
-  const client = connectGooseAcpClient(stream, createClientCallbacks(backend.isManagedBackend));
+  const client = connectOrionAcpClient(stream, createClientCallbacks(backend.isManagedBackend));
 
   try {
     const initializeResponse = await withTimeout(
@@ -149,8 +149,8 @@ async function openConnection(generation: number): Promise<AcpConnection> {
         clientCapabilities: {
           elicitation: { form: {} },
           _meta: {
-            goose: {
-              mcpHostCapabilities: DEFAULT_GOOSE_MCP_HOST_CAPABILITIES,
+            orion: {
+              mcpHostCapabilities: DEFAULT_ORION_MCP_HOST_CAPABILITIES,
               customNotifications: true,
               recipeParameterRequests: true,
             },
@@ -199,7 +199,7 @@ async function retryWithBackoff(generation: number): Promise<AcpConnection> {
     try {
       return await openConnection(generation);
     } catch (error) {
-      if (generation !== connectionGeneration || isGooseServeExitedError(error)) {
+      if (generation !== connectionGeneration || isOrionServeExitedError(error)) {
         throw error;
       }
     }
@@ -208,21 +208,21 @@ async function retryWithBackoff(generation: number): Promise<AcpConnection> {
   throw new Error('ACP connection attempt is no longer current');
 }
 
-function isGooseServeExitedError(error: unknown): boolean {
-  return error instanceof Error && error.message.includes(GOOSE_SERVE_EXITED_USER_MESSAGE);
+function isOrionServeExitedError(error: unknown): boolean {
+  return error instanceof Error && error.message.includes(ORION_SERVE_EXITED_USER_MESSAGE);
 }
 
 function delay(delayMs: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, delayMs));
 }
 
-function createClientCallbacks(isManagedBackend: boolean): GooseAcpCallbacks {
+function createClientCallbacks(isManagedBackend: boolean): OrionAcpCallbacks {
   return {
     requestPermission: requestAcpPermission,
     createElicitation: (request) => requestAcpElicitation(request, isManagedBackend),
     unstable_sessionRecipeRequestParams: requestAcpRecipeParams,
     sessionUpdate: handleAcpSessionNotification,
-    unstable_sessionUpdate: handleAcpGooseSessionNotification,
+    unstable_sessionUpdate: handleAcpOrionSessionNotification,
     unstable_providerDeviceCode: handleAcpProviderDeviceCodeNotification,
   };
 }

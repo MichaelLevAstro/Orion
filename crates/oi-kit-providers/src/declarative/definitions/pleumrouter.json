@@ -7,8 +7,8 @@
   "base_url": "https://router.pleum.ai/v1",
   "catalog_provider_id": "pleumrouter",
   "headers": {
-    "http-referer": "https://goose-docs.ai",
-    "x-title": "goose"
+    "http-referer": "https://orion-docs.ai",
+    "x-title": "orion"
   },
   "models": [
     { "name": "deepseek-v4-pro", "context_limit": 1000000 },

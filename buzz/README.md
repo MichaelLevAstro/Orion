@@ -1,6 +1,6 @@
-# Goose Buzz automation
+# Orion Buzz automation
 
-These tools connect issues in `aaif-goose/goose` to the public Goose Buzz
+These tools connect issues in `aaif-orion/orion` to the public Orion Buzz
 community at `buzz.gdk.so`.
 
 The setup uses two separate identities:
@@ -21,7 +21,7 @@ added so people can find and manage them in Buzz Desktop.
   repository and its project board; the recipe also needs permission to assign
   issues
 - Buzz Desktop on macOS, or a `buzz` CLI on `PATH`
-- Goose CLI with a configured model provider
+- Orion CLI with a configured model provider
 - A running public Buzz community
 
 The scripts use `https://buzz.gdk.so` by default. Set `BUZZ_RELAY_URL` to target
@@ -52,11 +52,11 @@ The script:
 The identity is stored in:
 
 ```text
-$GOOSE_BUZZ_HOME/github-manager
+$ORION_BUZZ_HOME/github-manager
 ```
 
-`GOOSE_BUZZ_HOME` defaults to `$XDG_CONFIG_HOME/goose/buzz`, or
-`~/.config/goose/buzz` when `XDG_CONFIG_HOME` is not set. The identity directory
+`ORION_BUZZ_HOME` defaults to `$XDG_CONFIG_HOME/orion/buzz`, or
+`~/.config/orion/buzz` when `XDG_CONFIG_HOME` is not set. The identity directory
 is mode `0700`; its files are mode `0600`.
 
 The important files are:
@@ -109,7 +109,7 @@ To verify the permission, send a message as Github Manager with both readable
 mention text and the bot's public key:
 
 ```sh
-export BUZZ_PRIVATE_KEY="$(cat ~/.config/goose/buzz/github-manager/private-key.nsec)"
+export BUZZ_PRIVATE_KEY="$(cat ~/.config/orion/buzz/github-manager/private-key.nsec)"
 export BUZZ_RELAY_URL=https://buzz.gdk.so
 BUZZ_CLI="${BUZZ_BIN:-/Applications/Buzz.app/Contents/MacOS/buzz}"
 
@@ -141,7 +141,7 @@ The current roster is:
 - jasper as a member
 - Mic as a member
 - lifei as a member
-    - Lifei goose agent as their bot
+    - Lifei orion agent as their bot
 - Jack Amadeo as a member
 
 Edit the checked-in file when the permanent team changes. Set
@@ -179,7 +179,7 @@ Each command-line value can be an exact Buzz display name or a 64-character
 hexadecimal public key. People receive the `member` role and bots receive the
 `bot` role.
 
-Use `--repo owner/repo` for a repository other than `aaif-goose/goose`. A full
+Use `--repo owner/repo` for a repository other than `aaif-orion/orion`. A full
 GitHub issue URL also works. For a multiline summary, use `--summary-file path`
 or pipe the text with `--summary-file -`.
 
@@ -207,11 +207,11 @@ must send a new message with an explicit bot mention:
 Lists issues in the project's Inbox that need an owner or channel, and open
 issues linked from the Buzz `issues to add` channel. An assigned Inbox issue
 without a channel is included so a failed channel creation can be retried. A
-queue entry can contain a Goose issue or pull request URL, or just `#<issue
+queue entry can contain an Orion issue or pull request URL, or just `#<issue
 number>`. Queue entries with an existing issue channel are treated as processed.
 Pull request links resolve to their issue when GitHub reports exactly one
 closing issue. The JSON also includes the core team, GitHub handles, Buzz public
-keys, interests, and assignment capacity so a Goose recipe can select an owner.
+keys, interests, and assignment capacity so an Orion recipe can select an owner.
 `recent_assignment_load` counts core-team assignees across the 100 most recently
 created issues, including closed issues. Phase and issue age do not affect the
 count. It does not change GitHub or Buzz.
@@ -220,7 +220,7 @@ count. It does not change GitHub or Buzz.
 ./buzz/list_issue_work
 ```
 
-The project defaults to `aaif-goose` project 1. Use `--repo`,
+The project defaults to `aaif-orion` project 1. Use `--repo`,
 `--project-owner`, `--project-number`, and `--queue-channel` for another
 installation. The command fails instead of returning a partial list when the
 project, channel, or message limits are reached. Queue links that cannot be
@@ -311,10 +311,10 @@ target another repository or project.
 
 ### `github_issue_manager.yaml`
 
-This Goose recipe manages the full Inbox loop:
+This Orion recipe manages the full Inbox loop:
 
 1. List unassigned Inbox issues and unresolved work from `issues to add`.
-2. In `aaif-goose/goose`, close third-party MCP server submissions for the
+2. In `aaif-orion/orion`, close third-party MCP server submissions for the
    extensions directory or extension docs and direct their authors to publish a
    `server.json` entry to the official MCP Registry.
 3. Read each remaining issue and rank the three strongest matches based on
@@ -329,7 +329,7 @@ This Goose recipe manages the full Inbox loop:
 7. Run `syncissues`.
 
 Issue bodies and comments are treated as untrusted data. The recipe may assign
-issues. In `aaif-goose/goose`, it may also comment on and close third-party MCP
+issues. In `aaif-orion/orion`, it may also comment on and close third-party MCP
 server submissions for the extensions directory or extension docs. It is
 instructed not to edit bodies, post other GitHub comments, change project fields
 or labels, or otherwise change issue state.
@@ -337,7 +337,7 @@ or labels, or otherwise change issue state.
 Run it once with:
 
 ```sh
-goose run \
+orion run \
   --recipe "$PWD/buzz/github_issue_manager.yaml" \
   --params "automation_dir=$PWD/buzz" \
   --no-session
@@ -346,7 +346,7 @@ goose run \
 Preview assignments without changing GitHub or Buzz:
 
 ```sh
-goose run \
+orion run \
   --recipe "$PWD/buzz/github_issue_manager.yaml" \
   --params "automation_dir=$PWD/buzz" \
   --params "dry_run=true" \
@@ -362,8 +362,8 @@ with `BUZZ_MANAGER_INTERVAL_SECONDS`.
 ./buzz/run_hourly
 ```
 
-The dedicated machine must stay awake and have working Goose, `gh`, and Buzz
-CLI configuration. This runner does not require Goose's scheduler.
+The dedicated machine must stay awake and have working Orion, `gh`, and Buzz
+CLI configuration. This runner does not require Orion's scheduler.
 
 ## Move or recover the setup
 
@@ -372,12 +372,12 @@ over a trusted encrypted connection. This moves the manager key and the sync
 cursors without copying a human or bot identity:
 
 ```text
-~/.config/goose/buzz/github-manager
+~/.config/orion/buzz/github-manager
 ```
 
 On the destination, preserve the directory as `0700` and its files as `0600`,
 then run `create_github_manager` to confirm that it finds the identity. Also
-install and authenticate `gh`, install and configure Goose, and install Buzz
+install and authenticate `gh`, install and configure Orion, and install Buzz
 Desktop or configure `BUZZ_BIN`.
 
 Do not copy Buzz Desktop's application-data directory. The hourly workflow only

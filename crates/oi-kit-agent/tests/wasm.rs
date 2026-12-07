@@ -267,13 +267,13 @@ fn tool_output(conversation: &Conversation) -> serde_json::Value {
 async fn runs_a_turn_with_an_async_tool() {
     let conversation = run_turn(
         CallToolRequestParams::new("greet")
-            .with_arguments(serde_json::from_value(json!({"name": "Goose"})).unwrap()),
+            .with_arguments(serde_json::from_value(json!({"name": "Orion"})).unwrap()),
     )
     .await;
 
     assert_eq!(
         tool_output(&conversation),
-        json!({"greeting": "Hello, Goose!"})
+        json!({"greeting": "Hello, Orion!"})
     );
 }
 

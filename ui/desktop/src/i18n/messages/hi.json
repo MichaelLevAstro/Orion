@@ -1,4 +1,25 @@
 {
+  "acpReadinessPanel.adapterFound": {
+    "defaultMessage": "ACP अडैप्टर मिल गया"
+  },
+  "acpReadinessPanel.adapterNotFound": {
+    "defaultMessage": "ACP अडैप्टर नहीं मिला"
+  },
+  "acpReadinessPanel.authenticationHelp": {
+    "defaultMessage": "प्रदाता CLI से साइन इन करें, फिर दोबारा जाँचें।"
+  },
+  "acpReadinessPanel.checkAgain": {
+    "defaultMessage": "दोबारा जाँचें"
+  },
+  "acpReadinessPanel.checking": {
+    "defaultMessage": "जाँच की जा रही है..."
+  },
+  "acpReadinessPanel.connected": {
+    "defaultMessage": "सफलतापूर्वक कनेक्ट हो गया"
+  },
+  "acpReadinessPanel.connectionNotChecked": {
+    "defaultMessage": "आगे बढ़ने से पहले अपने खाते का कनेक्शन जाँचें।"
+  },
   "announcementModal.gotIt": {
     "defaultMessage": "समझ गया!"
   },
@@ -18,7 +39,7 @@
     "defaultMessage": "Delete \"{name}\"? This cannot be undone."
   },
   "appsView.description": {
-    "defaultMessage": "आपके MCP सर्वर से एप्लिकेशन और goose द्वारा निर्मित ऐप्स। आप इसे चैट इंटरफ़ेस के माध्यम से नए ऐप्स बनाने के लिए कह सकते हैं और वे यहां दिखाई देंगे।"
+    "defaultMessage": "आपके MCP सर्वर से एप्लिकेशन और orion द्वारा निर्मित ऐप्स। आप इसे चैट इंटरफ़ेस के माध्यम से नए ऐप्स बनाने के लिए कह सकते हैं और वे यहां दिखाई देंगे।"
   },
   "appsView.errorLoading": {
     "defaultMessage": "ऐप्स लोड करने में त्रुटि: {error}"
@@ -36,7 +57,7 @@
     "defaultMessage": "ऐप्स लोड हो रहे हैं..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "चैट खोलें और goose से उस ऐप के बारे में पूछें जो आप चाहते हैं। यह आपके लिए एक निर्माण कर सकता है और वह यहां दिखाई देगा। या यदि किसी ने कोई ऐप साझा किया है, तो आप ऊपर दिए गए बटन का उपयोग करके इसे आयात कर सकते हैं।"
+    "defaultMessage": "चैट खोलें और orion से उस ऐप के बारे में पूछें जो आप चाहते हैं। यह आपके लिए एक निर्माण कर सकता है और वह यहां दिखाई देगा। या यदि किसी ने कोई ऐप साझा किया है, तो आप ऊपर दिए गए बटन का उपयोग करके इसे आयात कर सकते हैं।"
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "कोई ऐप्स उपलब्ध नहीं"
@@ -75,7 +96,7 @@
     "defaultMessage": "क्रेडेंशियल हटा दिया गया"
   },
   "authSettings.description": {
-    "defaultMessage": "goose द्वारा स्थानीय रूप से संग्रहीत प्रदाता क्रेडेंशियल प्रबंधित करें।"
+    "defaultMessage": "orion द्वारा स्थानीय रूप से संग्रहीत प्रदाता क्रेडेंशियल प्रबंधित करें।"
   },
   "authSettings.empty": {
     "defaultMessage": "कोई स्थानीय रूप से संग्रहीत प्रदाता क्रेडेंशियल नहीं मिला।"
@@ -162,10 +183,10 @@
     "defaultMessage": "लॉन्च करें"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Goose को फोकस में वापस लाने के लिए यहां क्लिक करें।"
+    "defaultMessage": "Orion को फोकस में वापस लाने के लिए यहां क्लिक करें।"
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose ने कार्य पूरा किया।"
+    "defaultMessage": "Orion ने कार्य पूरा किया।"
   },
   "chatInput.dictationError": {
     "defaultMessage": "श्रुतलेख त्रुटि"
@@ -213,13 +234,13 @@
     "defaultMessage": "छवियों को सहेजने की प्रतीक्षा की जा रही है..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "कॉन्फ़िगर करें कि Goose टूल और एक्सटेंशन के साथ कैसे इंटरैक्ट करता है"
+    "defaultMessage": "कॉन्फ़िगर करें कि Orion टूल और एक्सटेंशन के साथ कैसे इंटरैक्ट करता है"
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "मोड"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "चुनें कि Goose को अपनी प्रतिक्रियाओं को कैसे प्रारूपित और शैलीबद्ध करना चाहिए"
+    "defaultMessage": "चुनें कि Orion को अपनी प्रतिक्रियाओं को कैसे प्रारूपित और शैलीबद्ध करना चाहिए"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "प्रतिक्रिया शैलियाँ"
@@ -240,10 +261,10 @@
     "defaultMessage": "कॉन्फ़िगरेशन संपादक"
   },
   "configSettings.description": {
-    "defaultMessage": "अपनी goose कॉन्फ़िगरेशन सेटिंग संपादित करें"
+    "defaultMessage": "अपनी orion कॉन्फ़िगरेशन सेटिंग संपादित करें"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "अपनी goose कॉन्फ़िगरेशन सेटिंग्स संपादित करें ({provider} के लिए वर्तमान सेटिंग्स)"
+    "defaultMessage": "अपनी orion कॉन्फ़िगरेशन सेटिंग्स संपादित करें ({provider} के लिए वर्तमान सेटिंग्स)"
   },
   "configSettings.done": {
     "defaultMessage": "हो गया"
@@ -308,6 +329,63 @@
   "confirmationModal.processing": {
     "defaultMessage": "प्रसंस्करण..."
   },
+  "contextWindowIndicator.open": {
+    "defaultMessage": "{limit} में से {used} टोकन उपयोग में। कॉन्टेक्स्ट विंडो में क्या है, दिखाएँ"
+  },
+  "contextXray.autoCompactionPending": {
+    "defaultMessage": "स्वतः-संकुचन सीमा पार हो गई: अगला अनुरोध भेजने से पहले वार्तालाप को संकुचित किया जाता है।"
+  },
+  "contextXray.category.additionalInstructions": {
+    "defaultMessage": "निर्देश और संकेत"
+  },
+  "contextXray.category.compactionSummary": {
+    "defaultMessage": "संक्षेपण सारांश"
+  },
+  "contextXray.category.extensionInstructions": {
+    "defaultMessage": "एक्सटेंशन निर्देश"
+  },
+  "contextXray.category.messages": {
+    "defaultMessage": "वार्तालाप"
+  },
+  "contextXray.category.systemPrompt": {
+    "defaultMessage": "सिस्टम प्रॉम्प्ट"
+  },
+  "contextXray.category.toolDefinitions": {
+    "defaultMessage": "टूल परिभाषाएँ"
+  },
+  "contextXray.category.turnContext": {
+    "defaultMessage": "टर्न कॉन्टेक्स्ट"
+  },
+  "contextXray.compactNow": {
+    "defaultMessage": "अभी संक्षिप्त करें"
+  },
+  "contextXray.free": {
+    "defaultMessage": "खाली"
+  },
+  "contextXray.loadError": {
+    "defaultMessage": "कॉन्टेक्स्ट रिपोर्ट लोड नहीं हो सकी।"
+  },
+  "contextXray.modelSummary": {
+    "defaultMessage": "{model} · {limit} टोकन कॉन्टेक्स्ट विंडो"
+  },
+  "contextXray.providerManagesContext": {
+    "defaultMessage": "{provider} अपना स्वयं का वार्तालाप इतिहास रखता है और orion से केवल नवीनतम प्रॉम्प्ट प्राप्त करता है, इसलिए विश्लेषण के लिए कोई अनुरोध नहीं है।"
+  },
+  "contextXray.refresh": {
+    "defaultMessage": "रीफ़्रेश करें"
+  },
+  "contextXray.retry": {
+    "defaultMessage": "पुनः प्रयास करें"
+  },
+  "contextXray.title": {
+    "defaultMessage": "कॉन्टेक्स्ट विंडो"
+  },
+  "contextXray.tokenizerNote": {
+    "defaultMessage": "टोकन गिनती o200k टोकनाइज़र से अनुमानित है।"
+  },
+  "contextXray.usage": {
+    "defaultMessage": "{limit} टोकन में से · कॉन्टेक्स्ट विंडो का {percent}"
+  },
   "conversationLimitsDropdown.conversationLimits": {
     "defaultMessage": "बातचीत की सीमाएँ"
   },
@@ -315,7 +393,7 @@
     "defaultMessage": "अधिकतम मोड़"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Goose द्वारा उपयोगकर्ता इनपुट मांगने से पहले अधिकतम एजेंट मुड़ता है"
+    "defaultMessage": "Orion द्वारा उपयोगकर्ता इनपुट मांगने से पहले अधिकतम एजेंट मुड़ता है"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "{model} ({inputTokens} इनपुट, {outputTokens} आउटपुट टोकन) के लिए लागत डेटा उपलब्ध नहीं है"
@@ -771,7 +849,7 @@
     "defaultMessage": "{name} सेटिंग्स संपादित करें"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "goose से आरंभ करें!"
+    "defaultMessage": "orion से आरंभ करें!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API होस्ट"
@@ -911,11 +989,11 @@
   "dirSwitcher.enterPath": {
     "defaultMessage": "Enter path"
   },
-  "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Enter an absolute path (e.g. /home/goose/workspace)"
-  },
   "dirSwitcher.enterPathInvalid": {
     "defaultMessage": "Working directory must be an absolute path"
+  },
+  "dirSwitcher.enterPathPlaceholder": {
+    "defaultMessage": "Enter an absolute path (e.g. /home/orion/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "कार्यशील निर्देशिका अद्यतन करने में विफल"
@@ -931,30 +1009,6 @@
   },
   "dirSwitcher.recentDirectories": {
     "defaultMessage": "हाल की निर्देशिकाएँ"
-  },
-  "finalOutputLine.notCollected": {
-    "defaultMessage": "संरचित परिणाम एकत्र नहीं किया गया"
-  },
-  "finalOutputLine.rejected": {
-    "defaultMessage": "संरचित परिणाम अस्वीकार कर दिया गया"
-  },
-  "finalOutputLine.returned": {
-    "defaultMessage": "संरचित परिणाम लौटाया गया"
-  },
-  "finalOutputLine.returning": {
-    "defaultMessage": "संरचित परिणाम लौटाया जा रहा है…"
-  },
-  "gitBranchIndicator.failedToSwitch": {
-    "defaultMessage": "{branch} पर स्विच नहीं किया जा सका"
-  },
-  "gitBranchIndicator.noBranchesFound": {
-    "defaultMessage": "कोई ब्रांच नहीं मिली"
-  },
-  "gitBranchIndicator.searchBranches": {
-    "defaultMessage": "ब्रांच खोजें…"
-  },
-  "gitBranchIndicator.uncommittedChanges": {
-    "defaultMessage": "आपके कुछ बदलाव कमिट नहीं हुए हो सकते हैं।"
   },
   "elicitationRequest.accept": {
     "defaultMessage": "स्वीकार करो"
@@ -1014,7 +1068,7 @@
     "defaultMessage": "एक त्रुटि पाई गई।"
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Goose v{version} में एक त्रुटि उत्पन्न हुई।"
+    "defaultMessage": "Orion v{version} में एक त्रुटि उत्पन्न हुई।"
   },
   "errorBoundary.heading": {
     "defaultMessage": "हार्न!"
@@ -1098,7 +1152,7 @@
     "defaultMessage": "ठीक है"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the GOOSE_ALLOWLIST configuration."
+    "defaultMessage": "The extension allowlist policy could not be retrieved. Extension installation is blocked until the policy is available. Contact your administrator to check the ORION_ALLOWLIST configuration."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extension Policy Unavailable"
@@ -1203,7 +1257,7 @@
     "defaultMessage": "यहां सक्षम एक्सटेंशन नई चैट के लिए डिफ़ॉल्ट के रूप में उपयोग किए जाते हैं। आप चैट के दौरान सक्रिय एक्सटेंशन भी टॉगल कर सकते हैं।"
   },
   "extensionsView.description": {
-    "defaultMessage": "ये एक्सटेंशन मॉडल कॉन्टेक्स्ट प्रोटोकॉल (MCP) का उपयोग करते हैं। वे तीन मुख्य घटकों का उपयोग करके Goose की क्षमताओं का विस्तार कर सकते हैं: संकेत, संसाधन और उपकरण। {searchShortcut} खोजने के लिए."
+    "defaultMessage": "ये एक्सटेंशन मॉडल कॉन्टेक्स्ट प्रोटोकॉल (MCP) का उपयोग करते हैं। वे तीन मुख्य घटकों का उपयोग करके Orion की क्षमताओं का विस्तार कर सकते हैं: संकेत, संसाधन और उपकरण। {searchShortcut} खोजने के लिए."
   },
   "extensionsView.heading": {
     "defaultMessage": "एक्सटेंशन"
@@ -1221,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:... या sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "डिफ़ॉल्ट रूप से goose आपके लिए एक सर्वर लॉन्च करता है, बाहरी goose सर्वर से कनेक्ट करने के लिए इसका उपयोग करें"
+    "defaultMessage": "डिफ़ॉल्ट रूप से orion आपके लिए एक सर्वर लॉन्च करता है, बाहरी orion सर्वर से कनेक्ट करने के लिए इसका उपयोग करें"
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Certificate fingerprint requires an https URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "परिवर्तनों को प्रभावी होने के लिए Goose को पुनः आरंभ करने की आवश्यकता है। नई चैट विंडो बाहरी सर्वर से कनेक्ट होंगी."
+    "defaultMessage": "परिवर्तनों को प्रभावी होने के लिए Orion को पुनः आरंभ करने की आवश्यकता है। नई चैट विंडो बाहरी सर्वर से कनेक्ट होंगी."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "गुप्त कुंजी"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "गुप्त सर्वर पर कॉन्फ़िगर की गई गुप्त कुंजी (GOOSE_SERVER__SECRET_KEY)"
+    "defaultMessage": "गुप्त सर्वर पर कॉन्फ़िगर की गई गुप्त कुंजी (ORION_SERVER__SECRET_KEY)"
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "सर्वर की गुप्त कुंजी दर्ज करें"
@@ -1242,10 +1296,10 @@
     "defaultMessage": "सर्वर URL"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Enter the HTTP(S) base URL. Goose checks /status and connects to /acp under this base."
+    "defaultMessage": "Enter the HTTP(S) base URL. Orion checks /status and connects to /acp under this base."
   },
   "externalBackendSection.title": {
-    "defaultMessage": "Goose सर्वर"
+    "defaultMessage": "Orion सर्वर"
   },
   "externalBackendSection.urlBaseError": {
     "defaultMessage": "URL must be the backend base URL before /acp, without query parameters or fragments"
@@ -1260,7 +1314,7 @@
     "defaultMessage": "बाहरी सर्वर का प्रयोग करें"
   },
   "externalBackendSection.useExternalServerDescription": {
-    "defaultMessage": "कहीं और चल रहे goose सर्वर से कनेक्ट करें (ऐप पुनरारंभ की आवश्यकता है)"
+    "defaultMessage": "कहीं और चल रहे orion सर्वर से कनेक्ट करें (ऐप पुनरारंभ की आवश्यकता है)"
   },
   "externalBackendSection.workingDir": {
     "defaultMessage": "रिमोट कार्य निर्देशिका (वैकल्पिक)"
@@ -1269,73 +1323,37 @@
     "defaultMessage": "बाहरी बैकएंड पर पूर्ण पथ। स्थानीय कार्य निर्देशिका भेजने के लिए खाली छोड़ दें।"
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/orion/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "बाहरी बैकएंड से कनेक्ट होने पर केवल चित्र संलग्न किए जा सकते हैं"
   },
-  "goosehintsModal.close": {
-    "defaultMessage": "बंद करें"
+  "finalOutputLine.notCollected": {
+    "defaultMessage": "संरचित परिणाम एकत्र नहीं किया गया"
   },
-  "goosehintsModal.developer": {
-    "defaultMessage": "डेवलपर"
+  "finalOutputLine.rejected": {
+    "defaultMessage": "संरचित परिणाम अस्वीकार कर दिया गया"
   },
-  "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Goose के साथ संचार को बेहतर बनाने के लिए अपने प्रोजेक्ट के बारे में अतिरिक्त संदर्भ प्रदान करें"
+  "finalOutputLine.returned": {
+    "defaultMessage": "संरचित परिणाम लौटाया गया"
   },
-  "goosehintsModal.dialogTitle": {
-    "defaultMessage": "प्रोजेक्ट संकेत कॉन्फ़िगर करें (.goosehints)"
+  "finalOutputLine.returning": {
+    "defaultMessage": "संरचित परिणाम लौटाया जा रहा है…"
   },
-  "goosehintsModal.errorReading": {
-    "defaultMessage": ".goosehints फ़ाइल पढ़ने में त्रुटि: {error}"
+  "gitBranchIndicator.failedToSwitch": {
+    "defaultMessage": "{branch} पर स्विच नहीं किया जा सका"
   },
-  "goosehintsModal.failedToAccess": {
-    "defaultMessage": ".goosehints फ़ाइल तक पहुँचने में विफल"
+  "gitBranchIndicator.noBranchesFound": {
+    "defaultMessage": "कोई ब्रांच नहीं मिली"
   },
-  "goosehintsModal.failedToSave": {
-    "defaultMessage": ".goosehints फ़ाइल सहेजने में विफल"
+  "gitBranchIndicator.searchBranches": {
+    "defaultMessage": "ब्रांच खोजें…"
   },
-  "goosehintsModal.fileCreating": {
-    "defaultMessage": "नई .goosehints फ़ाइल यहां बनाई जा रही है: {filePath}"
+  "gitBranchIndicator.uncommittedChanges": {
+    "defaultMessage": "आपके कुछ बदलाव कमिट नहीं हुए हो सकते हैं।"
   },
-  "goosehintsModal.fileFound": {
-    "defaultMessage": ".goosehints फ़ाइल यहां मिली: {filePath}"
-  },
-  "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints एक टेक्स्ट फ़ाइल है जिसका उपयोग आपके प्रोजेक्ट के बारे में अतिरिक्त संदर्भ प्रदान करने और Goose के साथ संचार को बेहतर बनाने के लिए किया जाता है।"
-  },
-  "goosehintsModal.helpText2": {
-    "defaultMessage": "कृपया सुनिश्चित करें कि एक्सटेंशन पृष्ठ में {bold} एक्सटेंशन सक्षम है। .goosehints का उपयोग करने के लिए यह एक्सटेंशन आवश्यक है। .goosehints अपडेट को प्रभावी बनाने के लिए आपको अपना सत्र पुनः आरंभ करना होगा।"
-  },
-  "goosehintsModal.helpText3": {
-    "defaultMessage": "अधिक जानकारी के लिए {link} देखें।"
-  },
-  "goosehintsModal.helpTextLink": {
-    "defaultMessage": ".goosehints का उपयोग करना"
-  },
-  "goosehintsModal.placeholder": {
-    "defaultMessage": "प्रोजेक्ट संकेत यहां दर्ज करें..."
-  },
-  "goosehintsModal.save": {
-    "defaultMessage": "सहेजें"
-  },
-  "goosehintsModal.savedSuccessfully": {
-    "defaultMessage": "सफलतापूर्वक सहेजा गया"
-  },
-  "goosehintsModal.saving": {
-    "defaultMessage": "सहेजा जा रहा है..."
-  },
-  "goosehintsSection.configure": {
-    "defaultMessage": "कॉन्फ़िगर करें"
-  },
-  "goosehintsSection.description": {
-    "defaultMessage": "Goose को अतिरिक्त संदर्भ प्रदान करने के लिए अपने प्रोजेक्ट की .goosehints फ़ाइल को कॉन्फ़िगर करें"
-  },
-  "goosehintsSection.title": {
-    "defaultMessage": "प्रोजेक्ट संकेत (.goosehints)"
-  },
-  "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "पूछें goose"
+  "groupedExtensionLoadingToast.askOrion": {
+    "defaultMessage": "पूछें orion"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "विवरण संक्षिप्त करें"
@@ -1455,7 +1473,7 @@
     "defaultMessage": "आलिंगन करता हुआ चेहरा"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose छवि"
+    "defaultMessage": "orion छवि"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "संक्षिप्त करने के लिए क्लिक करें"
@@ -1470,10 +1488,10 @@
     "defaultMessage": "रद्द करें"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "\"goose://recipe?config=\" से शुरू होने वाली रेसिपी डीपलिंक चिपकाएँ"
+    "defaultMessage": "\"orion://recipe?config=\" से शुरू होने वाली रेसिपी डीपलिंक चिपकाएँ"
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "अपना goose://recipe?config=... डीपलिंक यहां पेस्ट करें"
+    "defaultMessage": "अपना orion://recipe?config=... डीपलिंक यहां पेस्ट करें"
   },
   "importRecipeForm.example": {
     "defaultMessage": "उदाहरण"
@@ -1503,7 +1521,7 @@
     "defaultMessage": "रेसिपी फ़ाइल"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "सुनिश्चित करें कि आप रेसिपी फ़ाइलों को अपने goose इंटरफ़ेस में जोड़ने से पहले उनकी सामग्री की समीक्षा कर लें।"
+    "defaultMessage": "सुनिश्चित करें कि आप रेसिपी फ़ाइलों को अपने orion इंटरफ़ेस में जोड़ने से पहले उनकी सामग्री की समीक्षा कर लें।"
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "आपकी YAML या JSON फ़ाइल को इस संरचना का पालन करना चाहिए। आवश्यक फ़ील्ड हैं: शीर्षक, विवरण, और या तो निर्देश या संकेत।"
@@ -1614,13 +1632,13 @@
     "defaultMessage": "एप्लिकेशन शॉर्टकट"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "ये शॉर्टकट तब काम करते हैं जब Goose सक्रिय एप्लिकेशन होता है"
+    "defaultMessage": "ये शॉर्टकट तब काम करते हैं जब Orion सक्रिय एप्लिकेशन होता है"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "वैश्विक शॉर्टकट"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "ये शॉर्टकट पूरे सिस्टम में काम करते हैं, तब भी जब Goose फोकस न हो"
+    "defaultMessage": "ये शॉर्टकट पूरे सिस्टम में काम करते हैं, तब भी जब Orion फोकस न हो"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "शॉर्टकट खोजें"
@@ -1662,10 +1680,10 @@
     "defaultMessage": "पिछला खोजें"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "कहीं से भी Goose विंडो को सामने लाएँ"
+    "defaultMessage": "कहीं से भी Orion विंडो को सामने लाएँ"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "फोकस Goose विंडो"
+    "defaultMessage": "फोकस Orion विंडो"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "लोड हो रहा है..."
@@ -1677,7 +1695,7 @@
     "defaultMessage": "नई चैट"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "एक नई Goose विंडो खोलें"
+    "defaultMessage": "एक नई Orion विंडो खोलें"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "नई चैट विंडो"
@@ -1716,7 +1734,7 @@
     "defaultMessage": "डिफ़ॉल्ट पर रीसेट करें"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "एप्लिकेशन शॉर्टकट में परिवर्तन (जैसे नई चैट, Settings, आदि) को प्रभावी होने के लिए Goose को पुनरारंभ करने की आवश्यकता होती है। वैश्विक शॉर्टकट (फोकस विंडो, क्विक लॉन्चर) तुरंत काम करते हैं।"
+    "defaultMessage": "एप्लिकेशन शॉर्टकट में परिवर्तन (जैसे नई चैट, Settings, आदि) को प्रभावी होने के लिए Orion को पुनरारंभ करने की आवश्यकता होती है। वैश्विक शॉर्टकट (फोकस विंडो, क्विक लॉन्चर) तुरंत काम करते हैं।"
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "पुनरारंभ आवश्यक"
@@ -1746,7 +1764,7 @@
     "defaultMessage": "नेविगेशन टॉगल करें"
   },
   "launcher.placeholder": {
-    "defaultMessage": "goose से कुछ भी पूछें..."
+    "defaultMessage": "orion से कुछ भी पूछें..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Connecting Live voice"
@@ -1773,31 +1791,31 @@
     "defaultMessage": "Unmute microphone"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Goose के साथ रीयल-टाइम वॉइस बातचीत करें"
+    "defaultMessage": "Orion के साथ रीयल-टाइम वॉइस बातचीत करें"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "लाइव वॉइस"
   },
-  "loadingGoose.compacting": {
-    "defaultMessage": "goose बातचीत को संक्षिप्त कर रहा है..."
+  "loadingOrion.compacting": {
+    "defaultMessage": "orion बातचीत को संक्षिप्त कर रहा है..."
   },
-  "loadingGoose.idle": {
-    "defaultMessage": "goose इस पर काम कर रहा है..."
+  "loadingOrion.idle": {
+    "defaultMessage": "orion इस पर काम कर रहा है..."
   },
-  "loadingGoose.loadingConversation": {
+  "loadingOrion.loadingConversation": {
     "defaultMessage": "बातचीत लोड हो रही है..."
   },
-  "loadingGoose.restartingAgent": {
+  "loadingOrion.restartingAgent": {
     "defaultMessage": "सत्र पुनः प्रारंभ हो रहा है..."
   },
-  "loadingGoose.streaming": {
-    "defaultMessage": "goose इस पर काम कर रहा है..."
+  "loadingOrion.streaming": {
+    "defaultMessage": "orion इस पर काम कर रहा है..."
   },
-  "loadingGoose.thinking": {
-    "defaultMessage": "goose सोच रहा है..."
+  "loadingOrion.thinking": {
+    "defaultMessage": "orion सोच रहा है..."
   },
-  "loadingGoose.waiting": {
-    "defaultMessage": "goose इंतज़ार कर रहा है..."
+  "loadingOrion.waiting": {
+    "defaultMessage": "orion इंतज़ार कर रहा है..."
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "यह मॉडल हटाएं? आप इसे बाद में पुनः डाउनलोड कर सकते हैं."
@@ -2009,6 +2027,18 @@
   "messageCopyLink.copy": {
     "defaultMessage": "प्रतिलिपि"
   },
+  "messageList.hiddenMessages": {
+    "defaultMessage": "{count, plural, one {# संदेश छिपाया गया} other {# संदेश छिपाए गए}}"
+  },
+  "messageList.modelChanged": {
+    "defaultMessage": "मॉडल बदला गया: {previousModel} → {currentModel}"
+  },
+  "messageList.requestedModel": {
+    "defaultMessage": "{model} (अनुरोधित)"
+  },
+  "messageList.showAllMessages": {
+    "defaultMessage": "सभी दिखाएँ"
+  },
   "messageQueue.cancel": {
     "defaultMessage": "रद्द करें"
   },
@@ -2179,6 +2209,57 @@
   },
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "प्रदाता का नाम लुकअप"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "संदर्भ लंबाई (टोकन)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "LM Studio में मॉडल लोड या अनलोड करें। अनलोड करने से GPU और सिस्टम मेमोरी खाली होती है, लेकिन चल रहा कोई भी उत्तर रुक जाता है।"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "ऑटो"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "गणना हो रही है…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU ऑफ़लोड"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "GPU ऑफ़लोड के बारे में"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "मॉडल का वह हिस्सा जो GPU पर चलता है। 1 या max सब कुछ GPU पर रखता है: सबसे तेज़, पर सबसे ज़्यादा VRAM चाहिए। 0 या off सब कुछ CPU पर रखता है। मोटे तौर पर, खाली VRAM को आपकी संदर्भ लंबाई पर मॉडल की मेमोरी ज़रूरत से भाग दें। लोड विफल हो या VRAM खत्म हो तो मान घटाएँ। ऑटो यह आपके लिए कर देता है।"
+  },
+  "modelLoader.load": {
+    "defaultMessage": "लोड करें"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "लोड किया गया: {name} ({context} टोकन)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "लोड हो रहा है…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "मॉडल"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "कोई मॉडल लोड नहीं"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "कोई मॉडल लोड नहीं है।"
+  },
+  "modelLoader.title": {
+    "defaultMessage": "लोकल मॉडल"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio नहीं मिला। इसे इंस्टॉल करें और एक बार चलाएँ।"
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "सभी अनलोड करें"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "अनलोड हो रहा है…"
   },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "प्रदाताओं को कॉन्फ़िगर करें"
@@ -2354,6 +2435,9 @@
   "modelsBottomBar.localModelSettingsTitle": {
     "defaultMessage": "स्थानीय मॉडल Settings — {modelName}"
   },
+  "modelsBottomBar.recentModels": {
+    "defaultMessage": "हाल के"
+  },
   "modelsBottomBar.resolvedModel": {
     "defaultMessage": "हल किया गया मॉडल"
   },
@@ -2429,11 +2513,83 @@
   "navigationPanel.untitledSession": {
     "defaultMessage": "शीर्षकहीन सत्र"
   },
+  "networkDock.hide": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkDock.show": {
+    "defaultMessage": "Show network panel"
+  },
+  "networkPanel.appBadge": {
+    "defaultMessage": "app"
+  },
+  "networkPanel.backendBadge": {
+    "defaultMessage": "backend"
+  },
+  "networkPanel.backendUnavailable": {
+    "defaultMessage": "Backend log unavailable: {error}"
+  },
+  "networkPanel.body": {
+    "defaultMessage": "Body"
+  },
+  "networkPanel.bodyUnavailable": {
+    "defaultMessage": "Response bodies are not visible for app-level requests."
+  },
+  "networkPanel.clear": {
+    "defaultMessage": "Clear log"
+  },
+  "networkPanel.close": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkPanel.empty": {
+    "defaultMessage": "No network calls yet."
+  },
+  "networkPanel.failed": {
+    "defaultMessage": "Failed"
+  },
+  "networkPanel.filterPlaceholder": {
+    "defaultMessage": "Filter by host, path or method"
+  },
+  "networkPanel.headers": {
+    "defaultMessage": "Headers"
+  },
+  "networkPanel.noBody": {
+    "defaultMessage": "No body"
+  },
+  "networkPanel.pause": {
+    "defaultMessage": "Pause updates"
+  },
+  "networkPanel.request": {
+    "defaultMessage": "Request"
+  },
+  "networkPanel.response": {
+    "defaultMessage": "Response"
+  },
+  "networkPanel.resume": {
+    "defaultMessage": "Resume updates"
+  },
+  "networkPanel.showLocal": {
+    "defaultMessage": "Show local traffic"
+  },
+  "networkPanel.streaming": {
+    "defaultMessage": "Streaming…"
+  },
+  "networkPanel.summary": {
+    "defaultMessage": "{calls,plural,one{# call · {failed} failed} other{# calls · {failed} failed}}"
+  },
+  "networkPanel.title": {
+    "defaultMessage": "Network"
+  },
+  "networkPanel.truncated": {
+    "defaultMessage": "Showing the first part of {bytes} total."
+  },
+  "networkPanel.waiting": {
+    "defaultMessage": "Waiting for response…"
+  },
   "onboardingGuard.checkProviderErrorDescription": {
     "defaultMessage": "सर्वर चालू हो सकता है या अस्थायी रूप से अनुपलब्ध हो सकता है।"
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Goose सर्वर से कनेक्ट करने में असमर्थ"
+    "defaultMessage": "Orion सर्वर से कनेक्ट करने में असमर्थ"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "पुनः प्रयास करें"
@@ -2442,10 +2598,10 @@
     "defaultMessage": "आपका स्थानीय एआई एजेंट। आरंभ करने के लिए किसी AI मॉडल प्रदाता से कनेक्ट करें।"
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "goose में आपका स्वागत है"
+    "defaultMessage": "orion में आपका स्वागत है"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "आप goose का उपयोग शुरू करने के लिए पूरी तरह तैयार हैं।"
+    "defaultMessage": "आप orion का उपयोग शुरू करने के लिए पूरी तरह तैयार हैं।"
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "{providerName} से कनेक्टेड"
@@ -2453,20 +2609,68 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "आरंभ करें"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "और जानें"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "स्थानीय मॉडल तैयार"
   },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "अनाम उपयोग डेटा goose को बेहतर बनाने में मदद करता है। हम कभी भी आपकी बातचीत, कोड या व्यक्तिगत डेटा एकत्र नहीं करते हैं।"
+  "orionhintsModal.close": {
+    "defaultMessage": "बंद करें"
   },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "गोपनीयता"
+  "orionhintsModal.developer": {
+    "defaultMessage": "डेवलपर"
   },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "अनाम उपयोग डेटा साझा करें"
+  "orionhintsModal.dialogDescription": {
+    "defaultMessage": "Orion के साथ संचार को बेहतर बनाने के लिए अपने प्रोजेक्ट के बारे में अतिरिक्त संदर्भ प्रदान करें"
+  },
+  "orionhintsModal.dialogTitle": {
+    "defaultMessage": "प्रोजेक्ट संकेत कॉन्फ़िगर करें (.orionhints)"
+  },
+  "orionhintsModal.errorReading": {
+    "defaultMessage": ".orionhints फ़ाइल पढ़ने में त्रुटि: {error}"
+  },
+  "orionhintsModal.failedToAccess": {
+    "defaultMessage": ".orionhints फ़ाइल तक पहुँचने में विफल"
+  },
+  "orionhintsModal.failedToSave": {
+    "defaultMessage": ".orionhints फ़ाइल सहेजने में विफल"
+  },
+  "orionhintsModal.fileCreating": {
+    "defaultMessage": "नई .orionhints फ़ाइल यहां बनाई जा रही है: {filePath}"
+  },
+  "orionhintsModal.fileFound": {
+    "defaultMessage": ".orionhints फ़ाइल यहां मिली: {filePath}"
+  },
+  "orionhintsModal.helpText1": {
+    "defaultMessage": ".orionhints एक टेक्स्ट फ़ाइल है जिसका उपयोग आपके प्रोजेक्ट के बारे में अतिरिक्त संदर्भ प्रदान करने और Orion के साथ संचार को बेहतर बनाने के लिए किया जाता है।"
+  },
+  "orionhintsModal.helpText2": {
+    "defaultMessage": "कृपया सुनिश्चित करें कि एक्सटेंशन पृष्ठ में {bold} एक्सटेंशन सक्षम है। .orionhints का उपयोग करने के लिए यह एक्सटेंशन आवश्यक है। .orionhints अपडेट को प्रभावी बनाने के लिए आपको अपना सत्र पुनः आरंभ करना होगा।"
+  },
+  "orionhintsModal.helpText3": {
+    "defaultMessage": "अधिक जानकारी के लिए {link} देखें।"
+  },
+  "orionhintsModal.helpTextLink": {
+    "defaultMessage": ".orionhints का उपयोग करना"
+  },
+  "orionhintsModal.placeholder": {
+    "defaultMessage": "प्रोजेक्ट संकेत यहां दर्ज करें..."
+  },
+  "orionhintsModal.save": {
+    "defaultMessage": "सहेजें"
+  },
+  "orionhintsModal.savedSuccessfully": {
+    "defaultMessage": "सफलतापूर्वक सहेजा गया"
+  },
+  "orionhintsModal.saving": {
+    "defaultMessage": "सहेजा जा रहा है..."
+  },
+  "orionhintsSection.configure": {
+    "defaultMessage": "कॉन्फ़िगर करें"
+  },
+  "orionhintsSection.description": {
+    "defaultMessage": "Orion को अतिरिक्त संदर्भ प्रदान करने के लिए अपने प्रोजेक्ट की .orionhints फ़ाइल को कॉन्फ़िगर करें"
+  },
+  "orionhintsSection.title": {
+    "defaultMessage": "प्रोजेक्ट संकेत (.orionhints)"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "डिफ़ॉल्ट मान"
@@ -2612,48 +2816,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "छिपे हुए निर्देश जो आपकी प्रतिक्रियाओं को निर्देशित करने और संदर्भ जोड़ने में सहायता के लिए प्रदाता को भेजे जाएंगे।"
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "त्रुटि प्रकार (उदाहरण के लिए, \"रेट_लिमिट\", \"ऑथ\" - कोई विवरण नहीं)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "एक्सटेंशन और टूल उपयोग की संख्या (केवल नाम)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "ऑपरेटिंग सिस्टम, संस्करण और आर्किटेक्चर"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "प्रदाता और मॉडल का उपयोग किया गया"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "सत्र मेट्रिक्स (अवधि, इंटरैक्शन गिनती, टोकन उपयोग)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "goose संस्करण और इंस्टाल विधि"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "अनाम उपयोग डेटा हमें यह समझने में मदद करता है कि goose का उपयोग कैसे किया जाता है और सुधार के क्षेत्रों की पहचान की जाती है।"
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "हम कभी भी आपकी बातचीत, कोड, टूल तर्क, त्रुटि संदेश या कोई व्यक्तिगत डेटा एकत्र नहीं करते हैं। आप इस सेटिंग को सेटिंग्स में कभी भी बदल सकते हैं।"
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "गोपनीयता विवरण"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "हम क्या एकत्र करते हैं:"
-  },
-  "messageList.hiddenMessages": {
-    "defaultMessage": "{count, plural, one {# संदेश छिपाया गया} other {# संदेश छिपाए गए}}"
-  },
-  "messageList.modelChanged": {
-    "defaultMessage": "मॉडल बदला गया: {previousModel} → {currentModel}"
-  },
-  "messageList.requestedModel": {
-    "defaultMessage": "{model} (अनुरोधित)"
-  },
-  "messageList.showAllMessages": {
-    "defaultMessage": "सभी दिखाएँ"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "सभी संकेत डिफ़ॉल्ट पर रीसेट हो गए"
   },
@@ -2703,7 +2865,7 @@
     "defaultMessage": "संकेत सहेजने में विफल"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "विभिन्न संदर्भों में goose के व्यवहार को परिभाषित करने वाले संकेतों को अनुकूलित करें। ये संकेत Jinja2 टेम्प्लेटिंग सिंटैक्स का उपयोग करते हैं। टेम्प्लेट वेरिएबल्स को संशोधित करते समय सावधान रहें, क्योंकि गलत परिवर्तन कार्यक्षमता को तोड़ सकते हैं। कृपया कोई भी सुधार समुदाय के साथ साझा करें।"
+    "defaultMessage": "विभिन्न संदर्भों में orion के व्यवहार को परिभाषित करने वाले संकेतों को अनुकूलित करें। ये संकेत Jinja2 टेम्प्लेटिंग सिंटैक्स का उपयोग करते हैं। टेम्प्लेट वेरिएबल्स को संशोधित करते समय सावधान रहें, क्योंकि गलत परिवर्तन कार्यक्षमता को तोड़ सकते हैं। कृपया कोई भी सुधार समुदाय के साथ साझा करें।"
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "शीघ्र संपादन"
@@ -2731,6 +2893,9 @@
   },
   "promptsSettings.unsavedChanges": {
     "defaultMessage": "आपके पास सहेजे नहीं गए परिवर्तन हैं"
+  },
+  "providerCard.deprecatedReplacement": {
+    "defaultMessage": "अप्रचलित — इसके बजाय {replacement} का उपयोग करें।"
   },
   "providerCard.unknownProvider": {
     "defaultMessage": "अज्ञात प्रदाता"
@@ -2780,8 +2945,17 @@
   "providerConfigForm.continue": {
     "defaultMessage": "जारी रखें"
   },
+  "providerConfigForm.deviceCodeAndEnter": {
+    "defaultMessage": "और दर्ज करें:"
+  },
+  "providerConfigForm.deviceCodeCopy": {
+    "defaultMessage": "कॉपी करें"
+  },
   "providerConfigForm.deviceCodeFlowHint": {
     "defaultMessage": "एक ब्राउज़र विंडो खुलेगी। सत्यापन कोड यहाँ दिखाई देगा, ताकि आप उसे दर्ज करके साइन-इन पूरा कर सकें।"
+  },
+  "providerConfigForm.deviceCodeVisit": {
+    "defaultMessage": "जाएं"
   },
   "providerConfigForm.noApiKey": {
     "defaultMessage": "क्या आपके पास API कुंजी नहीं है?"
@@ -2793,7 +2967,7 @@
     "defaultMessage": "साइन इन किया जा रहा है..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "इस प्रदाता को goose में एकीकृत करने के लिए अपनी API कुंजी जोड़ें"
+    "defaultMessage": "इस प्रदाता को orion में एकीकृत करने के लिए अपनी API कुंजी जोड़ें"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "लॉगिन पूरा करने के लिए आपके लिए एक ब्राउज़र विंडो खुलेगी।"
@@ -2807,6 +2981,9 @@
   "providerConfigurationModal.checkConfigAgain": {
     "defaultMessage": "इस प्रदाता का उपयोग करने के लिए अपनी कॉन्फ़िगरेशन दोबारा जांचें।"
   },
+  "providerConfigurationModal.chooseModel": {
+    "defaultMessage": "मॉडल चुनें"
+  },
   "providerConfigurationModal.close": {
     "defaultMessage": "बंद करें"
   },
@@ -2819,8 +2996,17 @@
   "providerConfigurationModal.deleteConfirmation": {
     "defaultMessage": "यह वर्तमान प्रदाता कॉन्फ़िगरेशन को स्थायी रूप से हटा देगा।"
   },
+  "providerConfigurationModal.deviceCodeAndEnter": {
+    "defaultMessage": "और दर्ज करें:"
+  },
+  "providerConfigurationModal.deviceCodeCopy": {
+    "defaultMessage": "कॉपी करें"
+  },
   "providerConfigurationModal.deviceCodeFlowHint": {
     "defaultMessage": "एक ब्राउज़र विंडो खुलेगी। सत्यापन कोड यहाँ दिखाई देगा, ताकि आप उसे दर्ज करके साइन-इन पूरा कर सकें।"
+  },
+  "providerConfigurationModal.deviceCodeVisit": {
+    "defaultMessage": "जाएं"
   },
   "providerConfigurationModal.errorCheckingConfig": {
     "defaultMessage": "इस प्रदाता कॉन्फ़िगरेशन की जाँच करने में त्रुटि हुई।"
@@ -2829,7 +3015,7 @@
     "defaultMessage": "त्रुटि"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "यह प्रदाता goose के बाहर कॉन्फ़िगर किया गया है। इन चरणों का पालन करें:"
+    "defaultMessage": "यह प्रदाता orion के बाहर कॉन्फ़िगर किया गया है। इन चरणों का पालन करें:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "वापस जाओ"
@@ -2913,7 +3099,7 @@
     "defaultMessage": "प्रदाता लोड हो रहे हैं..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "goose के साथ आरंभ करने के लिए एक एआई मॉडल प्रदाता का चयन करें। आपको प्रत्येक प्रदाता द्वारा उत्पन्न API कुंजियों का उपयोग करने की आवश्यकता होगी जिन्हें एन्क्रिप्ट किया जाएगा और स्थानीय रूप से संग्रहीत किया जाएगा। आप सेटिंग्स में किसी भी समय अपना प्रदाता बदल सकते हैं।"
+    "defaultMessage": "orion के साथ आरंभ करने के लिए एक एआई मॉडल प्रदाता का चयन करें। आपको प्रत्येक प्रदाता द्वारा उत्पन्न API कुंजियों का उपयोग करने की आवश्यकता होगी जिन्हें एन्क्रिप्ट किया जाएगा और स्थानीय रूप से संग्रहीत किया जाएगा। आप सेटिंग्स में किसी भी समय अपना प्रदाता बदल सकते हैं।"
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "अन्य प्रदाता"
@@ -3486,7 +3672,7 @@
     "defaultMessage": "डीप लिंक"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "goose://recipe लिंक यहां चिपकाएं..."
+    "defaultMessage": "orion://recipe लिंक यहां चिपकाएं..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "शेड्यूल संपादित करें"
@@ -3501,7 +3687,7 @@
     "defaultMessage": "चयनित फ़ाइल को पढ़ने में विफल."
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "अमान्य डीप लिंक। कृपया goose://recipe लिंक का उपयोग करें।"
+    "defaultMessage": "अमान्य डीप लिंक। कृपया orion://recipe लिंक का उपयोग करें।"
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "अमान्य फ़ाइल प्रकार: कृपया YAML file (.yaml या .yml) चुनें"
@@ -3843,7 +4029,7 @@
     "defaultMessage": "चैट इतिहास"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Goose के साथ अपनी पिछली बातचीत देखें और खोजें। {shortcut} खोजने के लिए."
+    "defaultMessage": "Orion के साथ अपनी पिछली बातचीत देखें और खोजें। {shortcut} खोजने के लिए."
   },
   "sessions.close": {
     "defaultMessage": "बंद करें"
@@ -3935,8 +4121,98 @@
   "sessions.toast.updated": {
     "defaultMessage": "सत्र विवरण सफलतापूर्वक अपडेट किया गया"
   },
+  "settings.agentLoop.operations.auto.placeholder": {
+    "defaultMessage": "स्वचालित"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
+    "defaultMessage": "कॉन्फ़िगर किया गया"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.label": {
+    "defaultMessage": "TypeSafe API कुंजी"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
+    "defaultMessage": "API कुंजी दर्ज करें"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
+    "defaultMessage": "कुंजी हटाएँ"
+  },
+  "settings.agentLoop.operations.autoEffort.apiKey.save": {
+    "defaultMessage": "कुंजी सहेजें"
+  },
+  "settings.agentLoop.operations.autoEffort.description": {
+    "defaultMessage": "हर अनुरोध के लिए सोचने का स्तर चुनने हेतु Jev का उपयोग करता है। अनुरोध का पाठ TypeSafe AI को भेजा जाता है; स्किल और रेसिपी स्लैश कमांड में उनके विस्तारित स्थानीय निर्देश शामिल होते हैं।"
+  },
+  "settings.agentLoop.operations.autoEffort.title": {
+    "defaultMessage": "स्वचालित सोचने का स्तर"
+  },
+  "settings.agentLoop.operations.blockLimit.label": {
+    "defaultMessage": "ब्लॉक सीमा"
+  },
+  "settings.agentLoop.operations.contextCompaction.description": {
+    "defaultMessage": "कॉन्टेक्स्ट विंडो भरने से पहले बातचीत के इतिहास का सारांश बनाता है।"
+  },
+  "settings.agentLoop.operations.contextCompaction.title": {
+    "defaultMessage": "कॉन्टेक्स्ट संक्षेपण"
+  },
+  "settings.agentLoop.operations.cutoff.label": {
+    "defaultMessage": "कटऑफ"
+  },
+  "settings.agentLoop.operations.enable": {
+    "defaultMessage": "{operation} सक्षम करें"
+  },
+  "settings.agentLoop.operations.failureTimeout.label": {
+    "defaultMessage": "विफलता टाइमआउट"
+  },
+  "settings.agentLoop.operations.heading": {
+    "defaultMessage": "कॉन्फ़िगर करने योग्य ऑपरेशन"
+  },
+  "settings.agentLoop.operations.maxTurns.description": {
+    "defaultMessage": "स्वायत्त काम रोकता है और जारी रखने से पहले उपयोगकर्ता से पूछता है।"
+  },
+  "settings.agentLoop.operations.maxTurns.title": {
+    "defaultMessage": "अधिकतम टर्न"
+  },
+  "settings.agentLoop.operations.recipeRetry.description": {
+    "defaultMessage": "कॉन्फ़िगर की गई सफलता जाँच विफल होने पर रेसिपी जाँच फिर से चलाता है।"
+  },
+  "settings.agentLoop.operations.recipeRetry.title": {
+    "defaultMessage": "रेसिपी पुनः प्रयास"
+  },
+  "settings.agentLoop.operations.retryTimeout.label": {
+    "defaultMessage": "पुनः प्रयास टाइमआउट"
+  },
+  "settings.agentLoop.operations.slashCommands.description": {
+    "defaultMessage": "/compact, /skills और रेसिपी शॉर्टकट जैसे कमांड पहचानता है।"
+  },
+  "settings.agentLoop.operations.slashCommands.title": {
+    "defaultMessage": "स्लैश कमांड"
+  },
+  "settings.agentLoop.operations.stopHooks.description": {
+    "defaultMessage": "हुक को पूर्णता रोकने देता है और अंतहीन स्टॉप चक्रों से बचाता है।"
+  },
+  "settings.agentLoop.operations.stopHooks.title": {
+    "defaultMessage": "स्टॉप हुक"
+  },
+  "settings.agentLoop.operations.threshold.label": {
+    "defaultMessage": "थ्रेशोल्ड %"
+  },
+  "settings.agentLoop.operations.tokenLimit.label": {
+    "defaultMessage": "टोकन सीमा"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.description": {
+    "defaultMessage": "कॉन्टेक्स्ट बचाने के लिए पुराने टूल अनुरोधों और उत्तरों का सारांश बनाता है। खाली छोड़ने पर कटऑफ स्वचालित होता है।"
+  },
+  "settings.agentLoop.operations.toolPairCompaction.title": {
+    "defaultMessage": "टूल पेयर संक्षेपण"
+  },
+  "settings.agentLoop.operations.turns.label": {
+    "defaultMessage": "टर्न"
+  },
+  "settings.agentLoop.title": {
+    "defaultMessage": "एजेंट लूप"
+  },
   "settings.appearance.description": {
-    "defaultMessage": "कॉन्फ़िगर करें कि goose आपके सिस्टम पर कैसे दिखाई देता है"
+    "defaultMessage": "कॉन्फ़िगर करें कि orion आपके सिस्टम पर कैसे दिखाई देता है"
   },
   "settings.appearance.title": {
     "defaultMessage": "दिखावट"
@@ -3951,13 +4227,13 @@
     "defaultMessage": "लागत ट्रैकिंग"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "गोदी में goose दिखाएँ"
+    "defaultMessage": "गोदी में orion दिखाएँ"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "डॉक आइकन"
   },
   "settings.help.description": {
-    "defaultMessage": "समस्याओं की रिपोर्ट करके या नई सुविधाओं का अनुरोध करके goose को बेहतर बनाने में हमारी सहायता करें"
+    "defaultMessage": "समस्याओं की रिपोर्ट करके या नई सुविधाओं का अनुरोध करके orion को बेहतर बनाने में हमारी सहायता करें"
   },
   "settings.help.reportBug": {
     "defaultMessage": "बग की रिपोर्ट करें"
@@ -3969,7 +4245,7 @@
     "defaultMessage": "सहायता एवं प्रतिक्रिया"
   },
   "settings.language.description": {
-    "defaultMessage": "goose के लिए प्रदर्शन भाषा चुनें"
+    "defaultMessage": "orion के लिए प्रदर्शन भाषा चुनें"
   },
   "settings.language.dutch": {
     "defaultMessage": "डच"
@@ -4029,7 +4305,7 @@
     "defaultMessage": "चीनी (पारंपरिक)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "मेनू बार में goose दिखाएँ"
+    "defaultMessage": "मेनू बार में orion दिखाएँ"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "मेनू बार आइकन"
@@ -4050,7 +4326,7 @@
     "defaultMessage": "नोटिफिकेशन पर क्लिक करें"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "एप्लिकेशन सूची में goose ढूंढें और चुनें"
+    "defaultMessage": "एप्लिकेशन सूची में orion ढूंढें और चुनें"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "सूचनाएं सक्षम करें और सेटिंग्स को इच्छानुसार समायोजित करें"
@@ -4068,7 +4344,7 @@
     "defaultMessage": "सिस्टम > सूचनाएँ पर जाएँ"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "एप्लिकेशन सूची में goose ढूंढें और चुनें"
+    "defaultMessage": "एप्लिकेशन सूची में orion ढूंढें और चुनें"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "सूचनाओं को चालू करें और सेटिंग्स को इच्छानुसार समायोजित करें"
@@ -4077,7 +4353,7 @@
     "defaultMessage": "Settings खोलें"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "जब विंडो पृष्ठभूमि में हो तो Goose कोई कार्य पूरा कर ले तो सूचित करें"
+    "defaultMessage": "जब विंडो पृष्ठभूमि में हो तो Orion कोई कार्य पूरा कर ले तो सूचित करें"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "कार्य पूर्ण होने की सूचनाएं"
@@ -4086,22 +4362,16 @@
     "defaultMessage": "सूचनाएं"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "जब goose कोई कार्य चला रहा हो तो अपने कंप्यूटर को चालू रखें (स्क्रीन अभी भी लॉक हो सकती है)"
+    "defaultMessage": "जब orion कोई कार्य चला रहा हो तो अपने कंप्यूटर को चालू रखें (स्क्रीन अभी भी लॉक हो सकती है)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "नींद रोकें"
   },
   "settings.theme.description": {
-    "defaultMessage": "goose के रूप और अनुभव को अनुकूलित करें"
+    "defaultMessage": "orion के रूप और अनुभव को अनुकूलित करें"
   },
   "settings.theme.title": {
     "defaultMessage": "थीम"
-  },
-  "settings.updates.description": {
-    "defaultMessage": "goose को सर्वोत्तम रूप से चालू रखने के लिए अपडेट की जाँच करें और इंस्टॉल करें"
-  },
-  "settings.updates.title": {
-    "defaultMessage": "अद्यतन"
   },
   "settings.version.title": {
     "defaultMessage": "संस्करण"
@@ -4179,7 +4449,7 @@
     "defaultMessage": "कोई मिलान कौशल नहीं मिला"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "कौशल SKILL.md फ़ाइलों से ~/.config/agents/skills/, .goose/skills/, या अन्य समर्थित निर्देशिकाओं में लोड किए जाते हैं।"
+    "defaultMessage": "कौशल SKILL.md फ़ाइलों से ~/.config/agents/skills/, .orion/skills/, या अन्य समर्थित निर्देशिकाओं में लोड किए जाते हैं।"
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "कोई कौशल स्थापित नहीं"
@@ -4188,7 +4458,7 @@
     "defaultMessage": "खोज कौशल..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "स्थापित कौशल देखें जो Goose क्षमताओं का विस्तार करते हैं। {shortcut} खोजने के लिए."
+    "defaultMessage": "स्थापित कौशल देखें जो Orion क्षमताओं का विस्तार करते हैं। {shortcut} खोजने के लिए."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "कौशल"
@@ -4445,96 +4715,6 @@
   "systemMemoryBars.vram": {
     "defaultMessage": "VRAM"
   },
-  "modelLoader.contextLength": {
-    "defaultMessage": "संदर्भ लंबाई (टोकन)"
-  },
-  "modelLoader.description": {
-    "defaultMessage": "LM Studio में मॉडल लोड या अनलोड करें। अनलोड करने से GPU और सिस्टम मेमोरी खाली होती है, लेकिन चल रहा कोई भी उत्तर रुक जाता है।"
-  },
-  "modelLoader.gpuOffload": {
-    "defaultMessage": "GPU ऑफ़लोड"
-  },
-  "modelLoader.gpuAuto": {
-    "defaultMessage": "ऑटो"
-  },
-  "modelLoader.gpuAutoCalculating": {
-    "defaultMessage": "गणना हो रही है…"
-  },
-  "modelLoader.gpuOffloadAbout": {
-    "defaultMessage": "GPU ऑफ़लोड के बारे में"
-  },
-  "modelLoader.gpuOffloadHelp": {
-    "defaultMessage": "मॉडल का वह हिस्सा जो GPU पर चलता है। 1 या max सब कुछ GPU पर रखता है: सबसे तेज़, पर सबसे ज़्यादा VRAM चाहिए। 0 या off सब कुछ CPU पर रखता है। मोटे तौर पर, खाली VRAM को आपकी संदर्भ लंबाई पर मॉडल की मेमोरी ज़रूरत से भाग दें। लोड विफल हो या VRAM खत्म हो तो मान घटाएँ। ऑटो यह आपके लिए कर देता है।"
-  },
-  "modelLoader.load": {
-    "defaultMessage": "लोड करें"
-  },
-  "modelLoader.loadedNow": {
-    "defaultMessage": "लोड किया गया: {name} ({context} टोकन)"
-  },
-  "modelLoader.loading": {
-    "defaultMessage": "लोड हो रहा है…"
-  },
-  "modelLoader.model": {
-    "defaultMessage": "मॉडल"
-  },
-  "modelLoader.none": {
-    "defaultMessage": "कोई मॉडल लोड नहीं"
-  },
-  "modelLoader.nothingLoaded": {
-    "defaultMessage": "कोई मॉडल लोड नहीं है।"
-  },
-  "modelLoader.title": {
-    "defaultMessage": "लोकल मॉडल"
-  },
-  "modelLoader.unavailable": {
-    "defaultMessage": "LM Studio नहीं मिला। इसे इंस्टॉल करें और एक बार चलाएँ।"
-  },
-  "modelLoader.unload": {
-    "defaultMessage": "सभी अनलोड करें"
-  },
-  "modelLoader.unloading": {
-    "defaultMessage": "अनलोड हो रहा है…"
-  },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "क्या आप goose को बेहतर बनाने में सहायता के लिए अनाम उपयोग डेटा साझा करना चाहेंगे? हम कभी भी आपकी बातचीत, कोड या व्यक्तिगत डेटा एकत्र नहीं करते हैं।"
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "goose को बेहतर बनाने में सहायता करें"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "और जानें"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "हाँ, अनाम उपयोग डेटा साझा करें"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "नहीं धन्यवाद"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "कॉन्फ़िगरेशन त्रुटि"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "नियंत्रित करें कि आपके डेटा का उपयोग कैसे किया जाता है"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "और जानें"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "टेलीमेट्री सेटिंग लोड करने में विफल."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "गोपनीयता"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "अनाम उपयोग आँकड़े साझा करके goose को बेहतर बनाने में सहायता करें।"
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "अनाम उपयोग डेटा"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "टेलीमेट्री सेटिंग अपडेट करने में विफल."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -4607,65 +4787,8 @@
   "toolConfirmation.allowToolCallWithName": {
     "defaultMessage": "{toolName} को अनुमति दें?"
   },
-  "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose {toolName} को कॉल करना चाहेंगे। अनुमति दें?"
-  },
-  "updateSection.autoDownload": {
-    "defaultMessage": "अपडेट बैकग्राउंड में अपने आप डाउनलोड हो जाएगा."
-  },
-  "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "स्वचालित डाउनलोड GOOSE_DISABLE_AUTO_DOWNLOAD पर्यावरण चर के माध्यम से अक्षम हैं।"
-  },
-  "updateSection.autoDownloadDisabledNote": {
-    "defaultMessage": "स्वचालित डाउनलोड अक्षम है। मैन्युअल रूप से डाउनलोड करने के लिए \"अभी डाउनलोड करें\" पर क्लिक करें।"
-  },
-  "updateSection.checkForUpdates": {
-    "defaultMessage": "अद्यतनों के लिए जाँच करें"
-  },
-  "updateSection.checking": {
-    "defaultMessage": "अपडेट की जांच की जा रही है..."
-  },
-  "updateSection.currentVersion": {
-    "defaultMessage": "वर्तमान संस्करण"
-  },
-  "updateSection.disableAutoDownload": {
-    "defaultMessage": "स्वचालित अपडेट डाउनलोड अक्षम करें"
-  },
-  "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "सक्षम होने पर, Goose आपको नई संस्करणों की सूचना देगा लेकिन उन्हें स्वचालित रूप से डाउनलोड नहीं करेगा।"
-  },
-  "updateSection.downloadNow": {
-    "defaultMessage": "अभी डाउनलोड करें"
-  },
-  "updateSection.downloadReady": {
-    "defaultMessage": "अपडेट डाउनलोड हो गया है और इंस्टॉल करने के लिए तैयार है!"
-  },
-  "updateSection.downloadingProgress": {
-    "defaultMessage": "अपडेट डाउनलोड हो रहा है... {percent}%"
-  },
-  "updateSection.downloadingUpdate": {
-    "defaultMessage": "अपडेट डाउनलोड हो रहा है..."
-  },
-  "updateSection.installAndRestart": {
-    "defaultMessage": "स्थापित करें और पुनः प्रारंभ करें"
-  },
-  "updateSection.latestVersion": {
-    "defaultMessage": "आप नवीनतम संस्करण चला रहे हैं!"
-  },
-  "updateSection.loading": {
-    "defaultMessage": "लोड हो रहा है..."
-  },
-  "updateSection.upToDate": {
-    "defaultMessage": "(अप टू डेट)"
-  },
-  "updateSection.updateAvailable": {
-    "defaultMessage": "उपलब्ध अद्यतन!"
-  },
-  "updateSection.versionAvailable": {
-    "defaultMessage": "→ {version} उपलब्ध"
-  },
-  "updateSection.versionIsAvailable": {
-    "defaultMessage": "संस्करण {version} उपलब्ध है"
+  "toolConfirmation.orionWouldLikeToCallWithName": {
+    "defaultMessage": "Orion {toolName} को कॉल करना चाहेंगे। अनुमति दें?"
   },
   "userMessage.cancel": {
     "defaultMessage": "रद्द करें"
@@ -4717,200 +4840,5 @@
   },
   "userMessage.removeImageFromEdit": {
     "defaultMessage": "संदेश से छवि हटाएँ"
-  },
-  "modelsBottomBar.recentModels": {
-    "defaultMessage": "हाल के"
-  },
-  "providerConfigurationModal.chooseModel": {
-    "defaultMessage": "मॉडल चुनें"
-  },
-  "providerCard.deprecatedReplacement": {
-    "defaultMessage": "अप्रचलित — इसके बजाय {replacement} का उपयोग करें।"
-  },
-  "acpReadinessPanel.adapterFound": {
-    "defaultMessage": "ACP अडैप्टर मिल गया"
-  },
-  "acpReadinessPanel.adapterNotFound": {
-    "defaultMessage": "ACP अडैप्टर नहीं मिला"
-  },
-  "acpReadinessPanel.authenticationHelp": {
-    "defaultMessage": "प्रदाता CLI से साइन इन करें, फिर दोबारा जाँचें।"
-  },
-  "acpReadinessPanel.checkAgain": {
-    "defaultMessage": "दोबारा जाँचें"
-  },
-  "acpReadinessPanel.checking": {
-    "defaultMessage": "जाँच की जा रही है..."
-  },
-  "acpReadinessPanel.connected": {
-    "defaultMessage": "सफलतापूर्वक कनेक्ट हो गया"
-  },
-  "acpReadinessPanel.connectionNotChecked": {
-    "defaultMessage": "आगे बढ़ने से पहले अपने खाते का कनेक्शन जाँचें।"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "और दर्ज करें:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "कॉपी करें"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "जाएं"
-  },
-  "providerConfigurationModal.deviceCodeAndEnter": {
-    "defaultMessage": "और दर्ज करें:"
-  },
-  "providerConfigurationModal.deviceCodeCopy": {
-    "defaultMessage": "कॉपी करें"
-  },
-  "providerConfigurationModal.deviceCodeVisit": {
-    "defaultMessage": "जाएं"
-  },
-  "contextWindowIndicator.open": {
-    "defaultMessage": "{limit} में से {used} टोकन उपयोग में। कॉन्टेक्स्ट विंडो में क्या है, दिखाएँ"
-  },
-  "contextXray.compactNow": {
-    "defaultMessage": "अभी संक्षिप्त करें"
-  },
-  "contextXray.free": {
-    "defaultMessage": "खाली"
-  },
-  "contextXray.loadError": {
-    "defaultMessage": "कॉन्टेक्स्ट रिपोर्ट लोड नहीं हो सकी।"
-  },
-  "contextXray.modelSummary": {
-    "defaultMessage": "{model} · {limit} टोकन कॉन्टेक्स्ट विंडो"
-  },
-  "contextXray.refresh": {
-    "defaultMessage": "रीफ़्रेश करें"
-  },
-  "contextXray.retry": {
-    "defaultMessage": "पुनः प्रयास करें"
-  },
-  "contextXray.title": {
-    "defaultMessage": "कॉन्टेक्स्ट विंडो"
-  },
-  "contextXray.tokenizerNote": {
-    "defaultMessage": "टोकन गिनती o200k टोकनाइज़र से अनुमानित है।"
-  },
-  "contextXray.usage": {
-    "defaultMessage": "{limit} टोकन में से · कॉन्टेक्स्ट विंडो का {percent}"
-  },
-  "contextXray.category.additionalInstructions": {
-    "defaultMessage": "निर्देश और संकेत"
-  },
-  "contextXray.category.compactionSummary": {
-    "defaultMessage": "संक्षेपण सारांश"
-  },
-  "contextXray.category.extensionInstructions": {
-    "defaultMessage": "एक्सटेंशन निर्देश"
-  },
-  "contextXray.category.messages": {
-    "defaultMessage": "वार्तालाप"
-  },
-  "contextXray.category.systemPrompt": {
-    "defaultMessage": "सिस्टम प्रॉम्प्ट"
-  },
-  "contextXray.category.toolDefinitions": {
-    "defaultMessage": "टूल परिभाषाएँ"
-  },
-  "contextXray.category.turnContext": {
-    "defaultMessage": "टर्न कॉन्टेक्स्ट"
-  },
-  "settings.agentLoop.operations.auto.placeholder": {
-    "defaultMessage": "स्वचालित"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.configured": {
-    "defaultMessage": "कॉन्फ़िगर किया गया"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.label": {
-    "defaultMessage": "TypeSafe API कुंजी"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.placeholder": {
-    "defaultMessage": "API कुंजी दर्ज करें"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.remove": {
-    "defaultMessage": "कुंजी हटाएँ"
-  },
-  "settings.agentLoop.operations.autoEffort.apiKey.save": {
-    "defaultMessage": "कुंजी सहेजें"
-  },
-  "settings.agentLoop.operations.autoEffort.description": {
-    "defaultMessage": "हर अनुरोध के लिए सोचने का स्तर चुनने हेतु Jev का उपयोग करता है। अनुरोध का पाठ TypeSafe AI को भेजा जाता है; स्किल और रेसिपी स्लैश कमांड में उनके विस्तारित स्थानीय निर्देश शामिल होते हैं।"
-  },
-  "settings.agentLoop.operations.autoEffort.title": {
-    "defaultMessage": "स्वचालित सोचने का स्तर"
-  },
-  "settings.agentLoop.operations.blockLimit.label": {
-    "defaultMessage": "ब्लॉक सीमा"
-  },
-  "settings.agentLoop.operations.contextCompaction.description": {
-    "defaultMessage": "कॉन्टेक्स्ट विंडो भरने से पहले बातचीत के इतिहास का सारांश बनाता है।"
-  },
-  "settings.agentLoop.operations.contextCompaction.title": {
-    "defaultMessage": "कॉन्टेक्स्ट संक्षेपण"
-  },
-  "settings.agentLoop.operations.cutoff.label": {
-    "defaultMessage": "कटऑफ"
-  },
-  "settings.agentLoop.operations.enable": {
-    "defaultMessage": "{operation} सक्षम करें"
-  },
-  "settings.agentLoop.operations.failureTimeout.label": {
-    "defaultMessage": "विफलता टाइमआउट"
-  },
-  "settings.agentLoop.operations.heading": {
-    "defaultMessage": "कॉन्फ़िगर करने योग्य ऑपरेशन"
-  },
-  "settings.agentLoop.operations.maxTurns.description": {
-    "defaultMessage": "स्वायत्त काम रोकता है और जारी रखने से पहले उपयोगकर्ता से पूछता है।"
-  },
-  "settings.agentLoop.operations.maxTurns.title": {
-    "defaultMessage": "अधिकतम टर्न"
-  },
-  "settings.agentLoop.operations.recipeRetry.description": {
-    "defaultMessage": "कॉन्फ़िगर की गई सफलता जाँच विफल होने पर रेसिपी जाँच फिर से चलाता है।"
-  },
-  "settings.agentLoop.operations.recipeRetry.title": {
-    "defaultMessage": "रेसिपी पुनः प्रयास"
-  },
-  "settings.agentLoop.operations.retryTimeout.label": {
-    "defaultMessage": "पुनः प्रयास टाइमआउट"
-  },
-  "settings.agentLoop.operations.slashCommands.description": {
-    "defaultMessage": "/compact, /skills और रेसिपी शॉर्टकट जैसे कमांड पहचानता है।"
-  },
-  "settings.agentLoop.operations.slashCommands.title": {
-    "defaultMessage": "स्लैश कमांड"
-  },
-  "settings.agentLoop.operations.stopHooks.description": {
-    "defaultMessage": "हुक को पूर्णता रोकने देता है और अंतहीन स्टॉप चक्रों से बचाता है।"
-  },
-  "settings.agentLoop.operations.stopHooks.title": {
-    "defaultMessage": "स्टॉप हुक"
-  },
-  "settings.agentLoop.operations.threshold.label": {
-    "defaultMessage": "थ्रेशोल्ड %"
-  },
-  "settings.agentLoop.operations.tokenLimit.label": {
-    "defaultMessage": "टोकन सीमा"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "कॉन्टेक्स्ट बचाने के लिए पुराने टूल अनुरोधों और उत्तरों का सारांश बनाता है। खाली छोड़ने पर कटऑफ स्वचालित होता है।"
-  },
-  "settings.agentLoop.operations.toolPairCompaction.title": {
-    "defaultMessage": "टूल पेयर संक्षेपण"
-  },
-  "settings.agentLoop.operations.turns.label": {
-    "defaultMessage": "टर्न"
-  },
-  "settings.agentLoop.title": {
-    "defaultMessage": "एजेंट लूप"
-  },
-  "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} अपना स्वयं का वार्तालाप इतिहास रखता है और goose से केवल नवीनतम प्रॉम्प्ट प्राप्त करता है, इसलिए विश्लेषण के लिए कोई अनुरोध नहीं है।"
-  },
-  "contextXray.autoCompactionPending": {
-    "defaultMessage": "स्वतः-संकुचन सीमा पार हो गई: अगला अनुरोध भेजने से पहले वार्तालाप को संकुचित किया जाता है।"
   }
 }

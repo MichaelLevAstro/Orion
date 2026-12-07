@@ -8,7 +8,7 @@ authors:
 ![blog banner](/img/blog/tool-descriptions-banner.png)
 
 :::note
-This post describes a historical MCP feature. [Sampling was deprecated](https://modelcontextprotocol.io/specification/2026-07-28/deprecated) in the 2026-07-28 MCP specification, and goose no longer supports it. MCP servers that need model inference should integrate directly with an LLM provider API.
+This post describes a historical MCP feature. [Sampling was deprecated](https://modelcontextprotocol.io/specification/2026-07-28/deprecated) in the 2026-07-28 MCP specification, and orion no longer supports it. MCP servers that need model inference should integrate directly with an LLM provider API.
 :::
 
 The first question I had when I heard about MCP sampling was:
@@ -47,7 +47,7 @@ Without sampling, the tool mostly acts like a messenger. It fetches data, return
 ![with sampling](with-mcp.png)
 
 
-With sampling, the behavior changes. The tool gathers its data, then uses the same LLM you already configured in Goose to ask a targeted question from its own context before returning anything. Instead of just passing information upward, it’s now contributing to the thinking.
+With sampling, the behavior changes. The tool gathers its data, then uses the same LLM you already configured in Orion to ask a targeted question from its own context before returning anything. Instead of just passing information upward, it’s now contributing to the thinking.
 
 It’s the same model and the same agent, but the behavior changes completely.
 
@@ -74,12 +74,12 @@ That distinction was the missing piece for me. And once I could actually see the
 <head>
   <meta property="og:title" content="Why Tool Descriptions Aren’t Enough" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2026/01/15/why-tool-descriptions-arent-enough" />
+  <meta property="og:url" content="https://orion-docs.ai/blog/2026/01/15/why-tool-descriptions-arent-enough" />
   <meta property="og:description" content="I thought better tool descriptions would solve everything. They didn’t. Here’s what finally made MCP sampling click for me." />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/blogbanner-97fb5e20248b53e838888082ac9f5860.png" />
+  <meta property="og:image" content="https://orion-docs.ai/assets/images/blogbanner-97fb5e20248b53e838888082ac9f5860.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="orion-docs.ai" />
   <meta name="twitter:title" content="Why Tool Descriptions Aren’t Enough" />
   <meta name="twitter:description" content="I thought better tool descriptions would solve everything. They didn’t. Here’s what finally made MCP sampling click for me." />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/blogbanner-97fb5e20248b53e838888082ac9f5860.png" />
+  <meta name="twitter:image" content="https://orion-docs.ai/assets/images/blogbanner-97fb5e20248b53e838888082ac9f5860.png" />
 </head>

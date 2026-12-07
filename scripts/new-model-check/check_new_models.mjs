@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Lists models that models.dev says were released in the last few days by the
-// providers goose aims to support on launch day. Prints JSON for an agent to
-// triage. It makes no judgment about whether goose handles the models.
+// providers orion aims to support on launch day. Prints JSON for an agent to
+// triage. It makes no judgment about whether orion handles the models.
 //
 // Usage: check_new_models.mjs <models.dev api.json file>
 // Exit codes: 0 = nothing new, 10 = new models found, 1 = error.

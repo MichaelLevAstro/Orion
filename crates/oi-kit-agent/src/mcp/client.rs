@@ -64,14 +64,14 @@ fn default_mcp_apps_ui_extensions() -> ExtensionCapabilities {
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
-pub struct GooseMcpHostInfo {
+pub struct OrionMcpHostInfo {
     pub explicit_extensions: bool,
     pub extensions: ExtensionCapabilities,
     pub client_name: Option<String>,
     pub client_version: Option<String>,
 }
 
-impl GooseMcpHostInfo {
+impl OrionMcpHostInfo {
     pub fn mcpui_enabled(&self) -> bool {
         self.extensions.contains_key(MCP_APPS_UI_EXTENSION_ID)
     }
@@ -194,29 +194,29 @@ impl Drop for ActiveToolCallGuard {
     }
 }
 
-pub struct GooseClient {
+pub struct OrionClient {
     notification_handlers: Arc<Mutex<Vec<Sender<ServerNotification>>>>,
     session_id: Mutex<Option<String>>,
     active_tool_calls: Arc<StdMutex<HashMap<String, Vec<String>>>>,
     client_name: String,
     client_version: String,
-    capabilities: GooseMcpClientCapabilities,
+    capabilities: OrionMcpClientCapabilities,
     working_dir: PathBuf,
     action_required: Arc<ActionRequiredManager>,
     tools_version: Arc<AtomicU64>,
 }
 
-impl GooseClient {
+impl OrionClient {
     fn new(
         handlers: Arc<Mutex<Vec<Sender<ServerNotification>>>>,
         client_name: String,
         client_version: String,
-        capabilities: GooseMcpClientCapabilities,
+        capabilities: OrionMcpClientCapabilities,
         working_dir: PathBuf,
         action_required: Arc<ActionRequiredManager>,
         tools_version: Arc<AtomicU64>,
     ) -> Self {
-        GooseClient {
+        OrionClient {
             notification_handlers: handlers,
             session_id: Mutex::new(None),
             active_tool_calls: Arc::new(StdMutex::new(HashMap::new())),
@@ -363,7 +363,7 @@ fn fan_out_notification(
     });
 }
 
-impl ClientHandler for GooseClient {
+impl ClientHandler for OrionClient {
     #[expect(deprecated)]
     async fn list_roots(
         &self,
@@ -494,17 +494,17 @@ impl ClientHandler for GooseClient {
 pub type ElicitationHandler = Arc<dyn Fn(&ElicitRequestParams) -> ElicitResult + Send + Sync>;
 
 #[derive(Clone, Default)]
-pub struct GooseMcpClientCapabilities {
+pub struct OrionMcpClientCapabilities {
     pub mcpui: bool,
-    pub host_info: Option<GooseMcpHostInfo>,
+    pub host_info: Option<OrionMcpHostInfo>,
     pub elicitation_handler: Option<ElicitationHandler>,
     pub protocol_version: Option<ProtocolVersion>,
 }
 
-impl std::fmt::Debug for GooseMcpClientCapabilities {
+impl std::fmt::Debug for OrionMcpClientCapabilities {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter
-            .debug_struct("GooseMcpClientCapabilities")
+            .debug_struct("OrionMcpClientCapabilities")
             .field("mcpui", &self.mcpui)
             .field("host_info", &self.host_info)
             .field("elicitation_handler", &self.elicitation_handler.is_some())
@@ -518,7 +518,7 @@ pub struct ConnectContext {
     pub timeout: Duration,
     pub client_name: String,
     pub client_version: String,
-    pub capabilities: GooseMcpClientCapabilities,
+    pub capabilities: OrionMcpClientCapabilities,
     pub working_dir: PathBuf,
     pub docker_container: Option<String>,
     pub action_required: Arc<ActionRequiredManager>,
@@ -528,7 +528,7 @@ pub struct ConnectContext {
 
 /// The MCP client is the interface for MCP operations.
 pub struct McpClient {
-    client: Mutex<Arc<RunningService<RoleClient, GooseClient>>>,
+    client: Mutex<Arc<RunningService<RoleClient, OrionClient>>>,
     notification_subscribers: Arc<Mutex<Vec<mpsc::Sender<ServerNotification>>>>,
     server_info: Option<InitializeResult>,
     timeout: std::time::Duration,
@@ -559,7 +559,7 @@ impl McpClient {
         let notification_subscribers =
             Arc::new(Mutex::new(Vec::<mpsc::Sender<ServerNotification>>::new()));
 
-        let client = GooseClient::new(
+        let client = OrionClient::new(
             notification_subscribers.clone(),
             client_name.clone(),
             client_version,
@@ -568,7 +568,7 @@ impl McpClient {
             action_required,
             tools_version,
         );
-        let client: rmcp::service::RunningService<rmcp::RoleClient, GooseClient> =
+        let client: rmcp::service::RunningService<rmcp::RoleClient, OrionClient> =
             if let Some(protocol_version) = capabilities.protocol_version {
                 let lifecycle = if protocol_version >= ProtocolVersion::STANDARD_HEADERS {
                     ClientLifecycleMode::Discover {
@@ -1080,19 +1080,19 @@ mod tests {
     use serde_json::json;
     use test_case::test_case;
 
-    const DESKTOP: &str = "goose-desktop";
-    const CLI: &str = "goose-cli";
+    const DESKTOP: &str = "orion-desktop";
+    const CLI: &str = "orion-cli";
     const VERSION: &str = "1.0.0";
 
-    fn new_client(name: &str) -> GooseClient {
-        let capabilities = GooseMcpClientCapabilities {
+    fn new_client(name: &str) -> OrionClient {
+        let capabilities = OrionMcpClientCapabilities {
             mcpui: name == DESKTOP,
             host_info: None,
             elicitation_handler: None,
             protocol_version: None,
         };
 
-        GooseClient::new(
+        OrionClient::new(
             Arc::new(Mutex::new(Vec::new())),
             name.to_string(),
             VERSION.to_string(),
@@ -1192,7 +1192,7 @@ mod tests {
         let mut extensions = Extensions::new();
         extensions.insert(
             serde_json::from_value::<MetaObject>(json!({
-                "Goose-Session-Id": "old-session-id",
+                "Orion-Session-Id": "old-session-id",
                 "other-key": "preserve-me"
             }))
             .unwrap(),
@@ -1357,16 +1357,16 @@ mod tests {
 
     #[test]
     fn test_explicit_host_info_passes_through_client_identity() {
-        let client = GooseClient::new(
+        let client = OrionClient::new(
             Arc::new(Mutex::new(Vec::new())),
             DESKTOP.to_string(),
             VERSION.to_string(),
-            GooseMcpClientCapabilities {
+            OrionMcpClientCapabilities {
                 mcpui: true,
-                host_info: Some(GooseMcpHostInfo {
+                host_info: Some(OrionMcpHostInfo {
                     explicit_extensions: true,
                     extensions: ExtensionCapabilities::new(),
-                    client_name: Some("goose2".to_string()),
+                    client_name: Some("orion2".to_string()),
                     client_version: Some("0.1.0".to_string()),
                 }),
                 elicitation_handler: None,
@@ -1378,7 +1378,7 @@ mod tests {
         );
 
         let info = ClientHandler::get_info(&client);
-        assert_eq!(info.client_info.name, "goose2");
+        assert_eq!(info.client_info.name, "orion2");
         assert_eq!(info.client_info.version, "0.1.0");
         let extensions = info
             .capabilities
@@ -1392,16 +1392,16 @@ mod tests {
 
     #[test]
     fn test_explicit_host_extensions_override_platform_fallback() {
-        let client = GooseClient::new(
+        let client = OrionClient::new(
             Arc::new(Mutex::new(Vec::new())),
             CLI.to_string(),
             VERSION.to_string(),
-            GooseMcpClientCapabilities {
+            OrionMcpClientCapabilities {
                 mcpui: false,
-                host_info: Some(GooseMcpHostInfo {
+                host_info: Some(OrionMcpHostInfo {
                     explicit_extensions: true,
                     extensions: default_mcp_apps_ui_extensions(),
-                    client_name: Some("goose2".to_string()),
+                    client_name: Some("orion2".to_string()),
                     client_version: Some("0.1.0".to_string()),
                 }),
                 elicitation_handler: None,
@@ -1419,21 +1419,21 @@ mod tests {
             .expect("capabilities should have explicit host extensions");
 
         assert!(extensions.contains_key(MCP_APPS_UI_EXTENSION_ID));
-        assert_eq!(info.client_info.name, "goose2");
+        assert_eq!(info.client_info.name, "orion2");
     }
 
     #[test]
     fn test_host_identity_does_not_disable_platform_fallback_without_explicit_extensions() {
-        let client = GooseClient::new(
+        let client = OrionClient::new(
             Arc::new(Mutex::new(Vec::new())),
             DESKTOP.to_string(),
             VERSION.to_string(),
-            GooseMcpClientCapabilities {
+            OrionMcpClientCapabilities {
                 mcpui: true,
-                host_info: Some(GooseMcpHostInfo {
+                host_info: Some(OrionMcpHostInfo {
                     explicit_extensions: false,
                     extensions: ExtensionCapabilities::new(),
-                    client_name: Some("goose2".to_string()),
+                    client_name: Some("orion2".to_string()),
                     client_version: Some("0.1.0".to_string()),
                 }),
                 elicitation_handler: None,
@@ -1451,7 +1451,7 @@ mod tests {
             .expect("platform fallback should still advertise MCP Apps UI");
 
         assert!(extensions.contains_key(MCP_APPS_UI_EXTENSION_ID));
-        assert_eq!(info.client_info.name, "goose2");
+        assert_eq!(info.client_info.name, "orion2");
     }
 
     #[tokio::test]

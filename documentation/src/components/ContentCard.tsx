@@ -245,8 +245,8 @@ export default function ContentCard({
           ) : (
             <img
               style={styles.placeholderLogo}
-              src="/img/goose.svg"
-              alt="Goose logo placeholder"
+              src="/img/orion.svg"
+              alt="Orion logo placeholder"
             />
           )}
         </div>

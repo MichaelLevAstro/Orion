@@ -151,7 +151,7 @@ async fn dispatches_calls_to_user_defined_tools() {
             .with_tool_request(
                 "call-2",
                 Ok(CallToolRequestParams::new("greet")
-                    .with_arguments(serde_json::from_value(json!({"name": "Goose"})).unwrap())),
+                    .with_arguments(serde_json::from_value(json!({"name": "Orion"})).unwrap())),
             ),
     ]);
 
@@ -189,7 +189,7 @@ async fn dispatches_calls_to_user_defined_tools() {
             .as_ref()
             .unwrap()
             .structured_content,
-        Some(json!({"greeting": "Hello, Goose!"}))
+        Some(json!({"greeting": "Hello, Orion!"}))
     );
 }
 
@@ -470,7 +470,7 @@ async fn skips_calls_it_should_not_run() {
                 "external",
                 add(),
                 None,
-                Some(json!({"goose.external_dispatch": true})),
+                Some(json!({"orion.external_dispatch": true})),
             ),
         Message::assistant().with_tool_request("denied", add()),
         Message::user().with_tool_response(

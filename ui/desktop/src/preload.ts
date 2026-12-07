@@ -1,9 +1,10 @@
 import Electron, { contextBridge, ipcRenderer, webUtils } from 'electron';
-import type { AcpConnectionInfo } from './gooseServeLeaseRegistry';
+import type { AcpConnectionInfo } from './orionServeLeaseRegistry';
 import { Recipe } from './recipe';
-import type { GooseApp } from './types/apps';
+import type { OrionApp } from './types/apps';
 import type { StartRecipePayload } from './types/recipeDeepLink';
 import type { SystemMetrics } from './types/systemMetrics';
+import type { NetworkLogSnapshot } from './types/networkLog';
 import type {
   LmStudioAutoGpuOptions,
   LmStudioLoadedModel,
@@ -91,11 +92,6 @@ interface FileResponse {
 
 const config = JSON.parse(process.argv.find((arg) => arg.startsWith('{')) || '{}');
 
-interface UpdaterEvent {
-  event: string;
-  data?: unknown;
-}
-
 export interface CreateChatWindowOptions {
   query?: string;
   dir?: string;
@@ -128,8 +124,8 @@ type ElectronAPI = {
   } | null>;
   getBinaryPath: (binaryName: string) => Promise<string>;
   selectRecipeFile: () => Promise<FileResponse | null>;
-  readGoosehints: () => Promise<FileResponse>;
-  writeGoosehints: (content: string) => Promise<boolean>;
+  readOrionhints: () => Promise<FileResponse>;
+  writeOrionhints: (content: string) => Promise<boolean>;
   writeFile: (directory: string, content: string) => Promise<boolean>;
   ensureDirectory: (dirPath: string) => Promise<boolean>;
   listFiles: (dirPath: string, extension?: string) => Promise<string[]>;
@@ -169,28 +165,22 @@ type ElectronAPI = {
     tokensUpdated?: boolean;
   }) => void;
   openExternal: (url: string) => Promise<OpenExternalUrlResult>;
-  // Update-related functions
   getVersion: () => string;
-  checkForUpdates: () => Promise<{ updateInfo: unknown; error: string | null }>;
-  downloadUpdate: () => Promise<{ success: boolean; error: string | null }>;
-  installUpdate: () => Promise<{ success: boolean; error: string | null }>;
   restartApp: () => void;
-  onUpdaterEvent: (callback: (event: UpdaterEvent) => void) => void;
-  getUpdateState: () => Promise<{ updateAvailable: boolean; latestVersion?: string } | null>;
-  isUsingGitHubFallback: () => Promise<boolean>;
-  getAutoDownloadDisabled: () => Promise<boolean>;
   // Recipe warning functions
   onStartRecipe: (callback: (payload: StartRecipePayload) => void) => () => void;
   closeWindow: () => void;
   hasAcceptedRecipeBefore: (recipe: Recipe) => Promise<boolean>;
   recordRecipeHash: (recipe: Recipe) => Promise<boolean>;
   openDirectoryInExplorer: (directoryPath: string) => Promise<boolean>;
-  launchApp: (app: GooseApp) => Promise<void>;
-  refreshApp: (app: GooseApp) => Promise<void>;
+  launchApp: (app: OrionApp) => Promise<void>;
+  refreshApp: (app: OrionApp) => Promise<void>;
   closeApp: (appName: string) => Promise<void>;
   addRecentDir: (dir: string) => Promise<boolean>;
   listRecentDirs: () => Promise<string[]>;
   getSystemMetrics: () => Promise<SystemMetrics>;
+  getNetworkLog: (sinceRev: number) => Promise<NetworkLogSnapshot>;
+  clearNetworkLog: () => Promise<void>;
   listLmStudioModels: () => Promise<LmStudioModel[]>;
   getLmStudioLoaded: () => Promise<LmStudioLoadedModel[]>;
   loadLmStudioModel: (options: LmStudioLoadOptions) => Promise<void>;
@@ -236,8 +226,8 @@ const electronAPI: ElectronAPI = {
   selectImportSessionFile: () => ipcRenderer.invoke('select-import-session-file'),
   getBinaryPath: (binaryName: string) => ipcRenderer.invoke('get-binary-path', binaryName),
   selectRecipeFile: () => ipcRenderer.invoke('select-recipe-file'),
-  readGoosehints: () => ipcRenderer.invoke('read-goosehints'),
-  writeGoosehints: (content: string) => ipcRenderer.invoke('write-goosehints', content),
+  readOrionhints: () => ipcRenderer.invoke('read-orionhints'),
+  writeOrionhints: (content: string) => ipcRenderer.invoke('write-orionhints', content),
   writeFile: (filePath: string, content: string) =>
     ipcRenderer.invoke('write-file', filePath, content),
   ensureDirectory: (dirPath: string) => ipcRenderer.invoke('ensure-directory', dirPath),
@@ -322,31 +312,10 @@ const electronAPI: ElectronAPI = {
     return ipcRenderer.invoke('open-external', url);
   },
   getVersion: (): string => {
-    return config.GOOSE_VERSION || ipcRenderer.sendSync('get-app-version') || '';
-  },
-  checkForUpdates: (): Promise<{ updateInfo: unknown; error: string | null }> => {
-    return ipcRenderer.invoke('check-for-updates');
-  },
-  downloadUpdate: (): Promise<{ success: boolean; error: string | null }> => {
-    return ipcRenderer.invoke('download-update');
-  },
-  installUpdate: (): Promise<{ success: boolean; error: string | null }> => {
-    return ipcRenderer.invoke('install-update');
+    return config.ORION_VERSION || ipcRenderer.sendSync('get-app-version') || '';
   },
   restartApp: (): void => {
     ipcRenderer.send('restart-app');
-  },
-  onUpdaterEvent: (callback: (event: UpdaterEvent) => void): void => {
-    ipcRenderer.on('updater-event', (_event, data) => callback(data));
-  },
-  getUpdateState: (): Promise<{ updateAvailable: boolean; latestVersion?: string } | null> => {
-    return ipcRenderer.invoke('get-update-state');
-  },
-  isUsingGitHubFallback: (): Promise<boolean> => {
-    return ipcRenderer.invoke('is-using-github-fallback');
-  },
-  getAutoDownloadDisabled: (): Promise<boolean> => {
-    return ipcRenderer.invoke('get-auto-download-disabled');
   },
   onStartRecipe: (callback) => {
     const listener = (_event: Electron.IpcRendererEvent, payload: StartRecipePayload) => {
@@ -363,16 +332,17 @@ const electronAPI: ElectronAPI = {
   recordRecipeHash: (recipe: Recipe) => ipcRenderer.invoke('record-recipe-hash', recipe),
   openDirectoryInExplorer: (directoryPath: string) =>
     ipcRenderer.invoke('open-directory-in-explorer', directoryPath),
-  launchApp: (app: GooseApp) => ipcRenderer.invoke('launch-app', app),
-  refreshApp: (app: GooseApp) => ipcRenderer.invoke('refresh-app', app),
+  launchApp: (app: OrionApp) => ipcRenderer.invoke('launch-app', app),
+  refreshApp: (app: OrionApp) => ipcRenderer.invoke('refresh-app', app),
   closeApp: (appName: string) => ipcRenderer.invoke('close-app', appName),
   addRecentDir: (dir: string) => ipcRenderer.invoke('add-recent-dir', dir),
   listRecentDirs: () => ipcRenderer.invoke('list-recent-dirs'),
   getSystemMetrics: () => ipcRenderer.invoke('get-system-metrics'),
+  getNetworkLog: (sinceRev: number) => ipcRenderer.invoke('get-network-log', sinceRev),
+  clearNetworkLog: () => ipcRenderer.invoke('clear-network-log'),
   listLmStudioModels: () => ipcRenderer.invoke('lmstudio-list-models'),
   getLmStudioLoaded: () => ipcRenderer.invoke('lmstudio-get-loaded'),
-  loadLmStudioModel: (options: LmStudioLoadOptions) =>
-    ipcRenderer.invoke('lmstudio-load', options),
+  loadLmStudioModel: (options: LmStudioLoadOptions) => ipcRenderer.invoke('lmstudio-load', options),
   unloadAllLmStudioModels: () => ipcRenderer.invoke('lmstudio-unload-all'),
   getLmStudioServerUrl: () => ipcRenderer.invoke('lmstudio-server-url'),
   autoLmStudioGpuOffload: (options: LmStudioAutoGpuOptions) =>
@@ -386,15 +356,15 @@ const electronAPI: ElectronAPI = {
 
 function getAppLocale(): unknown {
   try {
-    return ipcRenderer.sendSync('get-app-locale') ?? config.GOOSE_LOCALE;
+    return ipcRenderer.sendSync('get-app-locale') ?? config.ORION_LOCALE;
   } catch {
-    return config.GOOSE_LOCALE;
+    return config.ORION_LOCALE;
   }
 }
 
 const appConfigAPI: AppConfigAPI = {
-  get: (key: string) => (key === 'GOOSE_LOCALE' ? getAppLocale() : config[key]),
-  getAll: () => ({ ...config, GOOSE_LOCALE: getAppLocale() }),
+  get: (key: string) => (key === 'ORION_LOCALE' ? getAppLocale() : config[key]),
+  getAll: () => ({ ...config, ORION_LOCALE: getAppLocale() }),
 };
 
 // Expose the APIs

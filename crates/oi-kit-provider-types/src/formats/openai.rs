@@ -10,7 +10,7 @@ use crate::images::{convert_image, detect_image_path, load_image_file, ImageForm
 use crate::json::{parse_tool_arguments, truncation_error_message};
 use crate::maybe_send::MaybeSend;
 use crate::mcp_utils::{extract_text_from_resource, format_tool_result_error};
-use crate::model::{is_goose_internal_request_param, ModelConfig};
+use crate::model::{is_orion_internal_request_param, ModelConfig};
 use crate::thinking::{
     split_think_blocks, ThinkFilter, ThinkingEffort, GEMINI_THOUGHT_SIGNATURE_KEY,
 };
@@ -1900,7 +1900,7 @@ pub fn create_request_for_model_with_options(
     }
 
     // Only emit max_tokens / max_completion_tokens when the user (via
-    // GOOSE_MAX_TOKENS) or a canonical model record has supplied a value.
+    // ORION_MAX_TOKENS) or a canonical model record has supplied a value.
     // For unknown models on OpenAI-compatible endpoints (e.g. llama_swap,
     // lmstudio) sending the historic 4096 default truncates non-trivial
     // responses; omitting the field lets the server use its own max.
@@ -1924,7 +1924,7 @@ pub fn create_request_for_model_with_options(
     if let Some(params) = &model_config.request_params {
         if let Some(obj) = payload.as_object_mut() {
             for (key, value) in params {
-                if !is_goose_internal_request_param(key) && !is_reserved_request_param_key(key) {
+                if !is_orion_internal_request_param(key) && !is_reserved_request_param_key(key) {
                     obj.insert(key.clone(), value.clone());
                 }
             }
@@ -1969,8 +1969,8 @@ pub fn extract_reasoning_effort(model_name: &str) -> (String, Option<String>) {
 /// The Responses API is backwards-compatible with all OpenAI reasoning
 /// models, so every `o`-series (`o1`, `o3`, `o4`, …), `gpt-5`, and `gpt-6` variant
 /// routes here. The matcher intentionally scans the full model identifier so
-/// hosted aliases like `databricks-gpt-5.4`, `goose-o3-mini`, or
-/// `headless-goose-o3-mini` work without provider-specific normalization.
+/// hosted aliases like `databricks-gpt-5.4`, `orion-o3-mini`, or
+/// `headless-orion-o3-mini` work without provider-specific normalization.
 pub fn is_openai_responses_model(model_name: &str) -> bool {
     static RE: OnceLock<Regex> = OnceLock::new();
     let re = RE.get_or_init(|| {
@@ -2003,7 +2003,7 @@ pub fn is_xai_reasoning_model(model_name: &str) -> bool {
         || model_name.starts_with("grok-4-1-fast-reasoning")
 }
 
-/// Maps Goose's effort levels to values accepted by xAI Chat Completions.
+/// Maps Orion's effort levels to values accepted by xAI Chat Completions.
 pub fn xai_reasoning_effort_for_thinking(
     model_name: &str,
     effort: ThinkingEffort,
@@ -3497,7 +3497,7 @@ mod tests {
     #[test]
     fn test_create_request_omits_max_tokens_when_unset() -> anyhow::Result<()> {
         // Unknown models on OpenAI-compatible local providers (llama_swap,
-        // lmstudio) have no canonical record and no GOOSE_MAX_TOKENS, so the
+        // lmstudio) have no canonical record and no ORION_MAX_TOKENS, so the
         // request must not pin the legacy 4096 default. See issue #9007.
         let model_config = test_model_config("some-unknown-local-model");
         let request = create_request(
@@ -3713,23 +3713,23 @@ mod tests {
     fn test_openai_reasoning_effort_gpt6_does_not_support_none() {
         for model in [
             "gpt-6-astra",
-            "data_workflow_tools.goose.goose-gpt-6-astra",
+            "data_workflow_tools.orion.orion-gpt-6-astra",
             "openrouter/openai/gpt-6-astra",
             "gpt-6.1-sol",
             "gpt-6.1-sol-high",
-            "data_workflow_tools.goose.goose-gpt-6.1-sol",
+            "data_workflow_tools.orion.orion-gpt-6.1-sol",
             "openrouter/openai/gpt-6.1-sol",
             "gpt-6.1-sol@eu",
             "openai/gpt-6.1-sol-fast",
             "openai/gpt-6.1-sol-fast-high",
             "gpt-6-1-sol",
             "gpt-6-1-sol-high",
-            "goose-gpt-6-1-sol",
-            "catalog.schema.goose-gpt-6-1-sol",
+            "orion-gpt-6-1-sol",
+            "catalog.schema.orion-gpt-6-1-sol",
             "openrouter/openai/gpt-6-1-sol",
             "gpt-6-1-sol@eu",
             "openai/gpt-6-1-sol-fast-high",
-            "GOOSE-GPT-6-1-SOL",
+            "ORION-GPT-6-1-SOL",
         ] {
             assert_eq!(
                 openai_reasoning_effort_for_thinking(model, ThinkingEffort::Off),
@@ -6049,10 +6049,10 @@ data: [DONE]"#;
             "gpt-5-4",
             "gpt-5-2-pro",
             "databricks-gpt-5.4",
-            "goose-gpt-5.4-high",
+            "orion-gpt-5.4-high",
             "gpt-6-astra",
-            "data_workflow_tools.goose.goose-gpt-6-astra",
-            "headless-goose-o3-mini",
+            "data_workflow_tools.orion.orion-gpt-6-astra",
+            "headless-orion-o3-mini",
         ] {
             assert!(is_openai_responses_model(model), "{model} should match");
         }
@@ -6201,7 +6201,7 @@ data: [DONE]"#;
                 Some("high"),
             ),
             ("databricks-o3-low", "databricks-o3", Some("low")),
-            ("goose-gpt-5-high", "goose-gpt-5", Some("high")),
+            ("orion-gpt-5-high", "orion-gpt-5", Some("high")),
             ("gpt-4o", "gpt-4o", None),
         ] {
             let (name, effort) = extract_reasoning_effort(model);
@@ -6399,7 +6399,7 @@ data: [DONE]"#;
             format!(
                 "<turn-context>\n\
                  <current-time>{time}</current-time>\n\
-                 <working-directory>/Users/me/code/goose</working-directory>\n\
+                 <working-directory>/Users/me/code/orion</working-directory>\n\
                  <turn-budget>{turn_budget}</turn-budget>\n\
                  </turn-context>"
             )

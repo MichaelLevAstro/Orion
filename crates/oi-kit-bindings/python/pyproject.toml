@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 authors = [{ name = "AAIF", email = "ai-oss-tools@block.xyz" }]
-keywords = ["goose", "oi-kit", "sdk", "ai", "agent", "uniffi"]
+keywords = ["orion", "oi-kit", "sdk", "ai", "agent", "uniffi"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -20,9 +20,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/aaif-goose/goose"
-Repository = "https://github.com/aaif-goose/goose"
-Issues = "https://github.com/aaif-goose/goose/issues"
+Homepage = "https://github.com/aaif-orion/orion"
+Repository = "https://github.com/aaif-orion/orion"
+Issues = "https://github.com/aaif-orion/orion/issues"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

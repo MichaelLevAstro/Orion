@@ -1,7 +1,7 @@
 /**
  * Provider smoke tests — normal mode (direct tool calls).
  *
- * Each available provider/model pair gets its own test that spawns `goose run`
+ * Each available provider/model pair gets its own test that spawns `orion run`
  * with the developer builtin, asks the model to read files via the shell tool,
  * and validates the output.
  */
@@ -10,16 +10,16 @@ import { beforeAll } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { buildGoose, discoverTestCases, runGoose, providerTest } from './test_providers_lib';
+import { buildOrion, discoverTestCases, runOrion, providerTest } from './test_providers_lib';
 
 const BUILTINS = 'developer';
 const TEST_CONTENT = 'test-content-abc123';
 
-let gooseBin: string;
+let orionBin: string;
 let testFile: string;
 
 beforeAll(() => {
-  gooseBin = buildGoose();
+  orionBin = buildOrion();
 
   const targetDir = path.resolve(process.cwd(), '..', '..', 'target');
   fs.mkdirSync(targetDir, { recursive: true });
@@ -30,19 +30,19 @@ beforeAll(() => {
 const { testAgentic, testNonAgentic } = providerTest(discoverTestCases());
 
 testNonAgentic('reads files via shell tool', async (tc, { expect }) => {
-  const testdir = fs.mkdtempSync(path.join(os.tmpdir(), 'goose-test-'));
+  const testdir = fs.mkdtempSync(path.join(os.tmpdir(), 'orion-test-'));
   try {
     const tokenA = `smoke-alpha-${Math.floor(Math.random() * 32768)}`;
     const tokenB = `smoke-bravo-${Math.floor(Math.random() * 32768)}`;
     fs.writeFileSync(path.join(testdir, 'part-a.txt'), tokenA + '\n');
     fs.writeFileSync(path.join(testdir, 'part-b.txt'), tokenB + '\n');
 
-    const output = await runGoose(
-      gooseBin,
+    const output = await runOrion(
+      orionBin,
       testdir,
       'Use the shell tool to cat ./part-a.txt and ./part-b.txt, then reply with ONLY the contents of both files, one per line, nothing else.',
       BUILTINS,
-      { GOOSE_PROVIDER: tc.provider, GOOSE_MODEL: tc.model },
+      { ORION_PROVIDER: tc.provider, ORION_MODEL: tc.model },
       55_000,
       (output) => {
         const shellToolPattern = /(shell \| developer)|(▸.*shell)/;
@@ -69,16 +69,16 @@ testNonAgentic('reads files via shell tool', async (tc, { expect }) => {
 });
 
 testAgentic('reads file contents', async (tc, { expect }) => {
-  const testdir = fs.mkdtempSync(path.join(os.tmpdir(), 'goose-test-'));
+  const testdir = fs.mkdtempSync(path.join(os.tmpdir(), 'orion-test-'));
   try {
     fs.copyFileSync(testFile, path.join(testdir, 'test-content.txt'));
 
-    const output = await runGoose(
-      gooseBin,
+    const output = await runOrion(
+      orionBin,
       testdir,
       'read ./test-content.txt and output its contents exactly',
       BUILTINS,
-      { GOOSE_PROVIDER: tc.provider, GOOSE_MODEL: tc.model }
+      { ORION_PROVIDER: tc.provider, ORION_MODEL: tc.model }
     );
 
     expect(

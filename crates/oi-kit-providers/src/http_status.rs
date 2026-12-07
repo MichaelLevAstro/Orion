@@ -472,7 +472,7 @@ async fn handle_status_with_limit(
 ) -> Result<Response, ProviderError> {
     let status = response.status();
     if !status.is_success() {
-        let url = sanitize_url(response.url().as_str());
+        let url = sanitize_url(&crate::netlog::response_url(&response));
         let headers = response.headers().clone();
         let body = read_response_body_with_limit(response, limit)
             .await

@@ -32,7 +32,6 @@ import { DiagnosticsModal } from './ui/Diagnostics';
 import type { Message } from '../types/message';
 import { getInitialWorkingDir } from '../utils/workingDir';
 import { getPredefinedModelsFromEnv } from './settings/models/predefinedModelsUtils';
-import { trackFileAttached, trackVoiceDictation, trackDiagnosticsOpened } from '../utils/analytics';
 import { getNavigationShortcutText } from '../utils/keyboardShortcuts';
 import { UserInput, ImageData } from '../types/message';
 import { compressImageDataUrl } from '../utils/conversionUtils';
@@ -42,7 +41,7 @@ import { defineMessages, useIntl } from '../i18n';
 import TurndownService from 'turndown';
 import type { NextChatExtensionDraft } from '../utils/nextChatExtensions';
 import { LiveVoiceButton } from './LiveVoiceButton';
-import type { LiveVoiceAvailabilityResponse_unstable } from '@aaif/goose-acp-client';
+import type { LiveVoiceAvailabilityResponse_unstable } from '@aaif/orion-acp-client';
 import { isLiveVoiceActive, type LiveVoiceController } from '../liveVoice/useLiveVoice';
 
 const turndown = new TurndownService({
@@ -72,10 +71,7 @@ interface PastedImage {
   error?: string;
 }
 
-type ChatInputLiveVoice = Pick<
-  LiveVoiceController,
-  'phase' | 'muted' | 'stop' | 'toggleMute'
-> & {
+type ChatInputLiveVoice = Pick<LiveVoiceController, 'phase' | 'muted' | 'stop' | 'toggleMute'> & {
   availability: LiveVoiceAvailabilityResponse_unstable | null;
   activeInAnotherSession: boolean;
   start: () => Promise<void>;
@@ -372,7 +368,7 @@ export default function ChatInput({
   // Save queue state (paused/interrupted) to storage
   useEffect(() => {
     try {
-      window.sessionStorage.setItem('goose-queue-paused', JSON.stringify(queuePausedRef.current));
+      window.sessionStorage.setItem('orion-queue-paused', JSON.stringify(queuePausedRef.current));
     } catch (error) {
       console.error('Error saving queue pause state:', error);
     }
@@ -380,7 +376,7 @@ export default function ChatInput({
 
   useEffect(() => {
     try {
-      window.sessionStorage.setItem('goose-queue-interruption', JSON.stringify(lastInterruption));
+      window.sessionStorage.setItem('orion-queue-interruption', JSON.stringify(lastInterruption));
     } catch (error) {
       console.error('Error saving queue interruption state:', error);
     }
@@ -391,8 +387,8 @@ export default function ChatInput({
     return () => {
       // Save final queue state when component unmounts
       try {
-        window.sessionStorage.setItem('goose-queue-paused', JSON.stringify(queuePausedRef.current));
-        window.sessionStorage.setItem('goose-queue-interruption', JSON.stringify(lastInterruption));
+        window.sessionStorage.setItem('orion-queue-paused', JSON.stringify(queuePausedRef.current));
+        window.sessionStorage.setItem('orion-queue-interruption', JSON.stringify(lastInterruption));
       } catch (error) {
         console.error('Error saving queue state on unmount:', error);
       }
@@ -502,8 +498,6 @@ export default function ChatInput({
     stopRecording,
   } = useAudioRecorder({
     onTranscription: (text) => {
-      trackVoiceDictation('transcribed');
-
       let filteredText = text.replace(/\([^)]*\)/g, '').trim();
 
       if (!filteredText) {
@@ -524,7 +518,6 @@ export default function ChatInput({
       applyInputValue(newValue);
 
       if (shouldAutoSubmit && newValue.trim()) {
-        trackVoiceDictation('auto_submit');
         setTimeout(() => {
           performSubmit(newValue);
         }, 100);
@@ -533,8 +526,6 @@ export default function ChatInput({
       }
     },
     onError: (message) => {
-      const errorType = 'DictationError';
-      trackVoiceDictation('error', undefined, errorType);
       toastError({
         title: intl.formatMessage(i18n.dictationError),
         msg: message,
@@ -1256,8 +1247,6 @@ export default function ChatInput({
     const isImage = file.type.startsWith('image/');
 
     if (isImage) {
-      trackFileAttached('file');
-
       if (pastedImages.length >= MAX_IMAGES_PER_MESSAGE) {
         console.warn(`Maximum ${MAX_IMAGES_PER_MESSAGE} images per message`);
         setIsFilePickerOpen(false);
@@ -1301,7 +1290,6 @@ export default function ChatInput({
       };
       reader.readAsDataURL(file);
     } else if (rejectUnsupportedFiles([file]).length > 0) {
-      trackFileAttached('file');
       const path = window.electron.getPathForFile(file);
       applyInputValue(displayValue.trim() ? `${displayValue.trim()} ${path}` : path);
     }
@@ -1745,7 +1733,6 @@ export default function ChatInput({
                   <Button
                     type="button"
                     onClick={() => {
-                      trackDiagnosticsOpened();
                       setDiagnosticsOpen(true);
                     }}
                     variant="ghost"
@@ -1812,10 +1799,8 @@ export default function ChatInput({
                 onClick={() => {
                   if (!isEnabled) return;
                   if (isRecording) {
-                    trackVoiceDictation('stop');
                     stopRecording();
                   } else {
-                    trackVoiceDictation('start');
                     startRecording();
                   }
                 }}

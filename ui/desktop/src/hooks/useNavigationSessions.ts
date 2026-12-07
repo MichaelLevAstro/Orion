@@ -212,7 +212,7 @@ export function useNavigationSessions() {
       const previousStreamState = streamStates.get(sessionId);
       streamStates.set(sessionId, streamState);
 
-      // A rename by another process, such as `goose session rename`, sends no
+      // A rename by another process, such as `orion session rename`, sends no
       // notification, so reload the names when a turn ends or a session loads again.
       const turnOrLoadFinished =
         streamState === 'idle' &&

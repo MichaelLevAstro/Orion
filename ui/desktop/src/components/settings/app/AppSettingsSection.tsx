@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { defineMessages, useIntl } from '../../../i18n';
 import { Switch } from '../../ui/switch';
 import { Button } from '../../ui/button';
@@ -11,22 +11,19 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '../../ui/dropdown-menu';
-import UpdateSection from './UpdateSection';
 
-import { COST_TRACKING_ENABLED, UPDATES_ENABLED } from '../../../updates';
+import { COST_TRACKING_ENABLED } from '../../../updates';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card';
-import ThemeSelector from '../../GooseSidebar/ThemeSelector';
+import ThemeSelector from '../../OrionSidebar/ThemeSelector';
 import BlockLogoBlack from './icons/block-lockup_black.png';
 import BlockLogoWhite from './icons/block-lockup_white.png';
-import TelemetrySettings from './TelemetrySettings';
-import { trackSettingToggled } from '../../../utils/analytics';
 import type { LanguageSetting } from '../../../utils/settings';
 
 const i18n = defineMessages({
   appearanceTitle: { id: 'settings.appearance.title', defaultMessage: 'Appearance' },
   appearanceDesc: {
     id: 'settings.appearance.description',
-    defaultMessage: 'Configure how goose appears on your system',
+    defaultMessage: 'Configure how orion appears on your system',
   },
   notifications: { id: 'settings.notifications.title', defaultMessage: 'Notifications' },
   notificationsDesc: {
@@ -41,20 +38,20 @@ const i18n = defineMessages({
   },
   taskNotificationsDesc: {
     id: 'settings.notifications.task.description',
-    defaultMessage: 'Notify when Goose finishes a task while the window is in the background',
+    defaultMessage: 'Notify when Orion finishes a task while the window is in the background',
   },
   menuBarIcon: { id: 'settings.menuBarIcon.title', defaultMessage: 'Menu bar icon' },
   menuBarIconDesc: {
     id: 'settings.menuBarIcon.description',
-    defaultMessage: 'Show goose in the menu bar',
+    defaultMessage: 'Show orion in the menu bar',
   },
   dockIcon: { id: 'settings.dockIcon.title', defaultMessage: 'Dock icon' },
-  dockIconDesc: { id: 'settings.dockIcon.description', defaultMessage: 'Show goose in the dock' },
+  dockIconDesc: { id: 'settings.dockIcon.description', defaultMessage: 'Show orion in the dock' },
   preventSleep: { id: 'settings.preventSleep.title', defaultMessage: 'Prevent Sleep' },
   preventSleepDesc: {
     id: 'settings.preventSleep.description',
     defaultMessage:
-      'Keep your computer awake while goose is running a task (screen can still lock)',
+      'Keep your computer awake while orion is running a task (screen can still lock)',
   },
   costTracking: { id: 'settings.costTracking.title', defaultMessage: 'Cost Tracking' },
   costTrackingDesc: {
@@ -64,12 +61,12 @@ const i18n = defineMessages({
   themeTitle: { id: 'settings.theme.title', defaultMessage: 'Theme' },
   themeDesc: {
     id: 'settings.theme.description',
-    defaultMessage: 'Customize the look and feel of goose',
+    defaultMessage: 'Customize the look and feel of orion',
   },
   languageTitle: { id: 'settings.language.title', defaultMessage: 'Language' },
   languageDesc: {
     id: 'settings.language.description',
-    defaultMessage: 'Choose the display language for goose',
+    defaultMessage: 'Choose the display language for orion',
   },
   languageSystem: { id: 'settings.language.systemDefault', defaultMessage: 'System Default' },
   languageEnglish: { id: 'settings.language.english', defaultMessage: 'English' },
@@ -98,16 +95,11 @@ const i18n = defineMessages({
   helpTitle: { id: 'settings.help.title', defaultMessage: 'Help & feedback' },
   helpDesc: {
     id: 'settings.help.description',
-    defaultMessage: 'Help us improve goose by reporting issues or requesting new features',
+    defaultMessage: 'Help us improve orion by reporting issues or requesting new features',
   },
   reportBug: { id: 'settings.help.reportBug', defaultMessage: 'Report a Bug' },
   requestFeature: { id: 'settings.help.requestFeature', defaultMessage: 'Request a Feature' },
   versionTitle: { id: 'settings.version.title', defaultMessage: 'Version' },
-  updatesTitle: { id: 'settings.updates.title', defaultMessage: 'Updates' },
-  updatesDesc: {
-    id: 'settings.updates.description',
-    defaultMessage: 'Check for and install updates to keep goose running at its best',
-  },
   notificationsModalTitle: {
     id: 'settings.notifications.modal.title',
     defaultMessage: 'How to Enable Notifications',
@@ -126,7 +118,7 @@ const i18n = defineMessages({
   },
   notificationsMacStep3: {
     id: 'settings.notifications.modal.macStep3',
-    defaultMessage: 'Find and select goose in the application list',
+    defaultMessage: 'Find and select orion in the application list',
   },
   notificationsMacStep4: {
     id: 'settings.notifications.modal.macStep4',
@@ -146,7 +138,7 @@ const i18n = defineMessages({
   },
   notificationsWinStep3: {
     id: 'settings.notifications.modal.winStep3',
-    defaultMessage: 'Find and select goose in the application list',
+    defaultMessage: 'Find and select orion in the application list',
   },
   notificationsWinStep4: {
     id: 'settings.notifications.modal.winStep4',
@@ -176,11 +168,7 @@ const LANGUAGE_OPTIONS: Array<{ value: LanguageSetting; message: keyof typeof i1
   { value: 'zh-TW', message: 'languageChineseTraditional' },
 ];
 
-interface AppSettingsSectionProps {
-  scrollToSection?: string;
-}
-
-export default function AppSettingsSection({ scrollToSection }: AppSettingsSectionProps) {
+export default function AppSettingsSection() {
   const [menuBarIconEnabled, setMenuBarIconEnabled] = useState(true);
   const [dockIconEnabled, setDockIconEnabled] = useState(true);
   const [wakelockEnabled, setWakelockEnabled] = useState(true);
@@ -191,8 +179,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
   const [showPricing, setShowPricing] = useState(true);
   const [language, setLanguage] = useState<LanguageSetting>('system');
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const updateSectionRef = useRef<HTMLDivElement>(null);
-  const shouldShowUpdates = !window.appConfig.get('GOOSE_VERSION');
+  const shouldShowUpdates = !window.appConfig.get('ORION_VERSION');
 
   useEffect(() => {
     setIsMacOS(window.electron.platform === 'darwin');
@@ -218,14 +205,6 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
     window.electron.getSetting('showPricing').then(setShowPricing);
     window.electron.getSetting('language').then((value) => setLanguage(value ?? 'system'));
   }, []);
-
-  useEffect(() => {
-    if (scrollToSection === 'update' && updateSectionRef.current) {
-      setTimeout(() => {
-        updateSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    }
-  }, [scrollToSection]);
 
   useEffect(() => {
     window.electron.getMenuBarIconState().then((enabled) => {
@@ -260,7 +239,6 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
     const success = await window.electron.setMenuBarIcon(newState);
     if (success) {
       setMenuBarIconEnabled(newState);
-      trackSettingToggled('menu_bar_icon', newState);
     }
   };
 
@@ -285,7 +263,6 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
     const success = await window.electron.setDockIcon(newState);
     if (success) {
       setDockIconEnabled(newState);
-      trackSettingToggled('dock_icon', newState);
     }
   };
 
@@ -294,20 +271,18 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
     const success = await window.electron.setWakelock(newState);
     if (success) {
       setWakelockEnabled(newState);
-      trackSettingToggled('prevent_sleep', newState);
     }
   };
 
   const handleNotificationsToggle = async (checked: boolean) => {
     setNotificationsEnabled(checked);
     await window.electron.setSetting('enableNotifications', checked);
-    trackSettingToggled('task_notifications', checked);
   };
 
   const handleShowPricingToggle = async (checked: boolean) => {
     setShowPricing(checked);
     await window.electron.setSetting('showPricing', checked);
-    trackSettingToggled('cost_tracking', checked);
+
     // Trigger event for other components
     window.dispatchEvent(new CustomEvent('showPricingChanged'));
   };
@@ -501,7 +476,6 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
           </DropdownMenu>
         </CardContent>
       </Card>
-      <TelemetrySettings />
 
       <Card className="rounded-lg">
         <CardHeader className="pb-0">
@@ -513,7 +487,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
             <Button
               onClick={() => {
                 window.open(
-                  'https://github.com/aaif-goose/goose/issues/new?template=bug_report.md',
+                  'https://github.com/aaif-orion/orion/issues/new?template=bug_report.md',
                   '_blank'
                 );
               }}
@@ -525,7 +499,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
             <Button
               onClick={() => {
                 window.open(
-                  'https://github.com/aaif-goose/goose/issues/new?template=feature_request.md',
+                  'https://github.com/aaif-orion/orion/issues/new?template=feature_request.md',
                   '_blank'
                 );
               }}
@@ -538,7 +512,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
         </CardContent>
       </Card>
 
-      {/* Version Section - only show if GOOSE_VERSION is set */}
+      {/* Version Section - only show if ORION_VERSION is set */}
       {!shouldShowUpdates && (
         <Card className="rounded-lg">
           <CardHeader className="pb-0">
@@ -552,26 +526,11 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
                 className="h-8 w-auto"
               />
               <span className="text-2xl font-mono text-black dark:text-white">
-                {String(window.appConfig.get('GOOSE_VERSION') || 'Development')}
+                {String(window.appConfig.get('ORION_VERSION') || 'Development')}
               </span>
             </div>
           </CardContent>
         </Card>
-      )}
-
-      {/* Update Section - only show if GOOSE_VERSION is NOT set */}
-      {UPDATES_ENABLED && shouldShowUpdates && (
-        <div ref={updateSectionRef}>
-          <Card className="rounded-lg">
-            <CardHeader className="pb-0">
-              <CardTitle className="mb-1">{intl.formatMessage(i18n.updatesTitle)}</CardTitle>
-              <CardDescription>{intl.formatMessage(i18n.updatesDesc)}</CardDescription>
-            </CardHeader>
-            <CardContent className="px-4">
-              <UpdateSection />
-            </CardContent>
-          </Card>
-        </div>
       )}
 
       {/* Notification Instructions Modal */}

@@ -1,11 +1,11 @@
 import type { Session } from './types/session';
 import type { ExtensionConfig } from './types/extensions';
-import type { GooseExtension } from '@aaif/goose-acp-client';
+import type { OrionExtension } from '@aaif/orion-acp-client';
 import type { setViewType } from './hooks/useNavigation';
 import type { FixedExtensionEntry } from './components/ConfigContext';
 import { AppEvents } from './constants/events';
 import { acpChatSessionController } from './acp/chatSessionController';
-import { getConfiguredGooseExtensions, gooseExtensionName } from './acp/extensions';
+import { getConfiguredOrionExtensions, orionExtensionName } from './acp/extensions';
 import { beginConfiguredRecipeParameterScope } from './acp/recipeParamRequests';
 import { getAcpFeatureCapabilities } from './acp/capabilities';
 import { RecipeDeclinedError, RecipeParameterScopesUnsupportedError } from './acp/errors';
@@ -58,9 +58,9 @@ function selectedExtensionConfigs(options?: CreateSessionOptions): ExtensionConf
   return undefined;
 }
 
-async function resolveGooseExtensions(
+async function resolveOrionExtensions(
   selected: ExtensionConfig[] | undefined
-): Promise<GooseExtension[] | undefined> {
+): Promise<OrionExtension[] | undefined> {
   if (selected === undefined) {
     return undefined;
   }
@@ -68,8 +68,8 @@ async function resolveGooseExtensions(
     return [];
   }
   const selectedNames = new Set(selected.map((config) => config.name));
-  return (await getConfiguredGooseExtensions())
-    .filter((entry) => selectedNames.has(gooseExtensionName(entry.extension)))
+  return (await getConfiguredOrionExtensions())
+    .filter((entry) => selectedNames.has(orionExtensionName(entry.extension)))
     .map((entry) => entry.extension);
 }
 
@@ -122,8 +122,8 @@ async function createAcpSession(
         throw new RecipeParameterScopesUnsupportedError();
       }
     }
-    const gooseExtensions = await resolveGooseExtensions(selectedExtensionConfigs(options));
-    return await acpChatSessionController.createSession(workingDir, gooseExtensions, {
+    const orionExtensions = await resolveOrionExtensions(selectedExtensionConfigs(options));
+    return await acpChatSessionController.createSession(workingDir, orionExtensions, {
       recipeId: options?.recipeId,
       recipeDeeplink: options?.recipeDeeplink,
       recipeParameterScopeId: configuredParameterScope?.id,

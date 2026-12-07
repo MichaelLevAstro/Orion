@@ -47,7 +47,7 @@ export const useFileDrop = () => {
   // backend cannot open. Drop them with a notice and return the files to keep.
   const rejectUnsupportedFiles = useCallback(
     (files: File[]): File[] => {
-      if (window.appConfig?.get('GOOSE_EXTERNAL_BACKEND') !== true) {
+      if (window.appConfig?.get('ORION_EXTERNAL_BACKEND') !== true) {
         return files;
       }
       const rejected = files.filter((file) => !file.type.startsWith('image/'));

@@ -1,5 +1,5 @@
 import { Card } from '../ui/card';
-import GooseLogo from '../GooseLogo';
+import OrionLogo from '../OrionLogo';
 import MarkdownContent from '../MarkdownContent';
 
 interface RecipeActivitiesProps {
@@ -24,9 +24,9 @@ export default function RecipeActivities({ append, activities }: RecipeActivitie
   if (activities && activities.length > 0) {
     return (
       <div className="flex flex-col px-6">
-        {/* Animated goose icon */}
+        {/* Animated orion icon */}
         <div className="flex justify-start mb-6">
-          <GooseLogo size="default" hover={true} />
+          <OrionLogo size="default" hover={true} />
         </div>
 
         {messagePill && (

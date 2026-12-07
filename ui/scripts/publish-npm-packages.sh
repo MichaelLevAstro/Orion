@@ -10,13 +10,13 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 package_dir="$1"
 release_version="$2"
 packages=(
-  @aaif/goose-binary-darwin-arm64
-  @aaif/goose-binary-darwin-x64
-  @aaif/goose-binary-linux-arm64
-  @aaif/goose-binary-linux-x64
-  @aaif/goose-binary-win32-x64
-  @aaif/goose-acp
-  @aaif/goose-acp-client
+  @aaif/orion-binary-darwin-arm64
+  @aaif/orion-binary-darwin-x64
+  @aaif/orion-binary-linux-arm64
+  @aaif/orion-binary-linux-x64
+  @aaif/orion-binary-win32-x64
+  @aaif/orion-acp
+  @aaif/orion-acp-client
 )
 
 calculate_integrity() {

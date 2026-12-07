@@ -1,6 +1,6 @@
 # Keep this build separate from the CLI so Cargo feature unification does not
 # pull the CLI's heavier features into the lean ACP binary.
-name: Build Goose ACP
+name: Build Orion ACP
 
 on:
   workflow_dispatch:
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   build-acp:
-    name: Build Goose ACP (${{ matrix.target }})
+    name: Build Orion ACP (${{ matrix.target }})
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.container || null }}
     defaults:
@@ -83,10 +83,10 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          cargo build -p goose --bin goose-acp \
+          cargo build -p orion --bin orion-acp \
             --profile lean \
             --no-default-features \
-            --features rustls-tls,system-keyring,online-model-meta,live-voice \
+            --features rustls-tls,system-keyring,live-voice \
             --target "$TARGET"
 
       - name: Verify macOS system library dependencies
@@ -94,10 +94,10 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          otool -L "target/${TARGET}/lean/goose-acp" | tail -n +2 | while read -r library _; do
+          otool -L "target/${TARGET}/lean/orion-acp" | tail -n +2 | while read -r library _; do
             case "$library" in
               /usr/lib/*|/System/Library/*) ;;
-              *) echo "::error::goose-acp links a non-system library: $library"; exit 1 ;;
+              *) echo "::error::orion-acp links a non-system library: $library"; exit 1 ;;
             esac
           done
 
@@ -105,7 +105,7 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
         run: |
-          binary="target/${TARGET}/lean/goose-acp"
+          binary="target/${TARGET}/lean/orion-acp"
           if [ "$RUNNER_OS" = 'Windows' ]; then
             binary="${binary}.exe"
           fi
@@ -118,7 +118,7 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           mkdir -p dist
-          COPYFILE_DISABLE=1 tar -czf "dist/goose-acp-${TARGET}.tar.gz" -C "target/${TARGET}/lean" goose-acp
+          COPYFILE_DISABLE=1 tar -czf "dist/orion-acp-${TARGET}.tar.gz" -C "target/${TARGET}/lean" orion-acp
 
       - name: Package ACP binary (Windows)
         if: runner.os == 'Windows'
@@ -127,11 +127,11 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           New-Item -ItemType Directory -Force dist
-          Compress-Archive -Path "target/$env:TARGET/lean/goose-acp.exe" -DestinationPath "dist/goose-acp-$env:TARGET.zip"
+          Compress-Archive -Path "target/$env:TARGET/lean/orion-acp.exe" -DestinationPath "dist/orion-acp-$env:TARGET.zip"
 
       - name: Upload ACP artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: goose-acp-${{ matrix.target }}
-          path: dist/goose-acp-${{ matrix.target }}.*
+          name: orion-acp-${{ matrix.target }}
+          path: dist/orion-acp-${{ matrix.target }}.*
           if-no-files-found: error

@@ -15,8 +15,8 @@ vi.mock('../acp/chatSessionController', () => ({
   acpChatSessionController: { createSession: mocks.controllerCreateSession },
 }));
 vi.mock('../acp/extensions', () => ({
-  getConfiguredGooseExtensions: vi.fn(async () => []),
-  gooseExtensionName: vi.fn(),
+  getConfiguredOrionExtensions: vi.fn(async () => []),
+  orionExtensionName: vi.fn(),
 }));
 vi.mock('../acp/capabilities', () => ({
   getAcpFeatureCapabilities: vi.fn(async () => ({ recipeParameterScopes: true })),

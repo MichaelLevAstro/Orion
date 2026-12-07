@@ -7,7 +7,6 @@ import {
   type DownloadProgress,
   type LocalModelResponse,
 } from '../../acp/local-inference';
-import { trackOnboardingSetupFailed } from '../../utils/analytics';
 import { defineMessages, useIntl } from '../../i18n';
 import { errorMessage as formatErrorMessage } from '../../utils/conversionUtils';
 import { HuggingFaceModelSearch } from '../settings/localInference/HuggingFaceModelSearch';
@@ -130,7 +129,7 @@ export default function LocalModelPicker({ onConfigured }: LocalModelPickerProps
       } catch (error) {
         console.error('Failed to finish local model setup:', error);
         setErrorMessage(formatErrorMessage(error));
-        trackOnboardingSetupFailed(LOCAL_PROVIDER, 'save_defaults_failed');
+
         setPhase('error');
       }
     },
@@ -146,7 +145,7 @@ export default function LocalModelPicker({ onConfigured }: LocalModelPickerProps
           if (!progress) {
             cleanup();
             setErrorMessage(intl.formatMessage(i18n.lostConnection));
-            trackOnboardingSetupFailed(LOCAL_PROVIDER, 'progress_missing');
+
             setPhase('error');
             return;
           }
@@ -158,7 +157,7 @@ export default function LocalModelPicker({ onConfigured }: LocalModelPickerProps
           } else if (progress.status === 'failed') {
             cleanup();
             setErrorMessage(progress.error || 'Download failed.');
-            trackOnboardingSetupFailed(LOCAL_PROVIDER, progress.error || 'download_failed');
+
             setPhase('error');
           } else if (progress.status === 'cancelled') {
             cleanup();
@@ -167,7 +166,7 @@ export default function LocalModelPicker({ onConfigured }: LocalModelPickerProps
         } catch {
           cleanup();
           setErrorMessage(intl.formatMessage(i18n.lostConnection));
-          trackOnboardingSetupFailed(LOCAL_PROVIDER, 'progress_poll_failed');
+
           setPhase('error');
         }
       }, 500);
@@ -226,7 +225,7 @@ export default function LocalModelPicker({ onConfigured }: LocalModelPickerProps
     } catch (error) {
       console.error('Failed to start download:', error);
       setErrorMessage(intl.formatMessage(i18n.failedToStartDownload));
-      trackOnboardingSetupFailed(LOCAL_PROVIDER, 'download_start_failed');
+
       setPhase('error');
       return;
     }

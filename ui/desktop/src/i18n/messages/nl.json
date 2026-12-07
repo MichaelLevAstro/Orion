@@ -39,7 +39,7 @@
     "defaultMessage": "\"{name}\" verwijderen? Dit kun je niet terugdraaien."
   },
   "appsView.description": {
-    "defaultMessage": "Apps uit je MCP-servers en apps die goose zelf heeft gebouwd. Je kunt in de chat om een nieuwe app vragen; die verschijnt dan hier."
+    "defaultMessage": "Apps uit je MCP-servers en apps die orion zelf heeft gebouwd. Je kunt in de chat om een nieuwe app vragen; die verschijnt dan hier."
   },
   "appsView.errorLoading": {
     "defaultMessage": "Apps laden mislukt: {error}"
@@ -57,7 +57,7 @@
     "defaultMessage": "Bezig met laden van apps..."
   },
   "appsView.noAppsDescription": {
-    "defaultMessage": "Open een chat en vraag goose om de app die je wilt. Hij kan er een voor je bouwen en die komt hier te staan. Of importeer met de knop hierboven een app die iemand met je heeft gedeeld."
+    "defaultMessage": "Open een chat en vraag orion om de app die je wilt. Hij kan er een voor je bouwen en die komt hier te staan. Of importeer met de knop hierboven een app die iemand met je heeft gedeeld."
   },
   "appsView.noAppsTitle": {
     "defaultMessage": "Geen apps beschikbaar"
@@ -96,7 +96,7 @@
     "defaultMessage": "Inloggegevens verwijderd"
   },
   "authSettings.description": {
-    "defaultMessage": "Beheer de providergegevens die goose lokaal bewaart."
+    "defaultMessage": "Beheer de providergegevens die orion lokaal bewaart."
   },
   "authSettings.empty": {
     "defaultMessage": "Er zijn lokaal geen providergegevens gevonden."
@@ -183,10 +183,10 @@
     "defaultMessage": "Starten"
   },
   "chat.notification.taskComplete.body": {
-    "defaultMessage": "Klik hier om Goose weer naar voren te halen."
+    "defaultMessage": "Klik hier om Orion weer naar voren te halen."
   },
   "chat.notification.taskComplete.title": {
-    "defaultMessage": "Goose is klaar met de taak."
+    "defaultMessage": "Orion is klaar met de taak."
   },
   "chatInput.dictationError": {
     "defaultMessage": "Fout bij dicteren"
@@ -234,13 +234,13 @@
     "defaultMessage": "Wachten tot de afbeeldingen zijn opgeslagen..."
   },
   "chatSettings.modeDescription": {
-    "defaultMessage": "Kies de modus die Goose standaard gebruikt voor nieuwe sessies. Bestaande sessies houden hun huidige modus."
+    "defaultMessage": "Kies de modus die Orion standaard gebruikt voor nieuwe sessies. Bestaande sessies houden hun huidige modus."
   },
   "chatSettings.modeTitle": {
     "defaultMessage": "Standaardmodus"
   },
   "chatSettings.responseStylesDescription": {
-    "defaultMessage": "Kies hoe Goose zijn antwoorden opmaakt"
+    "defaultMessage": "Kies hoe Orion zijn antwoorden opmaakt"
   },
   "chatSettings.responseStylesTitle": {
     "defaultMessage": "Antwoordstijlen"
@@ -261,10 +261,10 @@
     "defaultMessage": "Configuratie-editor"
   },
   "configSettings.description": {
-    "defaultMessage": "Pas je goose-configuratie aan"
+    "defaultMessage": "Pas je orion-configuratie aan"
   },
   "configSettings.descriptionWithProvider": {
-    "defaultMessage": "Pas je goose-configuratie aan (huidige instellingen voor {provider})"
+    "defaultMessage": "Pas je orion-configuratie aan (huidige instellingen voor {provider})"
   },
   "configSettings.done": {
     "defaultMessage": "Klaar"
@@ -297,7 +297,7 @@
     "defaultMessage": "Annuleren"
   },
   "configureApproveMode.description": {
-    "defaultMessage": "Je kunt elke toolaanvraag laten goedkeuren, of goose laten bepalen welke acties aandacht nodig hebben"
+    "defaultMessage": "Je kunt elke toolaanvraag laten goedkeuren, of orion laten bepalen welke acties aandacht nodig hebben"
   },
   "configureApproveMode.manualApproval": {
     "defaultMessage": "Handmatig goedkeuren"
@@ -369,7 +369,7 @@
     "defaultMessage": "{model} · contextvenster van {limit} tokens"
   },
   "contextXray.providerManagesContext": {
-    "defaultMessage": "{provider} houdt zelf de gespreksgeschiedenis bij en krijgt van goose alleen de laatste prompt. Er is dus geen verzoek om uit te splitsen."
+    "defaultMessage": "{provider} houdt zelf de gespreksgeschiedenis bij en krijgt van orion alleen de laatste prompt. Er is dus geen verzoek om uit te splitsen."
   },
   "contextXray.refresh": {
     "defaultMessage": "Verversen"
@@ -393,7 +393,7 @@
     "defaultMessage": "Max. aantal rondes"
   },
   "conversationLimitsDropdown.maxTurnsDescription": {
-    "defaultMessage": "Hoeveel rondes de agent mag doen voordat Goose je om input vraagt"
+    "defaultMessage": "Hoeveel rondes de agent mag doen voordat Orion je om input vraagt"
   },
   "costTracker.costUnavailable": {
     "defaultMessage": "Geen kostengegevens voor {model} ({inputTokens} in, {outputTokens} uit)"
@@ -849,7 +849,7 @@
     "defaultMessage": "Instellingen van {name} bewerken"
   },
   "defaultCardButtons.getStarted": {
-    "defaultMessage": "Ga aan de slag met goose!"
+    "defaultMessage": "Ga aan de slag met orion!"
   },
   "defaultProviderSetupForm.apiHostLabel": {
     "defaultMessage": "API-host"
@@ -993,7 +993,7 @@
     "defaultMessage": "De werkmap moet een absoluut pad zijn"
   },
   "dirSwitcher.enterPathPlaceholder": {
-    "defaultMessage": "Vul een absoluut pad in (bijv. /home/goose/workspace)"
+    "defaultMessage": "Vul een absoluut pad in (bijv. /home/orion/workspace)"
   },
   "dirSwitcher.failedToUpdateWorkingDir": {
     "defaultMessage": "Werkmap wijzigen mislukt"
@@ -1068,7 +1068,7 @@
     "defaultMessage": "Er is iets fout gegaan."
   },
   "errorBoundary.errorWithVersion": {
-    "defaultMessage": "Er is iets fout gegaan in Goose v{version}."
+    "defaultMessage": "Er is iets fout gegaan in Orion v{version}."
   },
   "errorBoundary.heading": {
     "defaultMessage": "Honk!"
@@ -1152,7 +1152,7 @@
     "defaultMessage": "OK"
   },
   "extensionInstallModal.policyErrorMessage": {
-    "defaultMessage": "De toegestane lijst voor extensies kon niet worden opgehaald. Zolang die lijst er niet is, kun je geen extensies installeren. Vraag je beheerder om de instelling GOOSE_ALLOWLIST na te kijken."
+    "defaultMessage": "De toegestane lijst voor extensies kon niet worden opgehaald. Zolang die lijst er niet is, kun je geen extensies installeren. Vraag je beheerder om de instelling ORION_ALLOWLIST na te kijken."
   },
   "extensionInstallModal.policyErrorTitle": {
     "defaultMessage": "Extensiebeleid niet beschikbaar"
@@ -1257,7 +1257,7 @@
     "defaultMessage": "Extensies die je hier aanzet, staan standaard aan in nieuwe chats. Je kunt ze ook tijdens een chat aan- en uitzetten."
   },
   "extensionsView.description": {
-    "defaultMessage": "Deze extensies werken met het Model Context Protocol (MCP). Ze breiden uit wat Goose kan, met drie onderdelen: prompts, bronnen en tools. {searchShortcut} om te zoeken."
+    "defaultMessage": "Deze extensies werken met het Model Context Protocol (MCP). Ze breiden uit wat Orion kan, met drie onderdelen: prompts, bronnen en tools. {searchShortcut} om te zoeken."
   },
   "extensionsView.heading": {
     "defaultMessage": "Extensies"
@@ -1275,19 +1275,19 @@
     "defaultMessage": "AA:BB:CC:... of sha256/base64"
   },
   "externalBackendSection.description": {
-    "defaultMessage": "Goose start standaard een lokale backend. Gebruik dit om met een externe ACP-backend te verbinden."
+    "defaultMessage": "Orion start standaard een lokale backend. Gebruik dit om met een externe ACP-backend te verbinden."
   },
   "externalBackendSection.fingerprintRequiresHttps": {
     "defaultMessage": "Een certificaat-vingerafdruk vraagt een https-URL"
   },
   "externalBackendSection.restartNote": {
-    "defaultMessage": "Wijzigingen gelden voor nieuwe chatvensters. Herstart Goose om bestaande vensters bij te werken."
+    "defaultMessage": "Wijzigingen gelden voor nieuwe chatvensters. Herstart Orion om bestaande vensters bij te werken."
   },
   "externalBackendSection.secretKey": {
     "defaultMessage": "Geheime sleutel"
   },
   "externalBackendSection.secretKeyHelp": {
-    "defaultMessage": "De geheime sleutel die op de externe backend is ingesteld (GOOSE_SERVER__SECRET_KEY)."
+    "defaultMessage": "De geheime sleutel die op de externe backend is ingesteld (ORION_SERVER__SECRET_KEY)."
   },
   "externalBackendSection.secretKeyPlaceholder": {
     "defaultMessage": "Vul de geheime sleutel van de server in"
@@ -1296,7 +1296,7 @@
     "defaultMessage": "Basis-URL van de backend"
   },
   "externalBackendSection.serverUrlHelp": {
-    "defaultMessage": "Vul de HTTP(S)-basis-URL in. Goose kijkt op /status en verbindt met /acp onder die basis."
+    "defaultMessage": "Vul de HTTP(S)-basis-URL in. Orion kijkt op /status en verbindt met /acp onder die basis."
   },
   "externalBackendSection.title": {
     "defaultMessage": "Externe backend (ACP)"
@@ -1323,7 +1323,7 @@
     "defaultMessage": "Absoluut pad op de externe backend. Laat leeg om de lokale werkmap mee te sturen."
   },
   "externalBackendSection.workingDirPlaceholder": {
-    "defaultMessage": "/home/goose/workspace"
+    "defaultMessage": "/home/orion/workspace"
   },
   "fileDrop.remoteAttachmentUnsupported": {
     "defaultMessage": "Bij een verbinding met een externe backend kunnen alleen afbeeldingen worden bijgevoegd"
@@ -1352,68 +1352,8 @@
   "gitBranchIndicator.uncommittedChanges": {
     "defaultMessage": "Je hebt misschien wijzigingen die nog niet gecommit zijn."
   },
-  "goosehintsModal.close": {
-    "defaultMessage": "Sluiten"
-  },
-  "goosehintsModal.developer": {
-    "defaultMessage": "Developer"
-  },
-  "goosehintsModal.dialogDescription": {
-    "defaultMessage": "Geef extra context over je project, zodat Goose je beter begrijpt"
-  },
-  "goosehintsModal.dialogTitle": {
-    "defaultMessage": "Projecthints instellen (.goosehints)"
-  },
-  "goosehintsModal.errorReading": {
-    "defaultMessage": "Fout bij het lezen van het .goosehints-bestand: {error}"
-  },
-  "goosehintsModal.failedToAccess": {
-    "defaultMessage": "Geen toegang tot het .goosehints-bestand"
-  },
-  "goosehintsModal.failedToSave": {
-    "defaultMessage": ".goosehints-bestand opslaan mislukt"
-  },
-  "goosehintsModal.fileCreating": {
-    "defaultMessage": "Nieuw .goosehints-bestand aanmaken op: {filePath}"
-  },
-  "goosehintsModal.fileFound": {
-    "defaultMessage": ".goosehints-bestand gevonden op: {filePath}"
-  },
-  "goosehintsModal.helpText1": {
-    "defaultMessage": ".goosehints is een tekstbestand waarin je extra context over je project zet, zodat Goose je beter begrijpt."
-  },
-  "goosehintsModal.helpText2": {
-    "defaultMessage": "Zorg dat de extensie {bold} aanstaat op de extensiepagina. Die extensie is nodig voor .goosehints. Je moet je sessie opnieuw starten voordat wijzigingen in .goosehints werken."
-  },
-  "goosehintsModal.helpText3": {
-    "defaultMessage": "Zie {link} voor meer informatie."
-  },
-  "goosehintsModal.helpTextLink": {
-    "defaultMessage": ".goosehints gebruiken"
-  },
-  "goosehintsModal.placeholder": {
-    "defaultMessage": "Zet hier je projecthints..."
-  },
-  "goosehintsModal.save": {
-    "defaultMessage": "Opslaan"
-  },
-  "goosehintsModal.savedSuccessfully": {
-    "defaultMessage": "Opgeslagen"
-  },
-  "goosehintsModal.saving": {
-    "defaultMessage": "Bezig met opslaan..."
-  },
-  "goosehintsSection.configure": {
-    "defaultMessage": "Instellen"
-  },
-  "goosehintsSection.description": {
-    "defaultMessage": "Stel het .goosehints-bestand van je project in om Goose extra context te geven"
-  },
-  "goosehintsSection.title": {
-    "defaultMessage": "Projecthints (.goosehints)"
-  },
-  "groupedExtensionLoadingToast.askGoose": {
-    "defaultMessage": "Vraag het goose"
+  "groupedExtensionLoadingToast.askOrion": {
+    "defaultMessage": "Vraag het orion"
   },
   "groupedExtensionLoadingToast.collapseDetails": {
     "defaultMessage": "Details inklappen"
@@ -1533,7 +1473,7 @@
     "defaultMessage": "Hugging Face"
   },
   "imagePreview.altText": {
-    "defaultMessage": "goose-afbeelding"
+    "defaultMessage": "orion-afbeelding"
   },
   "imagePreview.clickToCollapse": {
     "defaultMessage": "Klik om in te klappen"
@@ -1548,10 +1488,10 @@
     "defaultMessage": "Annuleren"
   },
   "importRecipeForm.deeplinkHint": {
-    "defaultMessage": "Plak een recept-deeplink die begint met \"goose://recipe?config=\""
+    "defaultMessage": "Plak een recept-deeplink die begint met \"orion://recipe?config=\""
   },
   "importRecipeForm.deeplinkPlaceholder": {
-    "defaultMessage": "Plak hier je goose://recipe?config=...-deeplink"
+    "defaultMessage": "Plak hier je orion://recipe?config=...-deeplink"
   },
   "importRecipeForm.example": {
     "defaultMessage": "voorbeeld"
@@ -1581,7 +1521,7 @@
     "defaultMessage": "Receptbestand"
   },
   "importRecipeForm.reviewWarning": {
-    "defaultMessage": "Kijk receptbestanden eerst na voordat je ze aan goose toevoegt."
+    "defaultMessage": "Kijk receptbestanden eerst na voordat je ze aan orion toevoegt."
   },
   "importRecipeForm.schemaDescription": {
     "defaultMessage": "Je YAML- of JSON-bestand moet deze opbouw hebben. Verplicht zijn: title, description, en instructions óf prompt."
@@ -1692,13 +1632,13 @@
     "defaultMessage": "Sneltoetsen in de app"
   },
   "keyboardShortcuts.categoryApplicationDescription": {
-    "defaultMessage": "Deze sneltoetsen werken als Goose de actieve app is"
+    "defaultMessage": "Deze sneltoetsen werken als Orion de actieve app is"
   },
   "keyboardShortcuts.categoryGlobal": {
     "defaultMessage": "Sneltoetsen voor het hele systeem"
   },
   "keyboardShortcuts.categoryGlobalDescription": {
-    "defaultMessage": "Deze sneltoetsen werken overal, ook als Goose niet actief is"
+    "defaultMessage": "Deze sneltoetsen werken overal, ook als Orion niet actief is"
   },
   "keyboardShortcuts.categorySearch": {
     "defaultMessage": "Sneltoetsen bij zoeken"
@@ -1740,10 +1680,10 @@
     "defaultMessage": "Vorige zoeken"
   },
   "keyboardShortcuts.focusWindowDescription": {
-    "defaultMessage": "Het Goose-venster van waar dan ook naar voren halen"
+    "defaultMessage": "Het Orion-venster van waar dan ook naar voren halen"
   },
   "keyboardShortcuts.focusWindowLabel": {
-    "defaultMessage": "Goose-venster naar voren"
+    "defaultMessage": "Orion-venster naar voren"
   },
   "keyboardShortcuts.loading": {
     "defaultMessage": "Bezig met laden..."
@@ -1755,7 +1695,7 @@
     "defaultMessage": "Nieuwe chat"
   },
   "keyboardShortcuts.newChatWindowDescription": {
-    "defaultMessage": "Een nieuw Goose-venster openen"
+    "defaultMessage": "Een nieuw Orion-venster openen"
   },
   "keyboardShortcuts.newChatWindowLabel": {
     "defaultMessage": "Nieuw chatvenster"
@@ -1794,7 +1734,7 @@
     "defaultMessage": "Terug naar standaard"
   },
   "keyboardShortcuts.restartDescription": {
-    "defaultMessage": "Wijzigingen in sneltoetsen van de app (zoals Nieuwe chat of Instellingen) werken pas na een herstart van Goose. Sneltoetsen voor het hele systeem (Venster naar voren, Snelstarter) werken direct."
+    "defaultMessage": "Wijzigingen in sneltoetsen van de app (zoals Nieuwe chat of Instellingen) werken pas na een herstart van Orion. Sneltoetsen voor het hele systeem (Venster naar voren, Snelstarter) werken direct."
   },
   "keyboardShortcuts.restartRequired": {
     "defaultMessage": "Herstart nodig"
@@ -1824,7 +1764,7 @@
     "defaultMessage": "Navigatie aan/uit"
   },
   "launcher.placeholder": {
-    "defaultMessage": "Vraag goose wat je wilt..."
+    "defaultMessage": "Vraag orion wat je wilt..."
   },
   "liveVoice.connecting": {
     "defaultMessage": "Bezig met verbinden van Live spraak"
@@ -1851,31 +1791,31 @@
     "defaultMessage": "Microfoon aan"
   },
   "liveVoiceSettings.description": {
-    "defaultMessage": "Praat live met Goose"
+    "defaultMessage": "Praat live met Orion"
   },
   "liveVoiceSettings.title": {
     "defaultMessage": "Live spraak"
   },
-  "loadingGoose.compacting": {
-    "defaultMessage": "goose is het gesprek aan het verdichten..."
+  "loadingOrion.compacting": {
+    "defaultMessage": "orion is het gesprek aan het verdichten..."
   },
-  "loadingGoose.idle": {
-    "defaultMessage": "goose is ermee bezig…"
+  "loadingOrion.idle": {
+    "defaultMessage": "orion is ermee bezig…"
   },
-  "loadingGoose.loadingConversation": {
+  "loadingOrion.loadingConversation": {
     "defaultMessage": "bezig met laden van het gesprek..."
   },
-  "loadingGoose.restartingAgent": {
+  "loadingOrion.restartingAgent": {
     "defaultMessage": "sessie wordt opnieuw gestart..."
   },
-  "loadingGoose.streaming": {
-    "defaultMessage": "goose is ermee bezig…"
+  "loadingOrion.streaming": {
+    "defaultMessage": "orion is ermee bezig…"
   },
-  "loadingGoose.thinking": {
-    "defaultMessage": "goose denkt na…"
+  "loadingOrion.thinking": {
+    "defaultMessage": "orion denkt na…"
   },
-  "loadingGoose.waiting": {
-    "defaultMessage": "goose wacht…"
+  "loadingOrion.waiting": {
+    "defaultMessage": "orion wacht…"
   },
   "localInferenceSettings.deleteConfirm": {
     "defaultMessage": "Dit model verwijderen? Je kunt het later opnieuw downloaden."
@@ -2154,7 +2094,7 @@
     "defaultMessage": "Dit bericht nu versturen"
   },
   "messageQueue.stopAndSend": {
-    "defaultMessage": "Stop waar goose mee bezig is en verstuur dit bericht nu"
+    "defaultMessage": "Stop waar orion mee bezig is en verstuur dit bericht nu"
   },
   "messageQueue.waiting": {
     "defaultMessage": "wacht"
@@ -2269,6 +2209,57 @@
   },
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Provider opzoeken"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Contextlengte (tokens)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Laad modellen in LM Studio of ontlaad ze. Ontladen maakt GPU- en systeemgeheugen vrij, maar stopt elk lopend antwoord."
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Berekenen…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU-offload"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Over GPU-offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Het deel van het model dat op de GPU draait. 1 of max zet alles op de GPU: het snelst, maar vraagt het meeste VRAM. 0 of off houdt alles op de CPU. Als vuistregel deel je het vrije VRAM door het geheugen dat het model nodig heeft bij jouw contextlengte. Verlaag de waarde als laden mislukt of het VRAM opraakt. Auto rekent dit voor je uit."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Laden"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Geladen: {name} ({context} tokens)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Laden…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Geen model geladen"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Er is geen model geladen."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Lokale modellen"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio is niet gevonden. Installeer het en start het één keer."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Alles ontladen"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Ontladen…"
   },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "Providers instellen"
@@ -2522,11 +2513,83 @@
   "navigationPanel.untitledSession": {
     "defaultMessage": "Sessie zonder titel"
   },
+  "networkDock.hide": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkDock.show": {
+    "defaultMessage": "Show network panel"
+  },
+  "networkPanel.appBadge": {
+    "defaultMessage": "app"
+  },
+  "networkPanel.backendBadge": {
+    "defaultMessage": "backend"
+  },
+  "networkPanel.backendUnavailable": {
+    "defaultMessage": "Backend log unavailable: {error}"
+  },
+  "networkPanel.body": {
+    "defaultMessage": "Body"
+  },
+  "networkPanel.bodyUnavailable": {
+    "defaultMessage": "Response bodies are not visible for app-level requests."
+  },
+  "networkPanel.clear": {
+    "defaultMessage": "Clear log"
+  },
+  "networkPanel.close": {
+    "defaultMessage": "Hide network panel"
+  },
+  "networkPanel.empty": {
+    "defaultMessage": "No network calls yet."
+  },
+  "networkPanel.failed": {
+    "defaultMessage": "Failed"
+  },
+  "networkPanel.filterPlaceholder": {
+    "defaultMessage": "Filter by host, path or method"
+  },
+  "networkPanel.headers": {
+    "defaultMessage": "Headers"
+  },
+  "networkPanel.noBody": {
+    "defaultMessage": "No body"
+  },
+  "networkPanel.pause": {
+    "defaultMessage": "Pause updates"
+  },
+  "networkPanel.request": {
+    "defaultMessage": "Request"
+  },
+  "networkPanel.response": {
+    "defaultMessage": "Response"
+  },
+  "networkPanel.resume": {
+    "defaultMessage": "Resume updates"
+  },
+  "networkPanel.showLocal": {
+    "defaultMessage": "Show local traffic"
+  },
+  "networkPanel.streaming": {
+    "defaultMessage": "Streaming…"
+  },
+  "networkPanel.summary": {
+    "defaultMessage": "{calls,plural,one{# call · {failed} failed} other{# calls · {failed} failed}}"
+  },
+  "networkPanel.title": {
+    "defaultMessage": "Network"
+  },
+  "networkPanel.truncated": {
+    "defaultMessage": "Showing the first part of {bytes} total."
+  },
+  "networkPanel.waiting": {
+    "defaultMessage": "Waiting for response…"
+  },
   "onboardingGuard.checkProviderErrorDescription": {
     "defaultMessage": "De server is misschien aan het opstarten of even niet bereikbaar."
   },
   "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Geen verbinding met de Goose-server"
+    "defaultMessage": "Geen verbinding met de Orion-server"
   },
   "onboardingGuard.retry": {
     "defaultMessage": "Opnieuw proberen"
@@ -2535,10 +2598,10 @@
     "defaultMessage": "Je eigen AI-agent op deze machine. Verbind met een provider van AI-modellen om te beginnen."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Welkom bij goose"
+    "defaultMessage": "Welkom bij orion"
   },
   "onboardingSuccess.allSet": {
-    "defaultMessage": "Je kunt aan de slag met goose."
+    "defaultMessage": "Je kunt aan de slag met orion."
   },
   "onboardingSuccess.connectedTo": {
     "defaultMessage": "Verbonden met {providerName}"
@@ -2546,20 +2609,68 @@
   "onboardingSuccess.getStarted": {
     "defaultMessage": "Aan de slag"
   },
-  "onboardingSuccess.learnMore": {
-    "defaultMessage": "Meer hierover"
-  },
   "onboardingSuccess.localModelReady": {
     "defaultMessage": "Lokaal model klaar"
   },
-  "onboardingSuccess.privacyDescription": {
-    "defaultMessage": "Anonieme gebruiksgegevens helpen goose beter te maken. We verzamelen nooit je gesprekken, je code of persoonlijke gegevens."
+  "orionhintsModal.close": {
+    "defaultMessage": "Sluiten"
   },
-  "onboardingSuccess.privacyTitle": {
-    "defaultMessage": "Privacy"
+  "orionhintsModal.developer": {
+    "defaultMessage": "Developer"
   },
-  "onboardingSuccess.shareUsageData": {
-    "defaultMessage": "Anonieme gebruiksgegevens delen"
+  "orionhintsModal.dialogDescription": {
+    "defaultMessage": "Geef extra context over je project, zodat Orion je beter begrijpt"
+  },
+  "orionhintsModal.dialogTitle": {
+    "defaultMessage": "Projecthints instellen (.orionhints)"
+  },
+  "orionhintsModal.errorReading": {
+    "defaultMessage": "Fout bij het lezen van het .orionhints-bestand: {error}"
+  },
+  "orionhintsModal.failedToAccess": {
+    "defaultMessage": "Geen toegang tot het .orionhints-bestand"
+  },
+  "orionhintsModal.failedToSave": {
+    "defaultMessage": ".orionhints-bestand opslaan mislukt"
+  },
+  "orionhintsModal.fileCreating": {
+    "defaultMessage": "Nieuw .orionhints-bestand aanmaken op: {filePath}"
+  },
+  "orionhintsModal.fileFound": {
+    "defaultMessage": ".orionhints-bestand gevonden op: {filePath}"
+  },
+  "orionhintsModal.helpText1": {
+    "defaultMessage": ".orionhints is een tekstbestand waarin je extra context over je project zet, zodat Orion je beter begrijpt."
+  },
+  "orionhintsModal.helpText2": {
+    "defaultMessage": "Zorg dat de extensie {bold} aanstaat op de extensiepagina. Die extensie is nodig voor .orionhints. Je moet je sessie opnieuw starten voordat wijzigingen in .orionhints werken."
+  },
+  "orionhintsModal.helpText3": {
+    "defaultMessage": "Zie {link} voor meer informatie."
+  },
+  "orionhintsModal.helpTextLink": {
+    "defaultMessage": ".orionhints gebruiken"
+  },
+  "orionhintsModal.placeholder": {
+    "defaultMessage": "Zet hier je projecthints..."
+  },
+  "orionhintsModal.save": {
+    "defaultMessage": "Opslaan"
+  },
+  "orionhintsModal.savedSuccessfully": {
+    "defaultMessage": "Opgeslagen"
+  },
+  "orionhintsModal.saving": {
+    "defaultMessage": "Bezig met opslaan..."
+  },
+  "orionhintsSection.configure": {
+    "defaultMessage": "Instellen"
+  },
+  "orionhintsSection.description": {
+    "defaultMessage": "Stel het .orionhints-bestand van je project in om Orion extra context te geven"
+  },
+  "orionhintsSection.title": {
+    "defaultMessage": "Projecthints (.orionhints)"
   },
   "parameterInput.defaultValue": {
     "defaultMessage": "Standaardwaarde"
@@ -2705,36 +2816,6 @@
   "permissionSetting.permissionRulesDescription": {
     "defaultMessage": "Verborgen instructies die naar de provider gaan om je antwoorden te sturen en context te geven."
   },
-  "privacyInfoModal.collectErrors": {
-    "defaultMessage": "Soorten fouten (bijv. \"rate_limit\", \"auth\" - zonder details)"
-  },
-  "privacyInfoModal.collectExtensions": {
-    "defaultMessage": "Extensies en hoe vaak tools zijn gebruikt (alleen namen)"
-  },
-  "privacyInfoModal.collectOs": {
-    "defaultMessage": "Besturingssysteem, versie en architectuur"
-  },
-  "privacyInfoModal.collectProvider": {
-    "defaultMessage": "Gebruikte provider en model"
-  },
-  "privacyInfoModal.collectSession": {
-    "defaultMessage": "Cijfers over de sessie (duur, aantal interacties, tokengebruik)"
-  },
-  "privacyInfoModal.collectVersion": {
-    "defaultMessage": "goose-versie en hoe het is geïnstalleerd"
-  },
-  "privacyInfoModal.description": {
-    "defaultMessage": "Anonieme gebruiksgegevens helpen ons begrijpen hoe goose wordt gebruikt en wat er beter kan."
-  },
-  "privacyInfoModal.neverCollect": {
-    "defaultMessage": "We verzamelen nooit je gesprekken, je code, toolargumenten, foutmeldingen of persoonlijke gegevens. Je kunt dit altijd aanpassen bij Instellingen."
-  },
-  "privacyInfoModal.title": {
-    "defaultMessage": "Over privacy"
-  },
-  "privacyInfoModal.whatWeCollect": {
-    "defaultMessage": "Wat we verzamelen:"
-  },
   "promptsSettings.allPromptsReset": {
     "defaultMessage": "Alle prompts staan weer op de standaardwaarde"
   },
@@ -2784,7 +2865,7 @@
     "defaultMessage": "Prompt opslaan mislukt"
   },
   "promptsSettings.promptEditingDescription": {
-    "defaultMessage": "Pas de prompts aan die bepalen hoe goose zich in verschillende situaties gedraagt. Deze prompts gebruiken Jinja2. Wees voorzichtig met de variabelen in het sjabloon: een verkeerde wijziging kan dingen stukmaken. Deel verbeteringen met de community."
+    "defaultMessage": "Pas de prompts aan die bepalen hoe orion zich in verschillende situaties gedraagt. Deze prompts gebruiken Jinja2. Wees voorzichtig met de variabelen in het sjabloon: een verkeerde wijziging kan dingen stukmaken. Deel verbeteringen met de community."
   },
   "promptsSettings.promptEditingTitle": {
     "defaultMessage": "Prompts bewerken"
@@ -2886,7 +2967,7 @@
     "defaultMessage": "Bezig met inloggen..."
   },
   "providerConfigurationModal.addApiKeyDescription": {
-    "defaultMessage": "Voeg je API-sleutel(s) voor deze provider toe om hem in goose te gebruiken"
+    "defaultMessage": "Voeg je API-sleutel(s) voor deze provider toe om hem in orion te gebruiken"
   },
   "providerConfigurationModal.browserWindowHint": {
     "defaultMessage": "Er gaat een browservenster open waarin je kunt inloggen."
@@ -2934,7 +3015,7 @@
     "defaultMessage": "Fout"
   },
   "providerConfigurationModal.externalSetupIntro": {
-    "defaultMessage": "Deze provider wordt buiten goose ingesteld. Doe het volgende:"
+    "defaultMessage": "Deze provider wordt buiten orion ingesteld. Doe het volgende:"
   },
   "providerConfigurationModal.goBack": {
     "defaultMessage": "Terug"
@@ -3018,7 +3099,7 @@
     "defaultMessage": "Bezig met laden van providers..."
   },
   "providerSettings.onboardingDescription": {
-    "defaultMessage": "Kies een provider van AI-modellen om met goose te beginnen. Je gebruikt daarvoor API-sleutels die je bij de provider aanmaakt; die worden versleuteld en lokaal opgeslagen. Je kunt je provider altijd wijzigen bij de instellingen."
+    "defaultMessage": "Kies een provider van AI-modellen om met orion te beginnen. Je gebruikt daarvoor API-sleutels die je bij de provider aanmaakt; die worden versleuteld en lokaal opgeslagen. Je kunt je provider altijd wijzigen bij de instellingen."
   },
   "providerSettings.otherProviders": {
     "defaultMessage": "Andere providers"
@@ -3591,7 +3672,7 @@
     "defaultMessage": "Deeplink"
   },
   "scheduleModal.deepLinkPlaceholder": {
-    "defaultMessage": "Plak hier een goose://recipe-link..."
+    "defaultMessage": "Plak hier een orion://recipe-link..."
   },
   "scheduleModal.editSchedule": {
     "defaultMessage": "Planning bewerken"
@@ -3606,7 +3687,7 @@
     "defaultMessage": "Het gekozen bestand kon niet worden gelezen."
   },
   "scheduleModal.invalidDeepLink": {
-    "defaultMessage": "Ongeldige deeplink. Gebruik een goose://recipe-link."
+    "defaultMessage": "Ongeldige deeplink. Gebruik een orion://recipe-link."
   },
   "scheduleModal.invalidFileType": {
     "defaultMessage": "Verkeerd bestandstype: kies een YAML-bestand (.yaml of .yml)"
@@ -3948,7 +4029,7 @@
     "defaultMessage": "Chatgeschiedenis"
   },
   "sessions.chatHistoryDesc": {
-    "defaultMessage": "Bekijk en doorzoek je eerdere gesprekken met Goose. {shortcut} om te zoeken."
+    "defaultMessage": "Bekijk en doorzoek je eerdere gesprekken met Orion. {shortcut} om te zoeken."
   },
   "sessions.close": {
     "defaultMessage": "Sluiten"
@@ -4119,7 +4200,7 @@
     "defaultMessage": "Tokenlimiet"
   },
   "settings.agentLoop.operations.toolPairCompaction.description": {
-    "defaultMessage": "Vat oudere toolaanroepen en hun antwoorden samen om context te sparen. Laat je dit leeg, dan bepaalt goose het afkappunt zelf."
+    "defaultMessage": "Vat oudere toolaanroepen en hun antwoorden samen om context te sparen. Laat je dit leeg, dan bepaalt orion het afkappunt zelf."
   },
   "settings.agentLoop.operations.toolPairCompaction.title": {
     "defaultMessage": "Toolaanroepen verdichten"
@@ -4131,7 +4212,7 @@
     "defaultMessage": "Agent-loop"
   },
   "settings.appearance.description": {
-    "defaultMessage": "Stel in hoe goose eruitziet op je systeem"
+    "defaultMessage": "Stel in hoe orion eruitziet op je systeem"
   },
   "settings.appearance.title": {
     "defaultMessage": "Weergave"
@@ -4146,13 +4227,13 @@
     "defaultMessage": "Kosten bijhouden"
   },
   "settings.dockIcon.description": {
-    "defaultMessage": "goose in het dock laten zien"
+    "defaultMessage": "orion in het dock laten zien"
   },
   "settings.dockIcon.title": {
     "defaultMessage": "Dock-icoon"
   },
   "settings.help.description": {
-    "defaultMessage": "Help goose beter te maken door problemen te melden of nieuwe functies te vragen"
+    "defaultMessage": "Help orion beter te maken door problemen te melden of nieuwe functies te vragen"
   },
   "settings.help.reportBug": {
     "defaultMessage": "Bug melden"
@@ -4164,7 +4245,7 @@
     "defaultMessage": "Hulp en feedback"
   },
   "settings.language.description": {
-    "defaultMessage": "Kies in welke taal goose je dingen laat zien"
+    "defaultMessage": "Kies in welke taal orion je dingen laat zien"
   },
   "settings.language.dutch": {
     "defaultMessage": "Nederlands"
@@ -4224,7 +4305,7 @@
     "defaultMessage": "Chinees (traditioneel)"
   },
   "settings.menuBarIcon.description": {
-    "defaultMessage": "goose in de menubalk laten zien"
+    "defaultMessage": "orion in de menubalk laten zien"
   },
   "settings.menuBarIcon.title": {
     "defaultMessage": "Icoon in de menubalk"
@@ -4245,7 +4326,7 @@
     "defaultMessage": "Klik op Meldingen"
   },
   "settings.notifications.modal.macStep3": {
-    "defaultMessage": "Zoek goose op in de lijst met apps en klik erop"
+    "defaultMessage": "Zoek orion op in de lijst met apps en klik erop"
   },
   "settings.notifications.modal.macStep4": {
     "defaultMessage": "Zet meldingen aan en stel ze naar wens in"
@@ -4263,7 +4344,7 @@
     "defaultMessage": "Ga naar Systeem > Meldingen"
   },
   "settings.notifications.modal.winStep3": {
-    "defaultMessage": "Zoek goose op in de lijst met apps en klik erop"
+    "defaultMessage": "Zoek orion op in de lijst met apps en klik erop"
   },
   "settings.notifications.modal.winStep4": {
     "defaultMessage": "Zet meldingen aan en stel ze naar wens in"
@@ -4272,7 +4353,7 @@
     "defaultMessage": "Instellingen openen"
   },
   "settings.notifications.task.description": {
-    "defaultMessage": "Geef een melding als Goose een taak afrondt terwijl het venster op de achtergrond staat"
+    "defaultMessage": "Geef een melding als Orion een taak afrondt terwijl het venster op de achtergrond staat"
   },
   "settings.notifications.task.title": {
     "defaultMessage": "Melding bij afgeronde taak"
@@ -4281,22 +4362,16 @@
     "defaultMessage": "Meldingen"
   },
   "settings.preventSleep.description": {
-    "defaultMessage": "Houd je computer wakker zolang goose aan een taak werkt (het scherm mag wel op slot)"
+    "defaultMessage": "Houd je computer wakker zolang orion aan een taak werkt (het scherm mag wel op slot)"
   },
   "settings.preventSleep.title": {
     "defaultMessage": "Slaapstand voorkomen"
   },
   "settings.theme.description": {
-    "defaultMessage": "Pas aan hoe goose eruitziet"
+    "defaultMessage": "Pas aan hoe orion eruitziet"
   },
   "settings.theme.title": {
     "defaultMessage": "Thema"
-  },
-  "settings.updates.description": {
-    "defaultMessage": "Controleer op updates en installeer ze, zodat goose op zijn best blijft werken"
-  },
-  "settings.updates.title": {
-    "defaultMessage": "Updates"
   },
   "settings.version.title": {
     "defaultMessage": "Versie"
@@ -4374,7 +4449,7 @@
     "defaultMessage": "Geen vaardigheden gevonden"
   },
   "skillsView.noSkillsDescription": {
-    "defaultMessage": "Vaardigheden komen uit SKILL.md-bestanden in ~/.config/agents/skills/, .goose/skills/ of andere ondersteunde mappen."
+    "defaultMessage": "Vaardigheden komen uit SKILL.md-bestanden in ~/.config/agents/skills/, .orion/skills/ of andere ondersteunde mappen."
   },
   "skillsView.noSkillsInstalled": {
     "defaultMessage": "Geen vaardigheden geïnstalleerd"
@@ -4383,7 +4458,7 @@
     "defaultMessage": "Zoek vaardigheden..."
   },
   "skillsView.skillsDescription": {
-    "defaultMessage": "Bekijk de vaardigheden die zijn geïnstalleerd en die Goose meer laten kunnen. {shortcut} om te zoeken."
+    "defaultMessage": "Bekijk de vaardigheden die zijn geïnstalleerd en die Orion meer laten kunnen. {shortcut} om te zoeken."
   },
   "skillsView.skillsTitle": {
     "defaultMessage": "Vaardigheden"
@@ -4640,96 +4715,6 @@
   "systemMemoryBars.vram": {
     "defaultMessage": "VRAM"
   },
-  "modelLoader.contextLength": {
-    "defaultMessage": "Contextlengte (tokens)"
-  },
-  "modelLoader.description": {
-    "defaultMessage": "Laad modellen in LM Studio of ontlaad ze. Ontladen maakt GPU- en systeemgeheugen vrij, maar stopt elk lopend antwoord."
-  },
-  "modelLoader.gpuOffload": {
-    "defaultMessage": "GPU-offload"
-  },
-  "modelLoader.gpuAuto": {
-    "defaultMessage": "Auto"
-  },
-  "modelLoader.gpuAutoCalculating": {
-    "defaultMessage": "Berekenen…"
-  },
-  "modelLoader.gpuOffloadAbout": {
-    "defaultMessage": "Over GPU-offload"
-  },
-  "modelLoader.gpuOffloadHelp": {
-    "defaultMessage": "Het deel van het model dat op de GPU draait. 1 of max zet alles op de GPU: het snelst, maar vraagt het meeste VRAM. 0 of off houdt alles op de CPU. Als vuistregel deel je het vrije VRAM door het geheugen dat het model nodig heeft bij jouw contextlengte. Verlaag de waarde als laden mislukt of het VRAM opraakt. Auto rekent dit voor je uit."
-  },
-  "modelLoader.load": {
-    "defaultMessage": "Laden"
-  },
-  "modelLoader.loadedNow": {
-    "defaultMessage": "Geladen: {name} ({context} tokens)"
-  },
-  "modelLoader.loading": {
-    "defaultMessage": "Laden…"
-  },
-  "modelLoader.model": {
-    "defaultMessage": "Model"
-  },
-  "modelLoader.none": {
-    "defaultMessage": "Geen model geladen"
-  },
-  "modelLoader.nothingLoaded": {
-    "defaultMessage": "Er is geen model geladen."
-  },
-  "modelLoader.title": {
-    "defaultMessage": "Lokale modellen"
-  },
-  "modelLoader.unavailable": {
-    "defaultMessage": "LM Studio is niet gevonden. Installeer het en start het één keer."
-  },
-  "modelLoader.unload": {
-    "defaultMessage": "Alles ontladen"
-  },
-  "modelLoader.unloading": {
-    "defaultMessage": "Ontladen…"
-  },
-  "telemetryConsentPrompt.description": {
-    "defaultMessage": "Wil je anonieme gebruiksgegevens delen om goose beter te maken? We verzamelen nooit je gesprekken, je code of persoonlijke gegevens."
-  },
-  "telemetryConsentPrompt.heading": {
-    "defaultMessage": "Help goose beter te maken"
-  },
-  "telemetryConsentPrompt.learnMore": {
-    "defaultMessage": "Meer hierover"
-  },
-  "telemetryConsentPrompt.optIn": {
-    "defaultMessage": "Ja, deel anonieme gebruiksgegevens"
-  },
-  "telemetryConsentPrompt.optOut": {
-    "defaultMessage": "Nee, bedankt"
-  },
-  "telemetrySettings.configErrorTitle": {
-    "defaultMessage": "Fout in de configuratie"
-  },
-  "telemetrySettings.description": {
-    "defaultMessage": "Bepaal wat er met je gegevens gebeurt"
-  },
-  "telemetrySettings.learnMore": {
-    "defaultMessage": "Meer hierover"
-  },
-  "telemetrySettings.loadError": {
-    "defaultMessage": "Telemetrie-instellingen laden mislukt."
-  },
-  "telemetrySettings.title": {
-    "defaultMessage": "Privacy"
-  },
-  "telemetrySettings.toggleDescription": {
-    "defaultMessage": "Help goose beter te maken door anonieme gebruiksstatistieken te delen."
-  },
-  "telemetrySettings.toggleLabel": {
-    "defaultMessage": "Anonieme gebruiksgegevens"
-  },
-  "telemetrySettings.updateError": {
-    "defaultMessage": "Telemetrie-instellingen bijwerken mislukt."
-  },
   "themeSelector.aura": {
     "defaultMessage": "Aura"
   },
@@ -4802,65 +4787,8 @@
   "toolConfirmation.allowToolCallWithName": {
     "defaultMessage": "{toolName} toestaan?"
   },
-  "toolConfirmation.gooseWouldLikeToCallWithName": {
-    "defaultMessage": "Goose wil {toolName} aanroepen. Toestaan?"
-  },
-  "updateSection.autoDownload": {
-    "defaultMessage": "Goose downloadt de update op de achtergrond en installeert hem zodra je afsluit of herstart."
-  },
-  "updateSection.autoDownloadDisabledByEnv": {
-    "defaultMessage": "Automatisch downloaden staat uit via de omgevingsvariabele GOOSE_DISABLE_AUTO_DOWNLOAD."
-  },
-  "updateSection.autoDownloadDisabledNote": {
-    "defaultMessage": "Automatisch downloaden staat uit. Klik op \"Nu downloaden\" om het zelf te doen."
-  },
-  "updateSection.checkForUpdates": {
-    "defaultMessage": "Controleren op updates"
-  },
-  "updateSection.checking": {
-    "defaultMessage": "Bezig met controleren op updates..."
-  },
-  "updateSection.currentVersion": {
-    "defaultMessage": "Huidige versie"
-  },
-  "updateSection.disableAutoDownload": {
-    "defaultMessage": "Updates niet automatisch downloaden"
-  },
-  "updateSection.disableAutoDownloadDesc": {
-    "defaultMessage": "Staat dit aan, dan meldt Goose wel nieuwe versies maar downloadt ze niet automatisch."
-  },
-  "updateSection.downloadNow": {
-    "defaultMessage": "Nu downloaden"
-  },
-  "updateSection.downloadReady": {
-    "defaultMessage": "Update gedownload en klaar om te installeren!"
-  },
-  "updateSection.downloadingProgress": {
-    "defaultMessage": "Bezig met downloaden van de update... {percent}%"
-  },
-  "updateSection.downloadingUpdate": {
-    "defaultMessage": "Bezig met downloaden van de update..."
-  },
-  "updateSection.installAndRestart": {
-    "defaultMessage": "Installeren en herstarten"
-  },
-  "updateSection.latestVersion": {
-    "defaultMessage": "Je hebt de nieuwste versie!"
-  },
-  "updateSection.loading": {
-    "defaultMessage": "Bezig met laden..."
-  },
-  "updateSection.upToDate": {
-    "defaultMessage": "(up-to-date)"
-  },
-  "updateSection.updateAvailable": {
-    "defaultMessage": "Er is een update!"
-  },
-  "updateSection.versionAvailable": {
-    "defaultMessage": "→ {version} beschikbaar"
-  },
-  "updateSection.versionIsAvailable": {
-    "defaultMessage": "Versie {version} is beschikbaar"
+  "toolConfirmation.orionWouldLikeToCallWithName": {
+    "defaultMessage": "Orion wil {toolName} aanroepen. Toestaan?"
   },
   "userMessage.cancel": {
     "defaultMessage": "Annuleren"

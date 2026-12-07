@@ -1,6 +1,6 @@
-import type { GooseApp } from '../types/apps';
+import type { OrionApp } from '../types/apps';
 
-export function isRetiredGooseChatApp(app: GooseApp) {
+export function isRetiredOrionChatApp(app: OrionApp) {
   return (
     app.mcpServers?.includes('apps') &&
     app.uri === 'ui://apps/chat' &&

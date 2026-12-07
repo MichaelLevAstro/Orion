@@ -24,7 +24,6 @@ import KeyboardShortcutsSection from './keyboard/KeyboardShortcutsSection';
 import AuthSettingsSection from './auth/AuthSettingsSection';
 import LocalInferenceSection from './localInference/LocalInferenceSection';
 import { CONFIGURATION_ENABLED } from '../../updates';
-import { trackSettingsTabViewed } from '../../utils/analytics';
 import { useFeatures } from '../../contexts/FeaturesContext';
 import { defineMessages, useIntl } from '../../i18n';
 import BackButton from '../ui/BackButton';
@@ -106,7 +105,6 @@ export default function SettingsView({
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
-    trackSettingsTabViewed(tab);
   };
 
   // Determine initial tab based on section prop
@@ -145,7 +143,6 @@ export default function SettingsView({
 
   useEffect(() => {
     if (!hasTrackedInitialTab.current) {
-      trackSettingsTabViewed(activeTab);
       hasTrackedInitialTab.current = true;
     }
   }, [activeTab]);
@@ -244,11 +241,7 @@ export default function SettingsView({
                 <KeyRound className="h-5 w-5 text-text-secondary" />
                 {intl.formatMessage(i18n.tabAuth)}
               </TabsTrigger>
-              <TabsTrigger
-                value="app"
-                className={settingsTabClass}
-                data-testid="settings-app-tab"
-              >
+              <TabsTrigger value="app" className={settingsTabClass} data-testid="settings-app-tab">
                 <Monitor className="h-5 w-5 text-text-secondary" />
                 {intl.formatMessage(i18n.tabApp)}
               </TabsTrigger>
@@ -325,7 +318,7 @@ export default function SettingsView({
               >
                 <div className="space-y-8">
                   {CONFIGURATION_ENABLED && <ConfigSettings />}
-                  <AppSettingsSection scrollToSection={viewOptions.section} />
+                  <AppSettingsSection />
                 </div>
               </TabsContent>
             </div>

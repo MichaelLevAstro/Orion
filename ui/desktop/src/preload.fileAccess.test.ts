@@ -33,11 +33,11 @@ describe('preload file access boundary', () => {
     expect(electron).not.toHaveProperty('readFile');
 
     electron.selectRecipeFile('/etc/passwd');
-    electron.readGoosehints('../secret');
-    electron.writeGoosehints('project guidance', '../secret');
+    electron.readOrionhints('../secret');
+    electron.writeOrionhints('project guidance', '../secret');
 
     expect(invoke).toHaveBeenNthCalledWith(1, 'select-recipe-file');
-    expect(invoke).toHaveBeenNthCalledWith(2, 'read-goosehints');
-    expect(invoke).toHaveBeenNthCalledWith(3, 'write-goosehints', 'project guidance');
+    expect(invoke).toHaveBeenNthCalledWith(2, 'read-orionhints');
+    expect(invoke).toHaveBeenNthCalledWith(3, 'write-orionhints', 'project guidance');
   });
 });

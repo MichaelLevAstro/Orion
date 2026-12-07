@@ -153,11 +153,11 @@ tools, provider, or subagent runner:
 | [`BangCommandOperation`](https://docs.rs/oi-kit-agent/latest/oi_kit_agent/bang_command/struct.BangCommandOperation.html) | Turn a user message beginning with `!` into a call to a tool you name, without inference. |
 | [`FinalOutputOperation`](https://docs.rs/oi-kit-agent/latest/oi_kit_agent/final_output/struct.FinalOutputOperation.html) | Offer a structured final output tool for the schema your `FinalOutputSchemaSource` returns, validate the model's answer, and remind the model to call it. |
 
-### Operations in goose
+### Operations in orion
 
-goose composes a larger agent from the same interfaces. The following are
-implementations in the goose application, **not stable, reusable oi-kit APIs**.
-They depend on goose's session, configuration, extensions, and hooks. Use them
+orion composes a larger agent from the same interfaces. The following are
+implementations in the orion application, **not stable, reusable oi-kit APIs**.
+They depend on orion's session, configuration, extensions, and hooks. Use them
 as examples of the behavior an operation can own, not as an import list for
 your application.
 
@@ -177,9 +177,9 @@ your application.
 | `AutoEffortOperation`         | Select and record thinking effort for a turn when automatic effort selection is enabled.          |
 | `StatusOperation`             | Report the current session, model, and usage through `/status`.                                   |
 
-The [state machine builder](https://github.com/aaif-goose/goose/blob/main/crates/goose/src/agents/state_machine_builder.rs)
+The [state machine builder](https://github.com/aaif-orion/orion/blob/main/crates/orion/src/agents/state_machine_builder.rs)
 shows the main composition and ordering. The
-[operation modules](https://github.com/aaif-goose/goose/tree/main/crates/goose/src/agents/state_machine)
+[operation modules](https://github.com/aaif-orion/orion/tree/main/crates/orion/src/agents/state_machine)
 contain the implementations; some operations are only active with the relevant
 configuration or are invoked through command handlers.
 
@@ -202,6 +202,6 @@ an operation has already done. If a step holds received output across an await,
 implement `finalize_cancellation` to return output that has not yet been saved.
 Cancellation does not roll back external actions.
 
-For a larger example, [GooseBusters](/docs/oi-kit/demos/goosebusters) uses custom
+For a larger example, [OrionBusters](/docs/oi-kit/demos/orionbusters) uses custom
 operations to coordinate a phone call. The full contract and result types are
 in [`oi-kit-agent::operation`](https://docs.rs/oi-kit-agent/latest/oi_kit_agent/operation/).

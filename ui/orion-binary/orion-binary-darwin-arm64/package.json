@@ -1,0 +1,28 @@
+{
+  "name": "@aaif/orion-binary-darwin-arm64",
+  "version": "1.62.0",
+  "description": "Orion binary for macOS ARM64",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaif-orion/orion.git"
+  },
+  "keywords": [
+    "orion",
+    "ai",
+    "agent",
+    "binary"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "bin": {
+    "orion-binary-darwin-arm64": "./bin/orion"
+  },
+  "files": [
+    "bin/orion"
+  ]
+}

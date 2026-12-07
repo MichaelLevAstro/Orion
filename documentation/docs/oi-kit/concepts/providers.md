@@ -171,4 +171,4 @@ Provider-specific authentication can remain separate through `ApiClient` and
 The full trait is in
 [`oi-kit-provider-types::base`](https://docs.rs/oi-kit-provider-types/latest/oi_kit_provider_types/base/).
 For an existing implementation to read, start with the
-[provider source](https://github.com/aaif-goose/goose/tree/main/crates/oi-kit-providers/src).
+[provider source](https://github.com/aaif-orion/orion/tree/main/crates/oi-kit-providers/src).

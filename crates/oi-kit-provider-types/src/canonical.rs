@@ -9,9 +9,7 @@ pub use name_builder::{
     canonical_name, map_provider_name, map_to_canonical_model, strip_ollama_cloud_tag,
     strip_openrouter_variant, strip_version_suffix,
 };
-pub use registry::{
-    fetch_remote_catalog, load_cached_catalog, CanonicalModelRegistry, RemoteCatalog,
-};
+pub use registry::CanonicalModelRegistry;
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ModelMapping {

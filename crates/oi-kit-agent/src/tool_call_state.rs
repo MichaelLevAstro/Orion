@@ -4,7 +4,7 @@ use oi_kit_provider_types::conversation::message::{Message, ToolRequest};
 use oi_kit_provider_types::conversation::unanswered_tool_requests;
 use rmcp::model::{CallToolResult, ContentBlock};
 
-pub const EXECUTABLE_KEY: &str = "goose.executable";
+pub const EXECUTABLE_KEY: &str = "orion.executable";
 
 pub fn pending_tool_requests(messages: &[Message]) -> impl Iterator<Item = &ToolRequest> {
     let mut seen = HashSet::new();

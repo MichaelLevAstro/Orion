@@ -1,0 +1,28 @@
+{
+  "name": "@aaif/orion-binary-win32-x64",
+  "version": "1.62.0",
+  "description": "Orion binary for Windows x64",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaif-orion/orion.git"
+  },
+  "keywords": [
+    "orion",
+    "ai",
+    "agent",
+    "binary"
+  ],
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "bin": {
+    "orion-binary-win32-x64": "./bin/orion.exe"
+  },
+  "files": [
+    "bin/orion.exe"
+  ]
+}

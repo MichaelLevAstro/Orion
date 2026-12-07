@@ -1,8 +1,8 @@
 packages:
-  - 'goose-acp-client'
-  - 'goose-acp'
+  - 'orion-acp-client'
+  - 'orion-acp'
   - 'desktop'
-  - 'goose-binary/*'
+  - 'orion-binary/*'
 
 registry: https://registry.npmjs.org/
 preferOffline: true

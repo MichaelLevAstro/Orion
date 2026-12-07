@@ -380,7 +380,7 @@ async fn a_failed_subagent_started_again_runs_until_it_finishes() {
 }
 
 #[tokio::test]
-async fn reads_the_notes_goose_saves_today() {
+async fn reads_the_notes_orion_saves_today() {
     let mut delivered = Message::user()
         .with_text("Subagent a completed: done")
         .with_visibility(false, true);

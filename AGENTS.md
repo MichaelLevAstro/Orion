@@ -1,10 +1,10 @@
 # AGENTS Instructions
 
-goose is an AI agent framework in Rust with CLI and Electron desktop interfaces.
+orion is an AI agent framework in Rust with CLI and Electron desktop interfaces.
 
 ## Contribution Workflow
 
-The issue is the source of truth for work intended for an upstream pull request. Track issue status on the [Goose Issues board](https://github.com/orgs/aaif-goose/projects/1).
+The issue is the source of truth for work intended for an upstream pull request. Track issue status on the [Orion Issues board](https://github.com/orgs/aaif-orion/projects/1).
 
 - Before implementing an issue for a pull request, confirm that it is on the board with Status **Ready**.
 - Do not implement issues in **Inbox**, **Needs info**, or **Accepted / design**. Help resolve the issue discussion instead.
@@ -18,14 +18,14 @@ Maintainer-directed work, urgent security fixes, release automation, and local o
 
 ## MCP Server Directory
 
-goose is retiring its project-specific MCP server directory in favor of the [official MCP Registry](https://github.com/modelcontextprotocol/registry) and its `server.json` format.
+orion is retiring its project-specific MCP server directory in favor of the [official MCP Registry](https://github.com/modelcontextprotocol/registry) and its `server.json` format.
 
 - Do not add new third-party servers to `documentation/static/servers.json`; these contributions are no longer accepted.
 - Direct server authors to publish to the official MCP Registry instead.
-- Treat the existing goose directory as legacy data while registry-backed discovery and installation are implemented.
+- Treat the existing orion directory as legacy data while registry-backed discovery and installation are implemented.
 - Changes that maintain, migrate, or remove existing directory entries are allowed when they support the migration and are within an approved issue's scope.
 
-See [Discussion #10830](https://github.com/aaif-goose/goose/discussions/10830) for the decision and migration direction.
+See [Discussion #10830](https://github.com/aaif-orion/orion/discussions/10830) for the decision and migration direction.
 
 ## GitHub Communication
 
@@ -53,10 +53,10 @@ just release-binary           # release binary
 
 ### Test
 ```bash
-export GOOSE_DISABLE_KEYRING=1  # avoid system keyring prompts
+export ORION_DISABLE_KEYRING=1  # avoid system keyring prompts
 cargo test                   # all tests
-cargo test -p goose          # specific crate
-cargo test --package goose --test mcp_integration_test
+cargo test -p orion          # specific crate
+cargo test --package orion --test mcp_integration_test
 just record-mcp-tests        # record MCP
 ```
 
@@ -80,7 +80,7 @@ ui/desktop/   # Electron app
 ui/text/      # deprecated ACP TUI (see ui/text/README.md)
 ```
 
-Some workspace crates, including those that make up oi-kit, are published to crates.io and expose public APIs. The authoritative list of oi-kit crates is the `release = true`, `version_group = "oi-kit"` package set in `release-plz.toml`, which drives oi-kit release; run `python3 crates/oi-kit-bindings/scripts/oi-kit-release.py crates` to print it. Other crates, such as `goose` and `goose-cli`, do not provide stable public APIs; their `pub` items are internal implementation details and may change without notice.
+Some workspace crates, including those that make up oi-kit, are published to crates.io and expose public APIs. The authoritative list of oi-kit crates is the `release = true`, `version_group = "oi-kit"` package set in `release-plz.toml`, which drives oi-kit release; run `python3 crates/oi-kit-bindings/scripts/oi-kit-release.py crates` to print it. Other crates, such as `orion` and `orion-cli`, do not provide stable public APIs; their `pub` items are internal implementation details and may change without notice.
 
 ## Development Loop
 ```bash
@@ -92,16 +92,16 @@ Some workspace crates, including those that make up oi-kit, are published to cra
 ### Run these only if the user has asked you to build/test your changes:
 ```
 # 1. cargo build
-# 2. GOOSE_DISABLE_KEYRING=1 cargo test -p <crate>
+# 2. ORION_DISABLE_KEYRING=1 cargo test -p <crate>
 # 3. cargo clippy --all-targets -- -D warnings
 ```
 
 ## Rules
 
-- Test: Prefer tests/ folder, e.g. crates/goose/tests/
+- Test: Prefer tests/ folder, e.g. crates/orion/tests/
 - Error: Use anyhow::Result
 - Provider: Implement Provider trait see providers/base.rs
-- MCP: Extensions in crates/goose-mcp/
+- MCP: Extensions in crates/orion-mcp/
 - UI Desktop: Use ACP SDK types or local `src/types/*` types. Do not import generated OpenAPI types/client code from `ui/desktop/src/api`
 
 ## Code Quality
@@ -126,7 +126,7 @@ Some workspace crates, including those that make up oi-kit, are published to cra
 - Never: Overwrite a live binary in place (e.g. `cp`/`fs.copyFileSync` onto an existing executable) - unlink or atomic-rename the destination first, otherwise macOS SIGKILLs running processes with "Code Signature Invalid"
 
 ## Entry Points
-- CLI: crates/goose-cli/src/main.rs
+- CLI: crates/orion-cli/src/main.rs
 - UI: ui/desktop/src/main.ts
-- Agent: crates/goose/src/agents/services.rs (`reply`)
-- Agent loop: crates/goose/src/agents/state_machine_builder.rs (the ordered operations), run by crates/goose/src/agents/state_machine/
+- Agent: crates/orion/src/agents/services.rs (`reply`)
+- Agent loop: crates/orion/src/agents/state_machine_builder.rs (the ordered operations), run by crates/orion/src/agents/state_machine/

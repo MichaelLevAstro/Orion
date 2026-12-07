@@ -1,8 +1,8 @@
 # Contribution Guide
 
-goose is open source, and code is not the only way to contribute. Reporting a problem, reproducing it, sharing domain knowledge, shaping the design, implementing the solution, and verifying the result are all valuable work.
+orion is open source, and code is not the only way to contribute. Reporting a problem, reproducing it, sharing domain knowledge, shaping the design, implementing the solution, and verifying the result are all valuable work.
 
-We organize this work on the public [Goose Issues board](https://github.com/orgs/aaif-goose/projects/1). The issue is the main record of a contribution, from the first report through design, implementation, and verification.
+We organize this work on the public [Orion Issues board](https://github.com/orgs/aaif-orion/projects/1). The issue is the main record of a contribution, from the first report through design, implementation, and verification.
 
 > [!TIP]
 > Beyond code, check out [other ways to contribute](#other-ways-to-contribute)
@@ -11,7 +11,7 @@ We organize this work on the public [Goose Issues board](https://github.com/orgs
 
 ## Issue Workflow
 
-Every open issue is tracked on the [Goose Issues board](https://github.com/orgs/aaif-goose/projects/1):
+Every open issue is tracked on the [Orion Issues board](https://github.com/orgs/aaif-orion/projects/1):
 
 - **Inbox**: The issue is waiting for triage.
 - **Needs info**: More information is needed before the issue can progress.
@@ -29,7 +29,7 @@ Discord and GitHub Discussions remain useful for informal conversation, but deci
 
 ## How to Contribute
 
-If you find a bug or want a new feature, [open an issue](https://github.com/aaif-goose/goose/issues/new/choose). A good issue explains the problem, who it affects, and why it matters. For bugs, include clear reproduction steps and a diagnostics report when possible.
+If you find a bug or want a new feature, [open an issue](https://github.com/aaif-orion/orion/issues/new/choose). A good issue explains the problem, who it affects, and why it matters. For bugs, include clear reproduction steps and a diagnostics report when possible.
 Please write the issue yourself. Your agent can do the research and help you explore, but you should understand the issue. You can
 suggest a solution direction, but refrain from a detailed solution especially code.
 
@@ -39,15 +39,15 @@ Substantial contributors at any stage may be recognized as co-authors. The unit 
 
 ## LLM Provider Integrations
 
-If you run an LLM service that uses an OpenAI, Anthropic, or Ollama compatible API, the best way to support goose users is usually to publish a goose custom-provider JSON file with your own documentation. Users can download that file into their local `custom_providers` directory and select the provider without waiting for a goose release.
+If you run an LLM service that uses an OpenAI, Anthropic, or Ollama compatible API, the best way to support orion users is usually to publish an orion custom-provider JSON file with your own documentation. Users can download that file into their local `custom_providers` directory and select the provider without waiting for an orion release.
 
 See [Custom Provider configuration](documentation/docs/getting-started/providers.md#configure-custom-provider) for the JSON format and installation location. Include clear setup instructions for credentials, supported models, streaming support, and any custom headers your service requires. Do not include real API keys, tokens, tenant secrets, or other credentials in the JSON file.
 
-Issues opened for custom LLM providers will only occasionally be accepted by exception. The best way to support goose users is to provide a documented provider config that users can install themselves.
+Issues opened for custom LLM providers will only occasionally be accepted by exception. The best way to support orion users is to provide a documented provider config that users can install themselves.
 
 ## From Issue to Pull Request
 
-Do not begin implementation or open a pull request until the issue has reached **Ready** on the Goose Issues board.
+Do not begin implementation or open a pull request until the issue has reached **Ready** on the Orion Issues board.
 
 Every external pull request must:
 
@@ -77,7 +77,7 @@ are responsible for the final code. Before submitting a PR for review, make sure
 We'll close any vibe coded submissions that obviously skip this step.
 
 You can use whatever agent and whatever methodology you like as long as you stick to that principle. We hope
-you like goose of course and use that. One thing to watch out for is LLM eagerness. They like to please and
+you like orion of course and use that. One thing to watch out for is LLM eagerness. They like to please and
 are in a hurry. 
 
    * **Think first**. Agents tend to jump straight to code writing. Explain the architecture you want first to 
@@ -96,7 +96,7 @@ are in a hurry.
    
 ## Prerequisites
 
-goose includes Rust binaries alongside an electron app for the GUI.
+orion includes Rust binaries alongside an electron app for the GUI.
 
 We use [Hermit][hermit] to manage development dependencies (Rust, Node, pnpm, just, etc.).
 Activate Hermit when entering the project:
@@ -124,34 +124,34 @@ sudo apt install libxcb1-dev      # libxcb1-dev is the development package for t
 
 ### Rust
 
-First let's compile goose and try it out
-Since goose requires Hermit for managing dependencies, let's activate hermit.
+First let's compile orion and try it out
+Since orion requires Hermit for managing dependencies, let's activate hermit.
 
 ```
-cd goose
+cd orion
 source ./bin/activate-hermit
 cargo build
 ```
 
-When that completes, debug builds of the binaries are available, including the goose CLI:
+When that completes, debug builds of the binaries are available, including the orion CLI:
 
 ```
-./target/debug/goose --help
+./target/debug/orion --help
 ```
 
 For first-time setup, run the configure command:
 
 ```
-./target/debug/goose configure
+./target/debug/orion configure
 ```
 
 Once a connection to an LLM provider is working, start a session:
 
 ```
-./target/debug/goose session
+./target/debug/orion session
 ```
 
-These same commands can be recompiled and immediately run using `cargo run -p goose-cli` for iteration.
+These same commands can be recompiled and immediately run using `cargo run -p orion-cli` for iteration.
 When making changes to the Rust code, test them on the CLI or run checks, tests, and the linter:
 
 ```
@@ -170,7 +170,7 @@ just run-ui
 ```
 
 This command builds a release build of Rust (equivalent to `cargo build -r`) and starts the Electron process.
-The app opens a window and displays first-time setup. After completing setup, goose is ready for use.
+The app opens a window and displays first-time setup. After completing setup, orion is ready for use.
 
 Make GUI changes in `ui/desktop`.
 
@@ -190,13 +190,13 @@ See #8757.
 To debug the external ACP backend, run it from an IDE. The configuration will depend on the IDE. The command to run is:
 
 ```
-export GOOSE_SERVER__SECRET_KEY=test
-cargo run --package goose-cli --bin goose -- serve --platform desktop --enable-scheduler --host 127.0.0.1 --port 3000
+export ORION_SERVER__SECRET_KEY=test
+cargo run --package orion-cli --bin orion -- serve --platform desktop --enable-scheduler --host 127.0.0.1 --port 3000
 ```
 
 The `debug-ui` recipe connects to `http://127.0.0.1:3000` by default. If the
-backend uses another port, set `GOOSE_PORT` when starting the UI, or set
-`GOOSE_EXTERNAL_BACKEND_URL` to the backend's HTTP base URL.
+backend uses another port, set `ORION_PORT` when starting the UI, or set
+`ORION_EXTERNAL_BACKEND_URL` to the backend's HTTP base URL.
 
 Once the backend is running, start a UI and connect it to the backend by running:
 
@@ -211,19 +211,19 @@ and stepping through the backend code while interacting with the UI.
 
 To fork the repository:
 
-1. Go to https://github.com/aaif-goose/goose and click “Fork” (top-right corner).
-2. This creates https://github.com/<your-username>/goose under your GitHub account.
+1. Go to https://github.com/aaif-orion/orion and click “Fork” (top-right corner).
+2. This creates https://github.com/<your-username>/orion under your GitHub account.
 3. Clone your fork (not the main repo):
 
 ```
-git clone https://github.com/<your-username>/goose.git
-cd goose
+git clone https://github.com/<your-username>/orion.git
+cd orion
 ```
 
 4. Add the main repository as upstream:
 
 ```
-git remote add upstream https://github.com/aaif-goose/goose.git
+git remote add upstream https://github.com/aaif-orion/orion.git
 ```
 
 5. Create a branch in your fork for your changes:
@@ -248,7 +248,7 @@ git merge upstream/main
 git push origin my-feature-branch
 ```
 
-8. Open a Pull Request from your branch on your fork to aaif-goose/goose’s main branch.
+8. Open a Pull Request from your branch on your fork to aaif-orion/orion’s main branch.
 
 ## Keeping Your Fork Up-to-Date
 
@@ -260,7 +260,7 @@ repository. This helps avoid conflicts and allows us to merge your pull requests
 1. **Add the Main Repository as a Remote** (Skip if you have already set this up):
 
    ```bash
-   git remote add upstream https://github.com/aaif-goose/goose.git
+   git remote add upstream https://github.com/aaif-orion/orion.git
    ```
 
 2. **Fetch the Latest Changes from the Main Repository**:
@@ -307,7 +307,7 @@ your configuration.
 > At the moment, we are still updating some of the CLI configuration to make sure this is
 > respected.
 
-You can change the provider goose points to via the `GOOSE_PROVIDER` env var. If you already
+You can change the provider orion points to via the `ORION_PROVIDER` env var. If you already
 have a credential for that provider in your keychain from previously setting up, it should
 reuse it. For things like automations or to test without doing official setup, you can also
 set the relevant env vars for that provider. For example `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`,
@@ -315,23 +315,23 @@ or `DATABRICKS_HOST`. Refer to the provider details for more info on required ke
 
 ### Isolating Test Environments
 
-When testing changes or running multiple goose configurations, use `GOOSE_PATH_ROOT` to isolate your data:
+When testing changes or running multiple orion configurations, use `ORION_PATH_ROOT` to isolate your data:
 
 ```bash
 # Test with a clean environment
-export GOOSE_PATH_ROOT="/tmp/goose-test"
-./target/debug/goose session
+export ORION_PATH_ROOT="/tmp/orion-test"
+./target/debug/orion session
 
 # Or for a single command
-GOOSE_PATH_ROOT="/tmp/goose-dev" cargo run -p goose-cli -- session
+ORION_PATH_ROOT="/tmp/orion-dev" cargo run -p orion-cli -- session
 ```
 
-This creates isolated `config/`, `data/`, and `state/` directories under the specified path, preventing your test sessions from affecting your main goose installation. See the [environment variables guide](./documentation/docs/guides/environment-variables.md#development--testing) for more details.
+This creates isolated `config/`, `data/`, and `state/` directories under the specified path, preventing your test sessions from affecting your main orion installation. See the [environment variables guide](./documentation/docs/guides/environment-variables.md#development--testing) for more details.
 
-## Enable traces in goose with [locally hosted Langfuse](https://langfuse.com/docs/deployment/self-host)
+## Enable traces in orion with [locally hosted Langfuse](https://langfuse.com/docs/deployment/self-host)
 
 - [Start a local Langfuse using the docs](https://langfuse.com/self-hosting/docker-compose). Create an organization and project and create API credentials.
-- Set the environment variables so that goose can connect to the langfuse server:
+- Set the environment variables so that orion can connect to the langfuse server:
 
 ```
 export LANGFUSE_INIT_PROJECT_PUBLIC_KEY=publickey-local
@@ -344,20 +344,20 @@ Then you can view your traces at http://localhost:3000
 
 This project follows the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification for PR titles. Conventional Commits make it easier to understand the history of a project and facilitate automation around versioning and changelog generation.
 
-[issues]: https://github.com/aaif-goose/goose/issues
+[issues]: https://github.com/aaif-orion/orion/issues
 [hermit]: https://cashapp.github.io/hermit/
 [just]: https://github.com/casey/just?tab=readme-ov-file#installation
 
 ## Other Ways to Contribute
 
-There are numerous ways to be an open source contributor and contribute to goose. We're here to help you on your way! Here are some suggestions to get started. If you have any questions or need help, feel free to reach out to us on [Discord](https://discord.gg/n8R5VaWDAn).
+There are numerous ways to be an open source contributor and contribute to orion. We're here to help you on your way! Here are some suggestions to get started. If you have any questions or need help, feel free to reach out to us on [Discord](https://discord.gg/n8R5VaWDAn).
 
-- **Stars on GitHub:** If you resonate with our project and find it valuable, consider starring our goose on GitHub! 🌟
+- **Stars on GitHub:** If you resonate with our project and find it valuable, consider starring our orion on GitHub! 🌟
 - **Ask Questions:** Your questions not only help us improve but also benefit the community. If you have a question, don't hesitate to ask it on [Discord](https://discord.gg/n8R5VaWDAn).
-- **Give Feedback:** Have a feature you want to see or encounter an issue with goose, [click here to open an issue](https://github.com/aaif-goose/goose/issues/new/choose), [start a discussion](https://github.com/aaif-goose/goose/discussions) or tell us on Discord.
-- **Participate in Community Events:** We host a variety of community events and livestreams on Discord every month, ranging from workshops to brainstorming sessions. You can subscribe to our [events calendar](https://calget.com/c/t7jszrie) or follow us on [social media](https://linktr.ee/goose_oss) to stay in touch.
+- **Give Feedback:** Have a feature you want to see or encounter an issue with orion, [click here to open an issue](https://github.com/aaif-orion/orion/issues/new/choose), [start a discussion](https://github.com/aaif-orion/orion/discussions) or tell us on Discord.
+- **Participate in Community Events:** We host a variety of community events and livestreams on Discord every month, ranging from workshops to brainstorming sessions. You can subscribe to our [events calendar](https://calget.com/c/t7jszrie) or follow us on [social media](https://linktr.ee/orion_oss) to stay in touch.
 - **Improve Documentation:** Good documentation is key to the success of any project. You can help improve the quality of our existing docs or add new pages.
 - **Help Other Members:** See another community member stuck? Or a contributor blocked by a question you know the answer to? Reply to community threads or do a code review for others to help.
 - **Showcase Your Work:** Working on a project or written a blog post recently? Share it with the community in our [#share-your-work](https://discord.com/channels/1287729918100246654/1287729920797179958) channel.
 - **Give Shoutouts:** Is there a project you love or a community/staff who's been especially helpful? Feel free to give them a shoutout in our [#general](https://discord.com/channels/1287729918100246654/1287729920797179957) channel.
-- **Spread the Word:** Help us reach more people by sharing goose's project, website, YouTube, and/or Twitter/X.
+- **Spread the Word:** Help us reach more people by sharing orion's project, website, YouTube, and/or Twitter/X.

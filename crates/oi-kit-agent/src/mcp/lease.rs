@@ -24,7 +24,7 @@ use tracing::warn;
 use super::{
     get_tool_meta_value, get_tool_owner, get_tool_resource_uri, insert_trusted_tool_update_meta,
     recover_mangled_tool_name, remove_untrusted_mcp_app_meta, ActionRequiredStream, Extension,
-    ExtensionHost, ExtensionLoadResult, ExtensionSlot, ExtensionSpec, GooseMcpAppToolAttachment,
+    ExtensionHost, ExtensionLoadResult, ExtensionSlot, ExtensionSpec, OrionMcpAppToolAttachment,
     ToolCallNotificationEmitter, ToolCallResult, TOOL_CALL_NOTIFICATION_CHANNEL_CAPACITY,
 };
 use crate::action_required_manager::ActionRequiredManager;
@@ -731,7 +731,7 @@ impl McpAppCall {
         if result.is_error == Some(true) {
             return;
         }
-        let mut attachment = GooseMcpAppToolAttachment {
+        let mut attachment = OrionMcpAppToolAttachment {
             tool_name: self.server_tool_name,
             tool_name_is_actual: true,
             extension_name: self.extension_key,

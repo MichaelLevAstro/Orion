@@ -1,4 +1,4 @@
-import type { GooseSessionNotification_unstable } from '@aaif/goose-acp-client';
+import type { OrionSessionNotification_unstable } from '@aaif/orion-acp-client';
 import type {
   RequestPermissionRequest,
   SessionNotification,
@@ -40,9 +40,9 @@ function acpUpdate(update: SessionNotification['update']): SessionNotification {
   };
 }
 
-function gooseUpdate(
-  update: GooseSessionNotification_unstable['update']
-): GooseSessionNotification_unstable {
+function orionUpdate(
+  update: OrionSessionNotification_unstable['update']
+): OrionSessionNotification_unstable {
   return {
     sessionId: SESSION_ID,
     update,
@@ -154,7 +154,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_message_chunk',
             content: { type: 'text', text: 'Hello ' },
-            _meta: { goose: { operationLogs: ['ops_auto_effort: thinking high'] } },
+            _meta: { orion: { operationLogs: ['ops_auto_effort: thinking high'] } },
           } as SessionNotification['update'])
         );
 
@@ -191,7 +191,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_message_chunk',
             content: { type: 'text', text: 'Partial response' },
-            _meta: { goose: { messageId: 'msg-1' } },
+            _meta: { orion: { messageId: 'msg-1' } },
           } as SessionNotification['update'])
         );
 
@@ -201,7 +201,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'agent_message_chunk',
               content: { type: 'text', text: OUTPUT_TOKEN_LIMIT_FALLBACK_TEXT },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'msg-1',
                   outputTokenLimitReached: true,
                   fallbackContent: true,
@@ -240,7 +240,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'user_message_chunk',
               content: { type: 'text', text: 'hel' },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'steer-1',
                   steer: true,
                 },
@@ -264,7 +264,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'user_message_chunk',
               content: { type: 'text', text: 'lo' },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'steer-1',
                   steer: true,
                 },
@@ -282,7 +282,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'user_message_chunk',
               content: { type: 'image', data: 'base64-image', mimeType: 'image/png' },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'steer-1',
                   steer: true,
                 },
@@ -315,7 +315,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'user_message_chunk',
               content: { type: 'text', text: 'ha' },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'steer-1',
                   steer: true,
                 },
@@ -333,7 +333,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'user_message_chunk',
               content: { type: 'text', text: 'ha' },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'steer-1',
                   steer: true,
                 },
@@ -363,7 +363,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_thought_chunk',
             content: { type: 'text', text: 'Thinking ' },
-            _meta: { goose: { operationLogs: ['ops_auto_effort: thinking high'] } },
+            _meta: { orion: { operationLogs: ['ops_auto_effort: thinking high'] } },
           } as SessionNotification['update'])
         );
 
@@ -390,7 +390,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'agent_thought_chunk',
               content: { type: 'text', text: 'Truncated thinking' },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'thought-1',
                   outputTokenLimitReached: true,
                 },
@@ -410,7 +410,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_thought_chunk',
             content: { type: 'text', text: 'Truncated ' },
-            _meta: { goose: { messageId: 'thought-1' } },
+            _meta: { orion: { messageId: 'thought-1' } },
           } as SessionNotification['update'])
         );
 
@@ -420,7 +420,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'agent_thought_chunk',
               content: { type: 'text', text: 'thinking' },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'thought-1',
                   outputTokenLimitReached: true,
                 },
@@ -444,7 +444,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_thought_chunk',
             content: { type: 'text', text: 'Reasoning until the budget runs out' },
-            _meta: { goose: { messageId: 'msg-1' } },
+            _meta: { orion: { messageId: 'msg-1' } },
           } as SessionNotification['update'])
         );
         const messages = expectOnlyMessagesChange(
@@ -452,7 +452,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             acpUpdate({
               sessionUpdate: 'agent_message_chunk',
               content: { type: 'text', text: REASONING_OUTPUT_TOKEN_LIMIT_TEXT },
-              _meta: { goose: { messageId: 'msg-1', ...REASONING_LIMIT_META } },
+              _meta: { orion: { messageId: 'msg-1', ...REASONING_LIMIT_META } },
             } as SessionNotification['update'])
           )
         );
@@ -473,7 +473,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_thought_chunk',
             content: { type: 'text', text: 'Reasoning until the budget runs out' },
-            _meta: { goose: { messageId: 'msg-thinking' } },
+            _meta: { orion: { messageId: 'msg-thinking' } },
           } as SessionNotification['update'])
         );
         const messages = expectOnlyMessagesChange(
@@ -481,7 +481,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             acpUpdate({
               sessionUpdate: 'agent_message_chunk',
               content: { type: 'text', text: REASONING_OUTPUT_TOKEN_LIMIT_TEXT },
-              _meta: { goose: { messageId: 'msg-marker', ...REASONING_LIMIT_META } },
+              _meta: { orion: { messageId: 'msg-marker', ...REASONING_LIMIT_META } },
             } as SessionNotification['update'])
           )
         );
@@ -499,7 +499,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             acpUpdate({
               sessionUpdate: 'agent_thought_chunk',
               content: { type: 'text', text: 'Reasoning until the budget runs out' },
-              _meta: { goose: { messageId: 'msg-1', ...REASONING_LIMIT_META } },
+              _meta: { orion: { messageId: 'msg-1', ...REASONING_LIMIT_META } },
             } as SessionNotification['update'])
           )
         );
@@ -515,7 +515,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_thought_chunk',
             content: { type: 'text', text: 'Reasoning first' },
-            _meta: { goose: { messageId: 'msg-1' } },
+            _meta: { orion: { messageId: 'msg-1' } },
           } as SessionNotification['update'])
         );
         const messages = expectOnlyMessagesChange(
@@ -523,7 +523,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             acpUpdate({
               sessionUpdate: 'agent_message_chunk',
               content: { type: 'text', text: 'Partial answer' },
-              _meta: { goose: { messageId: 'msg-1', outputTokenLimitReached: true } },
+              _meta: { orion: { messageId: 'msg-1', outputTokenLimitReached: true } },
             } as SessionNotification['update'])
           )
         );
@@ -540,7 +540,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_message_chunk',
             content: { type: 'text', text: 'Partial answer' },
-            _meta: { goose: { messageId: 'msg-answer' } },
+            _meta: { orion: { messageId: 'msg-answer' } },
           } as SessionNotification['update'])
         );
         const messages = expectOnlyMessagesChange(
@@ -549,7 +549,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               sessionUpdate: 'agent_message_chunk',
               content: { type: 'text', text: PARTIAL_OUTPUT_TOKEN_LIMIT_TEXT },
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'msg-marker',
                   outputTokenLimitReached: true,
                   fallbackContent: true,
@@ -577,14 +577,14 @@ describe('createAcpSessionNotificationAdapter', () => {
           acpUpdate({
             sessionUpdate: 'agent_thought_chunk',
             content: { type: 'text', text: 'Thinking' },
-            _meta: { goose: { messageId: 'msg-1', inference } },
+            _meta: { orion: { messageId: 'msg-1', inference } },
           } as SessionNotification['update'])
         );
         adapter.apply(
           acpUpdate({
             sessionUpdate: 'agent_message_chunk',
             content: { type: 'text', text: 'Answer' },
-            _meta: { goose: { messageId: 'msg-1', inference } },
+            _meta: { orion: { messageId: 'msg-1', inference } },
           } as SessionNotification['update'])
         );
         const messages = expectOnlyMessagesChange(
@@ -592,7 +592,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             acpUpdate({
               ...DEFAULT_TOOL_CALL,
               _meta: {
-                goose: {
+                orion: {
                   messageId: 'msg-2',
                   inference: {
                     provider: 'openai',
@@ -624,7 +624,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             sessionUpdate: 'user_message_chunk',
             content: { type: 'text', text: 'Hi' },
             _meta: {
-              goose: {
+              orion: {
                 messageId: 'user-1',
                 inference: { provider: 'openai', requestedModel: 'gpt-4o' },
               },
@@ -636,7 +636,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             acpUpdate({
               sessionUpdate: 'agent_message_chunk',
               content: { type: 'text', text: 'Hello' },
-              _meta: { goose: { messageId: 'msg-1', inference: { provider: 'openai' } } },
+              _meta: { orion: { messageId: 'msg-1', inference: { provider: 'openai' } } },
             } as SessionNotification['update'])
           )
         );
@@ -656,7 +656,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             acpUpdate({
               ...DEFAULT_TOOL_CALL_UPDATE,
               status: 'completed',
-              _meta: { goose: { subagentSessionId: 'child-session' } },
+              _meta: { orion: { subagentSessionId: 'child-session' } },
             })
           )
         );
@@ -680,7 +680,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             rawInput: { path: 'README.md' },
             locations: [{ path: 'README.md', line: 1 }],
             _meta: {
-              goose: {
+              orion: {
                 operationLogs: ['ops_auto_effort: thinking high'],
                 toolCall: {
                   extensionName: 'developer',
@@ -727,7 +727,7 @@ describe('createAcpSessionNotificationAdapter', () => {
               },
             ],
             _meta: {
-              goose: {
+              orion: {
                 subagentSessionId: 'child-session',
                 mcpApp: {
                   resourceUri: 'ui://app/resource',
@@ -1119,13 +1119,13 @@ describe('createAcpSessionNotificationAdapter', () => {
     });
   });
 
-  describe('applyGoose', () => {
+  describe('applyOrion', () => {
     it('maps usage updates into token state', () => {
       const adapter = createAcpSessionNotificationAdapter();
 
       expect(
-        adapter.applyGoose(
-          gooseUpdate({
+        adapter.applyOrion(
+          orionUpdate({
             sessionUpdate: 'usage_update',
             used: 42,
             contextLimit: 200,
@@ -1152,8 +1152,8 @@ describe('createAcpSessionNotificationAdapter', () => {
     it('maps status messages and keeps later id-less chunks separate', () => {
       const adapter = createAcpSessionNotificationAdapter();
 
-      const noticeStateChanges = adapter.applyGoose(
-        gooseUpdate({
+      const noticeStateChanges = adapter.applyOrion(
+        orionUpdate({
           sessionUpdate: 'status_message',
           status: { type: 'notice', message: 'Checking files' },
         })
@@ -1174,8 +1174,8 @@ describe('createAcpSessionNotificationAdapter', () => {
       expect(messages).toHaveLength(2);
       expect(firstContent(messages[1])).toMatchObject({ type: 'text', text: 'Result' });
 
-      const progressStateChanges = adapter.applyGoose(
-        gooseUpdate({
+      const progressStateChanges = adapter.applyOrion(
+        orionUpdate({
           sessionUpdate: 'status_message',
           status: { type: 'progress', message: 'Still working' },
         })
@@ -1202,7 +1202,7 @@ describe('createAcpSessionNotificationAdapter', () => {
             },
           ],
           _meta: {
-            goose: {
+            orion: {
               toolCall: {
                 toolName: 'edit_file',
               },
@@ -1277,7 +1277,7 @@ describe('createAcpSessionNotificationAdapter', () => {
         acpUpdate({
           sessionUpdate: 'session_info_update',
           _meta: {
-            goose: {
+            orion: {
               queuedSteer: { messageId: 'steer-msg-1', runId: 'run-1' },
             },
           },
@@ -1294,7 +1294,7 @@ describe('createAcpSessionNotificationAdapter', () => {
           sessionUpdate: 'session_info_update',
           title: 'New Title',
           _meta: {
-            goose: {
+            orion: {
               queuedSteer: { messageId: 'steer-msg-2', runId: 'run-2' },
             },
           },

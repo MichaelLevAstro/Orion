@@ -6,12 +6,12 @@ use std::sync::Arc;
 
 use anyhow::{anyhow, Result};
 use async_trait::async_trait;
-use goose_acp_types::custom_requests::{SourceEntry, SourceType};
 use oi_kit_agent::operation::{ConversationEffect, Emitter, Operation, OperationResult};
 use oi_kit_agent::skills::{SkillOperation, SkillSource, LOAD_SKILL_TOOL_NAME};
 use oi_kit_agent::slash_command::SlashCommandOperation;
 use oi_kit_provider_types::conversation::message::{Message, MessageContent};
 use oi_kit_provider_types::conversation::Conversation;
+use orion_acp_types::custom_requests::{SourceEntry, SourceType};
 use rmcp::model::CallToolRequestParams;
 use serde_json::json;
 use tokio::sync::mpsc;

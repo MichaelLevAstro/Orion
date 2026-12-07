@@ -11,7 +11,7 @@ import { OnboardingProviderSetup } from '@site/src/components/OnboardingProvider
 
 # Supported LLM Providers
 
-goose is compatible with a wide range of LLM providers, allowing you to choose and integrate your preferred model.
+orion is compatible with a wide range of LLM providers, allowing you to choose and integrate your preferred model.
 
 :::tip Model Selection
 <ModelSelectionTip/>
@@ -23,7 +23,7 @@ goose is compatible with a wide range of LLM providers, allowing you to choose a
 | Provider                                                                    | Description                                                                                                                                                                                                               | Parameters                                                                                                                                                                          |
 |-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [AI/ML API](https://aimlapi.com/)                                           | One API key for 300+ chat, image, video, audio, and embedding models from many providers, OpenAI-compatible. | `AIMLAPI_API_KEY` |
-| [Amazon Bedrock](https://aws.amazon.com/bedrock/)                           | Offers a variety of foundation models, including Claude, Jurassic-2, and others. **AWS environment variables must be set in advance, not configured through `goose configure`**                                           | Credential auth: `AWS_PROFILE`, or `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`<br /><br />Bearer token auth: `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION`, `AWS_DEFAULT_REGION`, or `AWS_PROFILE` |
+| [Amazon Bedrock](https://aws.amazon.com/bedrock/)                           | Offers a variety of foundation models, including Claude, Jurassic-2, and others. **AWS environment variables must be set in advance, not configured through `orion configure`**                                           | Credential auth: `AWS_PROFILE`, or `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`<br /><br />Bearer token auth: `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION`, `AWS_DEFAULT_REGION`, or `AWS_PROFILE` |
 | [Amazon SageMaker TGI](https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html) | Run Text Generation Inference models through Amazon SageMaker endpoints. **AWS credentials must be configured in advance.** | `SAGEMAKER_ENDPOINT_NAME`, `AWS_REGION` (optional), `AWS_PROFILE` (optional)  |
 | [Anthropic](https://www.anthropic.com/)                                     | Offers Claude, an advanced AI model for natural language tasks.                                                                                                                                                           | `ANTHROPIC_API_KEY`, `ANTHROPIC_HOST` (optional)                                                                                                                                                                 |
 | [Atomic Chat](https://github.com/AtomicBot-ai/Atomic-Chat)                | Run local models with Atomic Chat's OpenAI-compatible server. **Because this provider runs locally, you must first [download a model](#local-llms).** | None required. Connects to local server at `localhost:1337` by default. |
@@ -55,12 +55,12 @@ goose is compatible with a wide range of LLM providers, allowing you to choose a
 | [Ollama](https://ollama.com/)                                               | Local model runner supporting Qwen, Llama, DeepSeek, and other open-source models. **Because this provider runs locally, you must first [download and run a model](#local-llms).**  | `OLLAMA_HOST`                                                                                                                                                                       |
 | [Ollama Cloud](https://ollama.com/)                                         | Access hosted models on ollama.com via OpenAI-compatible API. Requires an Ollama account and API key.  | `OLLAMA_CLOUD_API_KEY`                                                                                                                                                                       |
 | [Onysoft AI Gateway](https://api.onysoft.com/) | Turkish AI gateway: 780+ models from Anthropic, OpenAI, Google, xAI, DeepSeek, Qwen, GLM, Kimi and more through one OpenAI-compatible API, plus Türkiye-hosted open models (:tr) and TRY billing. | `ONYSOFT_API_KEY` |
-| [OpenAI](https://platform.openai.com/api-keys)                              | Provides gpt-4o, o1, and other advanced language models. Also supports OpenAI-compatible endpoints (e.g., self-hosted LLaMA, vLLM, KServe). **o1-mini and o1-preview are not supported because goose uses tool calling.** | `OPENAI_API_KEY`, `OPENAI_HOST` (optional), `OPENAI_ORGANIZATION` (optional), `OPENAI_PROJECT` (optional), `OPENAI_CUSTOM_HEADERS` (optional)                                       |
+| [OpenAI](https://platform.openai.com/api-keys)                              | Provides gpt-4o, o1, and other advanced language models. Also supports OpenAI-compatible endpoints (e.g., self-hosted LLaMA, vLLM, KServe). **o1-mini and o1-preview are not supported because orion uses tool calling.** | `OPENAI_API_KEY`, `OPENAI_HOST` (optional), `OPENAI_ORGANIZATION` (optional), `OPENAI_PROJECT` (optional), `OPENAI_CUSTOM_HEADERS` (optional)                                       |
 | [OpenRouter](https://openrouter.ai/)                                        | API gateway for unified access to various models with features like rate-limiting management.                                                                                                                             | `OPENROUTER_API_KEY`, `OPENROUTER_HOST` (optional), `OPENROUTER_PARAMETERS` (optional)                                                                                              |
 | [Perplexity](https://www.perplexity.ai/)                                    | Chat models with built-in real-time web search grounding. OpenAI-compatible chat completions API at `https://api.perplexity.ai`.                                                                                          | `PERPLEXITY_API_KEY`                                                                                                                                                                |
 | [OVHcloud AI](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/)       | Provides access to open-source models including Qwen, Llama, Mistral, and DeepSeek through AI Endpoints service.                                                       | `OVHCLOUD_API_KEY`                                                                                                                                                                  |
-| [Ramalama](https://ramalama.ai/)                                            | Local model using native [OCI](https://opencontainers.org/) container runtimes, [CNCF](https://www.cncf.io/) tools, and supporting models as OCI artifacts. Ramalama API is a compatible alternative to Ollama and can be used with the goose Ollama provider. Supports Qwen, Llama, DeepSeek, and other open-source models. **Because this provider runs locally, you must first [download and run a model](#local-llms).**  | `OLLAMA_HOST`                                                                                                                                                                       |
-| [Routstr](https://routstr.com/)                                             | OpenAI-compatible aggregator that fronts dozens of upstream providers (Anthropic, OpenAI, Google, DeepSeek, Llama, …) behind a single API. Authenticate with an `sk-...` bearer issued by your Routstr instance — payment is handled outside goose.                                                                                                                                                                       | `ROUTSTR_API_KEY`, `ROUTSTR_HOST` (optional, default `https://api.routstr.com`)                                                                                                     |
+| [Ramalama](https://ramalama.ai/)                                            | Local model using native [OCI](https://opencontainers.org/) container runtimes, [CNCF](https://www.cncf.io/) tools, and supporting models as OCI artifacts. Ramalama API is a compatible alternative to Ollama and can be used with the orion Ollama provider. Supports Qwen, Llama, DeepSeek, and other open-source models. **Because this provider runs locally, you must first [download and run a model](#local-llms).**  | `OLLAMA_HOST`                                                                                                                                                                       |
+| [Routstr](https://routstr.com/)                                             | OpenAI-compatible aggregator that fronts dozens of upstream providers (Anthropic, OpenAI, Google, DeepSeek, Llama, …) behind a single API. Authenticate with an `sk-...` bearer issued by your Routstr instance — payment is handled outside orion.                                                                                                                                                                       | `ROUTSTR_API_KEY`, `ROUTSTR_HOST` (optional, default `https://api.routstr.com`)                                                                                                     |
 | [SayGM](https://saygm.com/)                                                 | TEE-backed private inference via an OpenAI-compatible API with dynamic model routing. Prices are determined at runtime per request.                                                                           | `SAYGM_API_KEY`                                                                                                   |
 | [SaladCloud AI Gateway](https://salad.com/)                                 | OpenAI-compatible access to SaladCloud-hosted open-source models, including Qwen, Gemma, and others.                                                                                                          | `SALAD_CLOUD_API_KEY`                                                                                                                                                              |
 | [Scaleway](https://www.scaleway.com/en/generative-apis/)                    | European cloud offering OpenAI-compatible access to models like Mistral, Qwen, and open-source weights. Ensures data residency and GDPR compliance.                                                                                                                                                                                                                                                                | `SCW_SECRET_KEY`      |
@@ -73,12 +73,12 @@ goose is compatible with a wide range of LLM providers, allowing you to choose a
 | [xAI](https://x.ai/)                                                        | Access to xAI's Grok models including grok-3, grok-3-mini, and grok-3-fast with 131,072 token context window.                                                                                                            | `XAI_API_KEY`, `XAI_HOST` (optional)                                                                                                                                                |
 
 :::tip Prompt Caching for Claude Models
-goose automatically enables Anthropic's [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) when using Claude models via Anthropic, Amazon Bedrock, Databricks, OpenRouter, and LiteLLM providers. This adds `cache_control` markers to requests, which can reduce costs for longer conversations by caching frequently-used context. See the [provider implementations](https://github.com/aaif-goose/goose/tree/main/crates/goose/src/providers) for technical details.
+orion automatically enables Anthropic's [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) when using Claude models via Anthropic, Amazon Bedrock, Databricks, OpenRouter, and LiteLLM providers. This adds `cache_control` markers to requests, which can reduce costs for longer conversations by caching frequently-used context. See the [provider implementations](https://github.com/aaif-orion/orion/tree/main/crates/orion/src/providers) for technical details.
 :::
 
 ### GCP Vertex AI credential refresh
 
-goose keeps using the Application Default Credentials source selected when the provider starts. File-backed credentials are reloaded from the same path after authentication failures, including 401 and 403 responses. Replacing that file after `gcloud` reauthentication is supported, including an intentional account change. If the file disappears or becomes invalid, authentication fails instead of falling back to a VM service account. Providers that start with metadata credentials continue refreshing from metadata. Restart or reconfigure the provider to select a different credential source.
+orion keeps using the Application Default Credentials source selected when the provider starts. File-backed credentials are reloaded from the same path after authentication failures, including 401 and 403 responses. Replacing that file after `gcloud` reauthentication is supported, including an intentional account change. If the file disappears or becomes invalid, authentication fails instead of falling back to a VM service account. Providers that start with metadata credentials continue refreshing from metadata. Restart or reconfigure the provider to select a different credential source.
 
 ### CLI Providers
 
@@ -88,12 +88,12 @@ goose keeps using the Application Default Credentials source selected when the p
 
 ### ACP Providers
 
-goose supports [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) agents as providers. ACP providers pass goose extensions through to the agent as MCP servers.
+orion supports [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) agents as providers. ACP providers pass orion extensions through to the agent as MCP servers.
 
 | Provider                                                                    | Description                                                                                                                                                                                                               | Requirements                                                                                                                                                                          |
 |-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Claude ACP](https://github.com/agentclientprotocol/claude-agent-acp) (`claude-acp`) | Uses Claude Code via ACP. Passes goose extensions to the agent as MCP servers. | `npm install -g @agentclientprotocol/claude-agent-acp`, active Claude Code subscription |
-| [Codex ACP](https://github.com/agentclientprotocol/codex-acp) (`codex-acp`) | Uses OpenAI Codex via ACP. Passes goose extensions to the agent as MCP servers. | `npm install -g @agentclientprotocol/codex-acp`, active ChatGPT Plus/Pro subscription or OpenAI API credits |
+| [Claude ACP](https://github.com/agentclientprotocol/claude-agent-acp) (`claude-acp`) | Uses Claude Code via ACP. Passes orion extensions to the agent as MCP servers. | `npm install -g @agentclientprotocol/claude-agent-acp`, active Claude Code subscription |
+| [Codex ACP](https://github.com/agentclientprotocol/codex-acp) (`codex-acp`) | Uses OpenAI Codex via ACP. Passes orion extensions to the agent as MCP servers. | `npm install -g @agentclientprotocol/codex-acp`, active ChatGPT Plus/Pro subscription or OpenAI API credits |
 
 :::tip ACP Providers
 See the [ACP Providers guide](/docs/guides/acp-providers) for detailed setup instructions.
@@ -101,14 +101,14 @@ See the [ACP Providers guide](/docs/guides/acp-providers) for detailed setup ins
 
 ### Z.AI Coding Plan
 
-In goose Desktop, open **Settings → Models**, choose **Z.AI Coding Plan**, and
+In orion Desktop, open **Settings → Models**, choose **Z.AI Coding Plan**, and
 enter your Coding Plan API key. The model selector discovers available models
 from your Coding Plan endpoint; use **Refresh** to update the list.
 Z.AI may list models that your subscription cannot use; access is checked when
 you send a request.
 
-In the CLI, select **Z.AI Coding Plan** in `goose configure` and supply your Coding Plan API key,
-or set `GOOSE_PROVIDER=zai_coding_plan`, `GOOSE_MODEL=glm-5.3`, and
+In the CLI, select **Z.AI Coding Plan** in `orion configure` and supply your Coding Plan API key,
+or set `ORION_PROVIDER=zai_coding_plan`, `ORION_MODEL=glm-5.3`, and
 `ZAI_CODING_PLAN_API_KEY`. GLM-5.3 and GLM-5.3-Flash are the fallback choices
 when the endpoint does not support model discovery.
 
@@ -124,13 +124,13 @@ See Z.AI's [Coding Plan model availability](https://docs.z.ai/devpack/overview),
 
 ## Configure Provider and Model
 
-To configure your chosen provider, see available options, or select a model, visit the `Models` tab in goose Desktop or run `goose configure` in the CLI.
+To configure your chosen provider, see available options, or select a model, visit the `Models` tab in orion Desktop or run `orion configure` in the CLI.
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **First-time users:**
 
-  On the welcome screen the first time you open goose, you have these options:
+  On the welcome screen the first time you open orion, you have these options:
 
   <OnboardingProviderSetup />
 
@@ -138,35 +138,35 @@ To configure your chosen provider, see available options, or select a model, vis
     <TabItem value="apikey" label="Quick Setup" default>
     1. Choose `Quick Setup with API Key`.
     2. Enter your API key from your provider (for example, OpenAI, Anthropic, or Google).
-    3. goose will automatically detect your provider and configure the connection.
+    3. orion will automatically detect your provider and configure the connection.
     4. When setup is complete, you're ready to begin your first session.
     </TabItem>
 
     <TabItem value="chatgpt" label="ChatGPT Subscription">
     1. Choose `ChatGPT Subscription`.
-    2. goose will open a browser window for you to sign in with the credentials of your active ChatGPT Plus or Pro subscription.
-    3. Authorize goose to access your ChatGPT subscription.
-    4. When you return to goose Desktop, you're ready to begin your first session.
+    2. orion will open a browser window for you to sign in with the credentials of your active ChatGPT Plus or Pro subscription.
+    3. Authorize orion to access your ChatGPT subscription.
+    4. When you return to orion Desktop, you're ready to begin your first session.
     </TabItem>
     <TabItem value="tetrate" label="Agent Router">
     We recommend new users start with Agent Router by Tetrate. Tetrate provides access to multiple AI models with built-in rate limiting and automatic failover.
 
     :::info Free Credits Offer
-    You'll receive $10 in free credits the first time you automatically authenticate with Tetrate through goose. This offer is available to both new and existing Tetrate users.
+    You'll receive $10 in free credits the first time you automatically authenticate with Tetrate through orion. This offer is available to both new and existing Tetrate users.
     :::
     1. Choose `Agent Router by Tetrate`.
-    2. goose will open a browser window for you to authenticate with Tetrate, or create a new account if you don't have one already.
-    3. When you return to goose Desktop, you're ready to begin your first session.
+    2. orion will open a browser window for you to authenticate with Tetrate, or create a new account if you don't have one already.
+    3. When you return to orion Desktop, you're ready to begin your first session.
     </TabItem>
 
     <TabItem value="openrouter" label="OpenRouter">
     1. Choose `Automatic setup with OpenRouter`.
-    2. goose will open a browser window for you to authenticate with OpenRouter, or create a new account if you don't have one already.
-    3. When you return to the goose Desktop, you're ready to begin your first session.
+    2. orion will open a browser window for you to authenticate with OpenRouter, or create a new account if you don't have one already.
+    3. When you return to the orion Desktop, you're ready to begin your first session.
     </TabItem>
 
     <TabItem value="others" label="Other Providers">
-    1. If you have a specific provider you want to use with goose, and an API key from that provider, choose `Other Providers`.
+    1. If you have a specific provider you want to use with orion, and an API key from that provider, choose `Other Providers`.
     2. Find the provider of your choice and click its `Configure` button. If you don't see your provider in the list, click `Add Custom Provider` at the bottom of the window to [configure a custom provider](#configure-custom-provider).
     3. Depending on your provider, you'll need to input your API Key, API Host, or other optional [parameters](#available-providers). Click the `Submit` button to authenticate and begin your first session.
 
@@ -203,17 +203,17 @@ To configure your chosen provider, see available options, or select a model, vis
   3. Click the `Models` tab
   4. Click `Reset Provider and Model` to clear your current settings and return to the welcome screen
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. In your terminal, run the following command:
 
        ```sh
-       goose configure
+       orion configure
        ```
 
     2. Select `Configure Providers` from the menu and press `Enter`.
 
        ```
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◆  What would you like to configure?
        // highlight-start
@@ -223,13 +223,13 @@ To configure your chosen provider, see available options, or select a model, vis
        │  ○ Add Extension
        │  ○ Toggle Extensions
        │  ○ Remove Extension
-       │  ○ goose Settings
+       │  ○ orion Settings
        └
        ```
     3. Choose a model provider and press `Enter`. Use the arrow keys (↑/↓) to move through the options, or start typing to filter the list.
 
        ```
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◇  What would you like to configure?
        │  Configure Providers
@@ -248,7 +248,7 @@ To configure your chosen provider, see available options, or select a model, vis
     4. Enter your API key (and any other configuration details) when prompted.
 
        ```
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◇  What would you like to configure?
        │  Configure Providers
@@ -294,14 +294,14 @@ To configure your chosen provider, see available options, or select a model, vis
        This change takes effect the next time you start a session.
 
   :::note
-  `goose configure` doesn't support entering custom model names. To use a model not in the provider's list, use goose Desktop or edit the `GOOSE_MODEL` variable in your [`config.yaml`](/docs/guides/config-files) directly.
+  `orion configure` doesn't support entering custom model names. To use a model not in the provider's list, use orion Desktop or edit the `ORION_MODEL` variable in your [`config.yaml`](/docs/guides/config-files) directly.
   :::
 
   :::tip
-  Set the model for an individual session using the [`run` command](/docs/guides/goose-cli-commands#run-options):
+  Set the model for an individual session using the [`run` command](/docs/guides/orion-cli-commands#run-options):
 
   ```bash
-  goose run --model claude-sonnet-4-0 -t "initial prompt"
+  orion run --model claude-sonnet-4-0 -t "initial prompt"
   ```
   :::
 
@@ -338,7 +338,7 @@ You can reach a [LiteLLM](https://docs.litellm.ai/) proxy in either of two ways�
 | `OPENAI_PROJECT` | No | Project identifier for resource management |
 | `OPENAI_CUSTOM_HEADERS` | No | Additional headers to include in the request. Can be set via environment variable, configuration file, or CLI, in the format `HEADER_A=VALUE_A,HEADER_B=VALUE_B`. |
 | `OPENAI_STORE` | No | Whether to persist the generated Responses API response for later retrieval via API. Defaults to `false`. |
-| `OPENAI_DAYBREAK` | No | Set to `true` to send OpenAI's [Daybreak](https://developers.openai.com/api/docs/guides/daybreak) access program on every request, including subagents and background requests. goose picks `access_programs.cyber` from the model using the guide's model table; models not in the table get no field. Requires an API key from a Daybreak-enabled project. Defaults to `false`. |
+| `OPENAI_DAYBREAK` | No | Set to `true` to send OpenAI's [Daybreak](https://developers.openai.com/api/docs/guides/daybreak) access program on every request, including subagents and background requests. orion picks `access_programs.cyber` from the model using the guide's model table; models not in the table get no field. Requires an API key from a Daybreak-enabled project. Defaults to `false`. |
 
 #### Example Configurations
 
@@ -373,7 +373,7 @@ You can reach a [LiteLLM](https://docs.litellm.ai/) proxy in either of two ways�
     OPENAI_HOST=https://fikraapi.co.ke
     OPENAI_API_KEY=your-fikra-api-key
     ```
-    Model ids come from `https://fikraapi.co.ke/v1/models`, for example `GOOSE_MODEL=deepseek-v4.1-flash`. Served models include DeepSeek V4.1 Flash ($0.045 per 1M input, $0.09 per 1M output, 1M context), GLM 5.3, GLM 5.3 Flash, GLM 5.2, Kimi K3 and StepFun Step 5. Pricing is per-token USD with a $1 minimum top-up (M-Pesa and cards), documented at https://fikraapi.co.ke/pricing (verified 2026-10-19).
+    Model ids come from `https://fikraapi.co.ke/v1/models`, for example `ORION_MODEL=deepseek-v4.1-flash`. Served models include DeepSeek V4.1 Flash ($0.045 per 1M input, $0.09 per 1M output, 1M context), GLM 5.3, GLM 5.3 Flash, GLM 5.2, Kimi K3 and StepFun Step 5. Pricing is per-token USD with a $1 minimum top-up (M-Pesa and cards), documented at https://fikraapi.co.ke/pricing (verified 2026-10-19).
   </TabItem>
   <TabItem value="custom-headers" label="Custom Headers">
     For OpenAI-compatible endpoints that require custom headers:
@@ -389,7 +389,7 @@ You can reach a [LiteLLM](https://docs.litellm.ai/) proxy in either of two ways�
 #### Setup Instructions
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -402,8 +402,8 @@ You can reach a [LiteLLM](https://docs.litellm.ai/) proxy in either of two ways�
        - Project (for resource management)
     7. Click `Submit`
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
-    1. Run `goose configure`
+  <TabItem value="cli" label="orion CLI">
+    1. Run `orion configure`
     2. Select `Configure Providers`
     3. Choose `OpenAI` as the provider
     4. Enter your configuration when prompted:
@@ -420,7 +420,7 @@ For enterprise deployments, you can pre-configure these values using environment
 
 ## Configure Custom Provider
 
-Create custom providers to connect to services that aren't [already supported](#available-providers) or customize how you connect to them. Custom providers appear in goose's provider list and can be selected like any other provider.
+Create custom providers to connect to services that aren't [already supported](#available-providers) or customize how you connect to them. Custom providers appear in orion's provider list and can be selected like any other provider.
 
 **Benefits:**
 - **Multiple endpoints**: Switch between different services (e.g., vLLM, corporate proxy, OpenAI)
@@ -433,7 +433,7 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
 
 **To add a custom provider:**
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -454,21 +454,21 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
     7. Click `Create Provider`
 
     :::info Custom Headers
-    Currently, custom headers can't be defined in goose Desktop. As a workaround, edit the provider configuration file after creation.
+    Currently, custom headers can't be defined in orion Desktop. As a workaround, edit the provider configuration file after creation.
     :::
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. In your terminal, run the following command:
 
        ```sh
-       goose configure
+       orion configure
        ```
 
     2. Select `Custom Providers`. Use the arrow keys (↑/↓) to move through the options.
 
        ```sh
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◆  What would you like to configure?
        │  ○ Configure Providers
@@ -478,14 +478,14 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
        │  ○ Add Extension
        │  ○ Toggle Extensions
        │  ○ Remove Extension
-       │  ○ goose Settings
+       │  ○ orion Settings
        └
        ```
 
     3. Select `Add A Custom Provider`
 
        ```sh
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◇  What would you like to configure?
        │  Custom Providers
@@ -506,9 +506,9 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
        - **Name**: A friendly name for the provider
        - **API URL**: The base URL of the API endpoint
        - **Authentication Required**: Answer "Yes" if your provider needs an API key, or "No" if authentication is not required
-         - If Yes: Choose how goose should obtain the credential:
+         - If Yes: Choose how orion should obtain the credential:
            - **Static API key**: You'll be prompted to enter your **API Key** (stored securely in the keychain, or in `secrets.yaml` if the keyring is disabled or cannot be accessed)
-           - **Command (refreshable)**: You'll be prompted for a **command** (and optional arguments) that goose runs to fetch the credential, plus a **refresh interval** in seconds. Use this for short-lived credentials issued by an IdP or key vault, so goose can refresh them automatically instead of requiring a restart when they expire. See [Command-Based Authentication](#command-based-authentication) below.
+           - **Command (refreshable)**: You'll be prompted for a **command** (and optional arguments) that orion runs to fetch the credential, plus a **refresh interval** in seconds. Use this for short-lived credentials issued by an IdP or key vault, so orion can refresh them automatically instead of requiring a restart when they expire. See [Command-Based Authentication](#command-based-authentication) below.
          - If No: The API key prompt is skipped
        - **Available Models**: Comma-separated list of available model names
        - **Streaming Support**: Whether the API supports streaming responses
@@ -522,8 +522,8 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
   <TabItem value="config" label="Config File">
 
     First create a JSON file in the `custom_providers` directory:
-    - macOS/Linux: `~/.config/goose/custom_providers/`
-    - Windows: `%APPDATA%\Block\goose\config\custom_providers\`
+    - macOS/Linux: `~/.config/orion/custom_providers/`
+    - Windows: `%APPDATA%\Block\orion\config\custom_providers\`
 
     Example `custom_corp_api.json` configuration file:
     ```json
@@ -556,11 +556,11 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
     Then use the `api_key_env` to set the key for your session. For example:
     ```bash
     export CUSTOM_CORP_API_API_KEY="your-api-key"
-    goose session start --provider custom_corp_api
+    orion session start --provider custom_corp_api
     ```
 
     :::tip Keychain Key Storage
-    If you want to store the API key in the `goose` keychain, update the provider in goose Desktop and enter the key. This provides secure, persistent storage and allows goose to connect natively to the provider.
+    If you want to store the API key in the `orion` keychain, update the provider in orion Desktop and enter the key. This provides secure, persistent storage and allows orion to connect natively to the provider.
     :::
 
   </TabItem>
@@ -580,8 +580,8 @@ Each model in a custom provider's JSON file can declare prices in USD **per toke
 }
 ```
 
-Both `input_token_cost` and `output_token_cost` must be present for goose to
-use a model's configured pricing. If either is missing, goose falls back to
+Both `input_token_cost` and `output_token_cost` must be present for orion to
+use a model's configured pricing. If either is missing, orion falls back to
 catalog pricing for the model.
 
 Cache-read and cache-write prices are independently optional. Supplied cache
@@ -592,7 +592,7 @@ a cache price. Provider-reported costs take precedence over estimates.
 
 ### Command-Based Authentication
 
-Instead of a static `api_key_env`, a custom provider can be configured to run a command to obtain its credential. This is useful for short-lived credentials issued by an IdP or key vault: goose re-runs the command to refresh the credential instead of requiring a restart when it expires.
+Instead of a static `api_key_env`, a custom provider can be configured to run a command to obtain its credential. This is useful for short-lived credentials issued by an IdP or key vault: orion re-runs the command to refresh the credential instead of requiring a restart when it expires.
 
 Add an `auth` object to the provider's JSON configuration in place of `api_key_env` (the two are mutually exclusive):
 
@@ -617,14 +617,14 @@ Add an `auth` object to the provider's JSON configuration in place of `api_key_e
 - **`args`** (optional): Arguments passed to `command`.
 - **`refresh_interval`** (optional, defaults to `3600`): How long, in seconds, a fetched credential is cached before the command is re-run. Set to `0` to disable proactive refresh entirely — the command then only reruns reactively, after the provider's API rejects a request with an auth error.
 - **`timeout_seconds`** (optional, defaults to `10`): How long to wait for the command before treating it as failed.
-- **`cwd`** (optional): Working directory for the command, and the base a relative `command` path is resolved against. Defaults to goose's current directory.
+- **`cwd`** (optional): Working directory for the command, and the base a relative `command` path is resolved against. Defaults to orion's current directory.
 
-The command's trimmed standard output is used as the credential. It must exit successfully and print a non-empty value; on failure, goose surfaces an error rather than silently reusing a stale credential. The command inherits goose's full environment, since the same user configures goose and writes the script.
+The command's trimmed standard output is used as the credential. It must exit successfully and print a non-empty value; on failure, orion surfaces an error rather than silently reusing a stale credential. The command inherits orion's full environment, since the same user configures orion and writes the script.
 
 <Tabs groupId="interface">
-  <TabItem value="cli" label="goose CLI" default>
+  <TabItem value="cli" label="orion CLI" default>
 
-    In `goose configure`, choose **Command (refreshable)** when prompted for how to obtain credentials for a custom provider (see [above](#configure-custom-provider)).
+    In `orion configure`, choose **Command (refreshable)** when prompted for how to obtain credentials for a custom provider (see [above](#configure-custom-provider)).
 
   </TabItem>
   <TabItem value="config" label="Config File">
@@ -637,7 +637,7 @@ The command's trimmed standard output is used as the credential. It must exit su
 **To update a custom provider:**
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -647,18 +647,18 @@ The command's trimmed standard output is used as the credential. It must exit su
     7. Click `Update Provider`
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
 
     1. In your terminal, run the following command:
 
        ```sh
-       goose configure
+       orion configure
        ```
 
     2. Select `Configure Providers` from the menu and press `Enter`.
 
        ```sh
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◆  What would you like to configure?
        // highlight-start
@@ -668,14 +668,14 @@ The command's trimmed standard output is used as the credential. It must exit su
        │  ○ Add Extension
        │  ○ Toggle Extensions
        │  ○ Remove Extension
-       │  ○ goose Settings
+       │  ○ orion Settings
        └
        ```
 
     3. Select the custom provider you want to update and press `Enter`. Use the arrow keys (↑/↓) to move through the options, or start typing to filter the list.
 
        ```sh
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◇  What would you like to configure?
        │  Configure Providers
@@ -700,19 +700,19 @@ The command's trimmed standard output is used as the credential. It must exit su
   <TabItem value="config" label="Config File">
 
     Open the custom provider configuration file in the `custom_providers` directory:
-    - macOS/Linux: `~/.config/goose/custom_providers/`
-    - Windows: `%APPDATA%\Block\goose\config\custom_providers\`
+    - macOS/Linux: `~/.config/orion/custom_providers/`
+    - Windows: `%APPDATA%\Block\orion\config\custom_providers\`
 
     Update the fields you want to change and save your changes.
   </TabItem>
 </Tabs>
 
-Your changes are available in your next goose session.
+Your changes are available in your next orion session.
 
 **To remove a custom provider:**
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -722,18 +722,18 @@ Your changes are available in your next goose session.
     7. Confirm that you want to permanently remove the custom provider and its stored API key (if applicable) by clicking `Confirm Delete`
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
 
     1. In your terminal, run the following command:
 
        ```sh
-       goose configure
+       orion configure
        ```
 
     2. Select `Custom Providers`. Use the arrow keys (↑/↓) to move through the options.
 
        ```sh
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◆  What would you like to configure?
        │  ○ Configure Providers
@@ -743,14 +743,14 @@ Your changes are available in your next goose session.
        │  ○ Add Extension
        │  ○ Toggle Extensions
        │  ○ Remove Extension
-       │  ○ goose Settings
+       │  ○ orion Settings
        └
        ```
 
     3. Select `Remove Custom Provider`.
 
        ```sh
-       ┌   goose-configure
+       ┌   orion-configure
        │
        ◇  What would you like to configure?
        │  Custom Providers
@@ -771,41 +771,41 @@ Your changes are available in your next goose session.
   <TabItem value="config" label="Config File">
 
     :::tip
-    If the provider's API key is stored in the keychain, use goose CLI to remove the custom provider. This also removes the stored API key.
+    If the provider's API key is stored in the keychain, use orion CLI to remove the custom provider. This also removes the stored API key.
     :::
 
     Delete the custom provider configuration file in the `custom_providers` directory:
-    - macOS/Linux: `~/.config/goose/custom_providers/`
-    - Windows: `%APPDATA%\Block\goose\config\custom_providers\`
+    - macOS/Linux: `~/.config/orion/custom_providers/`
+    - Windows: `%APPDATA%\Block\orion\config\custom_providers\`
 
   </TabItem>
 </Tabs>
 
-## Using goose for Free
+## Using orion for Free
 
-goose is a free and open source AI agent that you can start using right away, but not all supported [LLM Providers][providers] provide a free tier.
+orion is a free and open source AI agent that you can start using right away, but not all supported [LLM Providers][providers] provide a free tier.
 
 Below, we outline a couple of free options and how to get started with them.
 
 :::warning Limitations
-These free options are a great way to get started with goose and explore its capabilities. However, you may need to upgrade your LLM for better performance.
+These free options are a great way to get started with orion and explore its capabilities. However, you may need to upgrade your LLM for better performance.
 :::
 
 
 ### Groq
-Groq provides free access to open source (open weight) models with high-speed inference. To use Groq with goose, you need an API key from [Groq Console](https://console.groq.com/keys).
+Groq provides free access to open source (open weight) models with high-speed inference. To use Groq with orion, you need an API key from [Groq Console](https://console.groq.com/keys).
 
 Groq offers several open source models that support tool calling, including:
 - **openai/gpt-oss-120b** - OpenAI's flagship open-weight Mixture-of-Experts model with 120 billion total parameters, designed for agentic use
 - **openai/gpt-oss-20b** - OpenAI's compact open-weight Mixture-of-Experts model with 20 billion total parameters, optimized for cost-efficient agentic workflows
 - **qwen/qwen3.8-27b** (preview) - 27 billion parameter multimodal (text and image) model with thinking and instruct modes and long-horizon tool use
 
-For the complete list of supported Groq models, see [groq.json](https://github.com/aaif-goose/goose/blob/main/crates/oi-kit-providers/src/declarative/definitions/groq.json).
+For the complete list of supported Groq models, see [groq.json](https://github.com/aaif-orion/orion/blob/main/crates/oi-kit-providers/src/declarative/definitions/groq.json).
 
-To set up Groq with goose, follow these steps:
+To set up Groq with orion, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **To update your LLM provider and API key:**
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -817,10 +817,10 @@ To set up Groq with goose, follow these steps:
     7. Select the Groq model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. Run:
     ```sh
-    goose configure
+    orion configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `Groq` as the provider.
@@ -830,14 +830,14 @@ To set up Groq with goose, follow these steps:
 </Tabs>
 
 ### EmpirioLabs AI
-[EmpirioLabs AI](https://empiriolabs.ai/) offers specialized AI model hosting for open, proprietary, and custom stacks, with streaming chat models. To use EmpirioLabs AI with goose, you need an API key from [EmpirioLabs AI](https://platform.empiriolabs.ai/dashboard/api-keys).
+[EmpirioLabs AI](https://empiriolabs.ai/) offers specialized AI model hosting for open, proprietary, and custom stacks, with streaming chat models. To use EmpirioLabs AI with orion, you need an API key from [EmpirioLabs AI](https://platform.empiriolabs.ai/dashboard/api-keys).
 
-EmpirioLabs AI serves chat models that support tool calling. The [model catalog](https://empiriolabs.ai/models) lists the current models and their context windows, and the live list is also available at `https://api.empiriolabs.ai/v1/models`. For the EmpirioLabs AI models configured in goose, see [empiriolabs.json](https://github.com/aaif-goose/goose/blob/main/crates/oi-kit-providers/src/declarative/definitions/empiriolabs.json). For more details, see the [EmpirioLabs AI documentation](https://docs.empiriolabs.ai).
+EmpirioLabs AI serves chat models that support tool calling. The [model catalog](https://empiriolabs.ai/models) lists the current models and their context windows, and the live list is also available at `https://api.empiriolabs.ai/v1/models`. For the EmpirioLabs AI models configured in orion, see [empiriolabs.json](https://github.com/aaif-orion/orion/blob/main/crates/oi-kit-providers/src/declarative/definitions/empiriolabs.json). For more details, see the [EmpirioLabs AI documentation](https://docs.empiriolabs.ai).
 
-To set up EmpirioLabs AI with goose, follow these steps:
+To set up EmpirioLabs AI with orion, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **To update your LLM provider and API key:**
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -849,10 +849,10 @@ To set up EmpirioLabs AI with goose, follow these steps:
     7. Select the EmpirioLabs AI model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. Run:
     ```sh
-    goose configure
+    orion configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `EmpirioLabs AI` as the provider.
@@ -862,7 +862,7 @@ To set up EmpirioLabs AI with goose, follow these steps:
 </Tabs>
 
 ### FuturMix
-[FuturMix](https://futurmix.ai/) is a unified AI gateway providing access to models from Anthropic, Google, OpenAI, and DeepSeek through an OpenAI-compatible API. To use FuturMix with goose, you need an API key from [FuturMix](https://futurmix.ai/).
+[FuturMix](https://futurmix.ai/) is a unified AI gateway providing access to models from Anthropic, Google, OpenAI, and DeepSeek through an OpenAI-compatible API. To use FuturMix with orion, you need an API key from [FuturMix](https://futurmix.ai/).
 
 FuturMix offers models that support tool calling, including:
 - **claude-sonnet-4-20250514** - Anthropic Claude Sonnet 4 with 200K context
@@ -871,12 +871,12 @@ FuturMix offers models that support tool calling, including:
 - **deepseek-chat** - DeepSeek V3 with 131K context
 - **claude-haiku-4-20250514** - Anthropic Claude Haiku 4 with 200K context
 
-For the complete list of supported FuturMix models, see [futurmix.json](https://github.com/aaif-goose/goose/blob/main/crates/oi-kit-providers/src/declarative/definitions/futurmix.json).
+For the complete list of supported FuturMix models, see [futurmix.json](https://github.com/aaif-orion/orion/blob/main/crates/oi-kit-providers/src/declarative/definitions/futurmix.json).
 
-To set up FuturMix with goose, follow these steps:
+To set up FuturMix with orion, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **To update your LLM provider and API key:**
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -888,10 +888,10 @@ To set up FuturMix with goose, follow these steps:
     7. Select the FuturMix model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. Run:
     ```sh
-    goose configure
+    orion configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `FuturMix` as the provider.
@@ -901,7 +901,7 @@ To set up FuturMix with goose, follow these steps:
 </Tabs>
 
 ### Novita AI
-[Novita AI](https://novita.ai/) provides access to 90+ open-source models via an OpenAI-compatible API with competitive pricing. To use Novita AI with goose, you need an API key from [Novita AI](https://novita.ai/settings#key-management).
+[Novita AI](https://novita.ai/) provides access to 90+ open-source models via an OpenAI-compatible API with competitive pricing. To use Novita AI with orion, you need an API key from [Novita AI](https://novita.ai/settings#key-management).
 
 Novita AI offers many models that support tool calling, including:
 - **moonshotai/kimi-k2.5** - Moonshot's latest model with 262K context window
@@ -910,12 +910,12 @@ Novita AI offers many models that support tool calling, including:
 - **deepseek/deepseek-v3.2** - DeepSeek V3.2 with 164K context
 - **google/gemma-4-31b-it** - Google Gemma 4 31B with 262K context
 
-For the complete list of supported Novita AI models, see [novita.json](https://github.com/aaif-goose/goose/blob/main/crates/oi-kit-providers/src/declarative/definitions/novita.json).
+For the complete list of supported Novita AI models, see [novita.json](https://github.com/aaif-orion/orion/blob/main/crates/oi-kit-providers/src/declarative/definitions/novita.json).
 
-To set up Novita AI with goose, follow these steps:
+To set up Novita AI with orion, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **To update your LLM provider and API key:**
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -927,10 +927,10 @@ To set up Novita AI with goose, follow these steps:
     7. Select the Novita AI model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. Run:
     ```sh
-    goose configure
+    orion configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `Novita AI` as the provider.
@@ -940,19 +940,19 @@ To set up Novita AI with goose, follow these steps:
 </Tabs>
 
 ### Routstr
-[Routstr](https://routstr.com/) is an OpenAI-compatible aggregator that fronts dozens of upstream providers behind a single API. Payment is handled by the Routstr instance itself, so all goose needs is the `sk-...` bearer that instance issues you. To use Routstr with goose, pick an instance (the default is `https://api.routstr.com`) and obtain an API key from its payment flow.
+[Routstr](https://routstr.com/) is an OpenAI-compatible aggregator that fronts dozens of upstream providers behind a single API. Payment is handled by the Routstr instance itself, so all orion needs is the `sk-...` bearer that instance issues you. To use Routstr with orion, pick an instance (the default is `https://api.routstr.com`) and obtain an API key from its payment flow.
 
 Routstr aggregates models from many upstream providers, including:
 - **claude-opus-4.7** — Anthropic's Claude opus 4.7
 - **deepseek-v4-pro** — DeepSeek V4 Pro
 - **gemini-3.1-pro-preview** — gemini-3.1 Pro Preview
 
-`/v1/models` is queried at configure time, so the full catalogue your Routstr instance exposes is available in the model picker. For the static defaults shipped with goose, see [routstr.json](https://github.com/aaif-goose/goose/blob/main/crates/oi-kit-providers/src/declarative/definitions/routstr.json).
+`/v1/models` is queried at configure time, so the full catalogue your Routstr instance exposes is available in the model picker. For the static defaults shipped with orion, see [routstr.json](https://github.com/aaif-orion/orion/blob/main/crates/oi-kit-providers/src/declarative/definitions/routstr.json).
 
-To set up Routstr with goose, follow these steps:
+To set up Routstr with orion, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **To update your LLM provider and API key:**
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -964,10 +964,10 @@ To set up Routstr with goose, follow these steps:
     7. Select the Routstr model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. Run:
     ```sh
-    goose configure
+    orion configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `Routstr` as the provider.
@@ -977,7 +977,7 @@ To set up Routstr with goose, follow these steps:
 </Tabs>
 
 ### SayGM
-[SayGM](https://saygm.com/) provides TEE-backed private inference via an OpenAI-compatible API. Model routing and prices are determined at runtime per request. To use SayGM with goose, you need an API key from [SayGM](https://saygm.com/).
+[SayGM](https://saygm.com/) provides TEE-backed private inference via an OpenAI-compatible API. Model routing and prices are determined at runtime per request. To use SayGM with orion, you need an API key from [SayGM](https://saygm.com/).
 
 SayGM supports many models, including:
 - **Qwen/Qwen3-235B-A22B-Thinking-2507-TEE** — Qwen3 235B thinking model (TEE-backed)
@@ -987,10 +987,10 @@ SayGM supports many models, including:
 
 `/v1/models` is queried at configure time, so the full catalogue SayGM exposes is available in the model picker.
 
-To set up SayGM with goose, follow these steps:
+To set up SayGM with orion, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **To update your LLM provider and API key:**
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -1002,10 +1002,10 @@ To set up SayGM with goose, follow these steps:
     7. Select the SayGM model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. Run:
     ```sh
-    goose configure
+    orion configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `SayGM` as the provider.
@@ -1015,12 +1015,12 @@ To set up SayGM with goose, follow these steps:
 </Tabs>
 
 ### Google Gemini
-Google Gemini provides a free tier. To start using the Gemini API with goose, you need an API Key from [Google AI studio](https://aistudio.google.com/app/apikey).
+Google Gemini provides a free tier. To start using the Gemini API with orion, you need an API Key from [Google AI studio](https://aistudio.google.com/app/apikey).
 
-To set up Google Gemini with goose, follow these steps:
+To set up Google Gemini with orion, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
   **To update your LLM provider and API key:**
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -1031,10 +1031,10 @@ To set up Google Gemini with goose, follow these steps:
     6. Click `Configure`, enter your API key, and click `Submit`.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     1. Run:
     ```sh
-    goose configure
+    orion configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `Google Gemini` as the provider.
@@ -1042,7 +1042,7 @@ To set up Google Gemini with goose, follow these steps:
     5. Enter the Gemini model of your choice.
 
     ```
-    ┌   goose-configure
+    ┌   orion-configure
     │
     ◇ What would you like to configure?
     │ Configure Providers
@@ -1066,10 +1066,10 @@ To set up Google Gemini with goose, follow these steps:
 
 ### Local LLMs
 
-goose is a local AI agent, and by using a local LLM, you keep your data private, maintain full control over your environment, and can work entirely offline without relying on cloud access. However, please note that local LLMs require a bit more set up before you can use one of them with goose.
+orion is a local AI agent, and by using a local LLM, you keep your data private, maintain full control over your environment, and can work entirely offline without relying on cloud access. However, please note that local LLMs require a bit more set up before you can use one of them with orion.
 
 :::warning Limited Support for models without tool calling
-goose extensively uses tool calling, so models without it can only do chat completion. If using models without tool calling, all goose [extensions must be disabled](/docs/getting-started/using-extensions#enablingdisabling-extensions).
+orion extensively uses tool calling, so models without it can only do chat completion. If using models without tool calling, all orion [extensions must be disabled](/docs/getting-started/using-extensions#enablingdisabling-extensions).
 :::
 
 Here are some local providers we support:
@@ -1081,7 +1081,7 @@ Here are some local providers we support:
         1. [Download Ramalama](https://github.com/containers/ramalama?tab=readme-ov-file#install).
         2. In a terminal, run any Ollama [model supporting tool-calling](https://ollama.com/search?c=tools) or [GGUF format HuggingFace Model](https://huggingface.co/search/full-text?q=%22tools+support%22+%2B+%22gguf%22&type=model):
 
-          The `--runtime-args="--jinja"` flag is required for Ramalama to work with the goose Ollama provider.
+          The `--runtime-args="--jinja"` flag is required for Ramalama to work with the orion Ollama provider.
 
           Example:
 
@@ -1089,16 +1089,16 @@ Here are some local providers we support:
           ramalama serve --runtime-args="--jinja" ollama://qwen2.5
           ```
 
-          3. In a separate terminal window, configure with goose:
+          3. In a separate terminal window, configure with orion:
 
           ```sh
-          goose configure
+          orion configure
           ```
 
           4. Choose to `Configure Providers`
 
           ```
-          ┌   goose-configure
+          ┌   orion-configure
           │
           ◆  What would you like to configure?
           │  ● Configure Providers (Change provider or update credentials)
@@ -1107,10 +1107,10 @@ Here are some local providers we support:
           └
           ```
 
-          5. Choose `Ollama` as the model provider since Ramalama is API compatible and can use the goose Ollama provider
+          5. Choose `Ollama` as the model provider since Ramalama is API compatible and can use the orion Ollama provider
 
           ```
-          ┌   goose-configure
+          ┌   orion-configure
           │
           ◇  What would you like to configure?
           │  Configure Providers
@@ -1133,7 +1133,7 @@ Here are some local providers we support:
           :::
 
           ```
-          ┌   goose-configure
+          ┌   orion-configure
           │
           ◇  What would you like to configure?
           │  Configure Providers
@@ -1150,7 +1150,7 @@ Here are some local providers we support:
           7. Enter the model you have running
 
           ```
-          ┌   goose-configure
+          ┌   orion-configure
           │
           ◇  What would you like to configure?
           │  Configure Providers
@@ -1170,12 +1170,12 @@ Here are some local providers we support:
           ```
 
           :::tip Context Length
-          If you notice that goose is having trouble using extensions or is ignoring [.goosehints](/docs/guides/context-engineering/using-goosehints), it is likely that the model's default context length of 2048 tokens is too low. Use `ramalama serve` to set the `--ctx-size, -c` option to a [higher value](https://github.com/containers/ramalama/blob/main/docs/ramalama-serve.1.md#--ctx-size--c).
+          If you notice that orion is having trouble using extensions or is ignoring [.orionhints](/docs/guides/context-engineering/using-orionhints), it is likely that the model's default context length of 2048 tokens is too low. Use `ramalama serve` to set the `--ctx-size, -c` option to a [higher value](https://github.com/containers/ramalama/blob/main/docs/ramalama-serve.1.md#--ctx-size--c).
           :::
 
       </TabItem>
       <TabItem value="deepseek" label="DeepSeek-R1">
-        The native `DeepSeek-r1` model doesn't support tool calling, however, we have a [custom model](https://ollama.com/michaelneale/deepseek-r1-goose) you can use with goose.
+        The native `DeepSeek-r1` model doesn't support tool calling, however, we have a [custom model](https://ollama.com/michaelneale/deepseek-r1-orion) you can use with orion.
 
         :::warning
         Note that this is a 70B model size and requires a powerful device to run smoothly.
@@ -1186,19 +1186,19 @@ Here are some local providers we support:
         2. In a terminal window, run the following command to install the custom DeepSeek-r1 model:
 
         ```sh
-        ollama run michaelneale/deepseek-r1-goose
+        ollama run michaelneale/deepseek-r1-orion
         ```
 
-        3. In a separate terminal window, configure with goose:
+        3. In a separate terminal window, configure with orion:
 
         ```sh
-        goose configure
+        orion configure
         ```
 
         4. Choose to `Configure Providers`
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◆  What would you like to configure?
         │  ● Configure Providers (Change provider or update credentials)
@@ -1210,7 +1210,7 @@ Here are some local providers we support:
         5. Choose `Ollama` as the model provider
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1229,7 +1229,7 @@ Here are some local providers we support:
         6. Enter the host where your model is running
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1245,7 +1245,7 @@ Here are some local providers we support:
         7. Enter the installed model from above
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1257,7 +1257,7 @@ Here are some local providers we support:
         │  http://localhost:11434
         │
         ◇  Enter a model from that provider:
-        │  michaelneale/deepseek-r1-goose
+        │  michaelneale/deepseek-r1-orion
         │
         ◇  Welcome! You're all set to explore and utilize my capabilities. Let's get started on solving your problems together!
         │
@@ -1274,16 +1274,16 @@ Here are some local providers we support:
           ollama run qwen2.5
           ```
 
-        3. In a separate terminal window, configure with goose:
+        3. In a separate terminal window, configure with orion:
 
           ```sh
-          goose configure
+          orion configure
           ```
 
         4. Choose to `Configure Providers`
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◆  What would you like to configure?
         │  ● Configure Providers (Change provider or update credentials)
@@ -1295,7 +1295,7 @@ Here are some local providers we support:
         5. Choose `Ollama` as the model provider
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1321,7 +1321,7 @@ Here are some local providers we support:
         :::
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1338,7 +1338,7 @@ Here are some local providers we support:
         7. Enter the model you have running
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1358,7 +1358,7 @@ Here are some local providers we support:
         ```
 
         :::tip Context Length
-        If you notice that goose is having trouble using extensions or is ignoring [.goosehints](/docs/guides/context-engineering/using-goosehints), it is likely that the model's default context length of 4096 tokens is too low. Set the `OLLAMA_CONTEXT_LENGTH` environment variable to a [higher value](https://github.com/ollama/ollama/blob/main/docs/faq.mdx#how-can-i-specify-the-context-window-size).
+        If you notice that orion is having trouble using extensions or is ignoring [.orionhints](/docs/guides/context-engineering/using-orionhints), it is likely that the model's default context length of 4096 tokens is too low. Set the `OLLAMA_CONTEXT_LENGTH` environment variable to a [higher value](https://github.com/ollama/ollama/blob/main/docs/faq.mdx#how-can-i-specify-the-context-window-size).
         :::
 
       </TabItem>
@@ -1371,10 +1371,10 @@ Here are some local providers we support:
     2. Open LM Studio and download a model that supports tool calling (e.g., Qwen, Llama, or Mistral variants).
     3. Start the local server in LM Studio. The server runs on `http://localhost:1234` by default
 
-    4. Configure goose to use LM Studio:
+    4. Configure orion to use LM Studio:
 
     <Tabs groupId="interface">
-      <TabItem value="ui" label="goose Desktop" default>
+      <TabItem value="ui" label="orion Desktop" default>
         1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
         2. Click the `Settings` button on the sidebar.
         3. Click the `Models` tab.
@@ -1383,17 +1383,17 @@ Here are some local providers we support:
         6. Click `Submit` (no API key is needed).
         7. Select the model you have loaded in LM Studio.
       </TabItem>
-      <TabItem value="cli" label="goose CLI">
+      <TabItem value="cli" label="orion CLI">
         1. Run:
         ```sh
-        goose configure
+        orion configure
         ```
         2. Select `Configure Providers` from the menu.
         3. Choose `LM Studio` as the provider.
         4. Enter the model name that matches the model loaded in LM Studio.
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1410,7 +1410,7 @@ Here are some local providers we support:
     </Tabs>
 
     :::tip Model Name
-    Make sure the model name you enter in goose matches the model identifier shown in LM Studio's server panel.
+    Make sure the model name you enter in orion matches the model identifier shown in LM Studio's server panel.
     :::
   </TabItem>
   <TabItem value="lemonade" label="Lemonade">
@@ -1420,10 +1420,10 @@ Here are some local providers we support:
     2. Download a model that supports tool calling (e.g., Qwen, Llama, or Mistral variants).
     3. Start the Lemonade server. The server runs on `http://localhost:13305` by default.
 
-    4. Configure goose to use Lemonade:
+    4. Configure orion to use Lemonade:
 
     <Tabs groupId="interface">
-      <TabItem value="ui" label="goose Desktop" default>
+      <TabItem value="ui" label="orion Desktop" default>
         1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
         2. Click the `Settings` button on the sidebar.
         3. Click the `Models` tab.
@@ -1432,17 +1432,17 @@ Here are some local providers we support:
         6. Click `Submit` (no API key is needed).
         7. Select the model you have loaded in Lemonade.
       </TabItem>
-      <TabItem value="cli" label="goose CLI">
+      <TabItem value="cli" label="orion CLI">
         1. Run:
         ```sh
-        goose configure
+        orion configure
         ```
         2. Select `Configure Providers` from the menu.
         3. Choose `Lemonade` as the provider.
         4. Enter the model name that matches the model loaded in Lemonade.
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1459,7 +1459,7 @@ Here are some local providers we support:
     </Tabs>
 
     :::tip Model Name
-    Make sure the model name you enter in goose matches the model identifier shown in Lemonade's server panel.
+    Make sure the model name you enter in orion matches the model identifier shown in Lemonade's server panel.
     :::
   </TabItem>
   <TabItem value="llmman" label="llmman">
@@ -1475,10 +1475,10 @@ Here are some local providers we support:
         ```sh
         llmman serve
         ```
-    4. Configure goose to use llmman:
+    4. Configure orion to use llmman:
 
     <Tabs groupId="interface">
-      <TabItem value="ui" label="goose Desktop" default>
+      <TabItem value="ui" label="orion Desktop" default>
         1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
         2. Click the `Settings` button on the sidebar.
         3. Click the `Models` tab.
@@ -1487,17 +1487,17 @@ Here are some local providers we support:
         6. Click `Submit` (no API key is needed).
         7. Select a model you have pulled.
       </TabItem>
-      <TabItem value="cli" label="goose CLI">
+      <TabItem value="cli" label="orion CLI">
         1. Run:
         ```sh
-        goose configure
+        orion configure
         ```
         2. Select `Configure Providers` from the menu.
         3. Choose `llmman` as the provider.
         4. Enter the model reference you pulled.
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1514,7 +1514,7 @@ Here are some local providers we support:
     </Tabs>
 
     :::tip Host
-    If `llmman serve` listens on a different address, set `LLMMAN_HOST` in goose to match (scheme, host, and port only).
+    If `llmman serve` listens on a different address, set `LLMMAN_HOST` in orion to match (scheme, host, and port only).
     :::
   </TabItem>
   <TabItem value="atomic-chat" label="Atomic Chat">
@@ -1524,10 +1524,10 @@ Here are some local providers we support:
     2. Open Atomic Chat and download a model that supports tool calling (e.g., Qwen, Llama, or Mistral variants).
     3. Start the local server in Atomic Chat. The server runs on `http://localhost:1337` by default
 
-    4. Configure goose to use Atomic Chat:
+    4. Configure orion to use Atomic Chat:
 
     <Tabs groupId="interface">
-      <TabItem value="ui" label="goose Desktop" default>
+      <TabItem value="ui" label="orion Desktop" default>
         1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
         2. Click the `Settings` button on the sidebar.
         3. Click the `Models` tab.
@@ -1536,17 +1536,17 @@ Here are some local providers we support:
         6. Click `Submit` (no API key is needed).
         7. Select the model you have loaded in Atomic Chat.
       </TabItem>
-      <TabItem value="cli" label="goose CLI">
+      <TabItem value="cli" label="orion CLI">
         1. Run:
         ```sh
-        goose configure
+        orion configure
         ```
         2. Select `Configure Providers` from the menu.
         3. Choose `Atomic Chat` as the provider.
         4. Enter the model name that matches the model loaded in Atomic Chat.
 
         ```
-        ┌   goose-configure
+        ┌   orion-configure
         │
         ◇  What would you like to configure?
         │  Configure Providers
@@ -1563,7 +1563,7 @@ Here are some local providers we support:
     </Tabs>
 
     :::tip Model Name
-    Make sure the model name you enter in goose matches the model identifier shown for your server in Atomic Chat. If the API listens on a different origin than `http://localhost:1337`, set `ATOMIC_CHAT_HOST` in goose to match (scheme, host, and port only).
+    Make sure the model name you enter in orion matches the model identifier shown for your server in Atomic Chat. If the API listens on a different origin than `http://localhost:1337`, set `ATOMIC_CHAT_HOST` in orion to match (scheme, host, and port only).
     :::
   </TabItem>
   <TabItem value="docker" label="Docker Model Runner" default>
@@ -1577,16 +1577,16 @@ Here are some local providers we support:
     docker model pull hf.co/unsloth/gemma-3n-e4b-it-gguf:q6_k
     ```
 
-    4. Configure goose to use Docker Model Runner, using the OpenAI API compatible endpoint:
+    4. Configure orion to use Docker Model Runner, using the OpenAI API compatible endpoint:
 
     ```sh
-    goose configure
+    orion configure
     ```
 
     5. Choose to `Configure Providers`
 
     ```
-    ┌   goose-configure
+    ┌   orion-configure
     │
     ◆  What would you like to configure?
     │  ● Configure Providers (Change provider or update credentials)
@@ -1598,7 +1598,7 @@ Here are some local providers we support:
     6. Choose `OpenAI` as the model provider:
 
     ```
-    ┌   goose-configure
+    ┌   orion-configure
     │
     ◇  What would you like to configure?
     │  Configure Providers
@@ -1614,7 +1614,7 @@ Here are some local providers we support:
     7. Configure Docker Model Runner endpoint as the `OPENAI_HOST`:
 
     ```
-    ┌   goose-configure
+    ┌   orion-configure
     │
     ◇  What would you like to configure?
     │  Configure Providers
@@ -1640,7 +1640,7 @@ Here are some local providers we support:
 
     Docker model runner uses `/engines/llama.cpp/v1/chat/completions` for the base path.
 
-    9. Finally configure the model available in Docker Model Runner to be used by goose: `hf.co/unsloth/gemma-3n-e4b-it-gguf:q6_k`
+    9. Finally configure the model available in Docker Model Runner to be used by orion: `hf.co/unsloth/gemma-3n-e4b-it-gguf:q6_k`
 
     ```
     │
@@ -1676,23 +1676,23 @@ Or a JSON string:
 OPENROUTER_PARAMETERS: '{"verbosity":"xhigh","plugins":[{"id":"web"}]}'
 ```
 
-goose ignores reserved request fields it already manages, such as `model`, `messages`, `stream`, and `stream_options`. Other OpenRouter-specific top-level fields are passed through the shared OpenAI-compatible request parameter handling.
+orion ignores reserved request fields it already manages, such as `model`, `messages`, `stream`, and `stream_options`. Other OpenRouter-specific top-level fields are passed through the shared OpenAI-compatible request parameter handling.
 
 ## GitHub Copilot Authentication
 
 GitHub Copilot uses a device flow for authentication, so no API keys are required:
 
-1. Run [`goose configure`](#configure-provider-and-model) and select **GitHub Copilot**
+1. Run [`orion configure`](#configure-provider-and-model) and select **GitHub Copilot**
 2. An eight-character code will be automatically copied to your clipboard
 3. A browser will open to GitHub's device activation page
 4. Paste the code to authorize the application
-5. When you return to goose, GitHub Copilot will be available as a provider in both CLI and Desktop.
+5. When you return to orion, GitHub Copilot will be available as a provider in both CLI and Desktop.
 
 ## Azure OpenAI Authentication
 
-goose supports three authentication methods for Azure OpenAI:
+orion supports three authentication methods for Azure OpenAI:
 
-1. **Entra ID Bearer Token** - Uses a pre-acquired Microsoft Entra access token from `AZURE_OPENAI_AD_TOKEN`, sent as `Authorization: Bearer <token>`. goose skips Azure CLI and token acquisition entirely, which suits enterprise deployments where only short-lived tokens are exposed to the runtime (e.g. obtained via `az account get-access-token --resource https://cognitiveservices.azure.com --query accessToken --output tsv`)
+1. **Entra ID Bearer Token** - Uses a pre-acquired Microsoft Entra access token from `AZURE_OPENAI_AD_TOKEN`, sent as `Authorization: Bearer <token>`. orion skips Azure CLI and token acquisition entirely, which suits enterprise deployments where only short-lived tokens are exposed to the runtime (e.g. obtained via `az account get-access-token --resource https://cognitiveservices.azure.com --query accessToken --output tsv`)
 2. **API Key Authentication** - Uses the `AZURE_OPENAI_API_KEY` for direct authentication
 3. **Azure Credential Chain** - Uses Azure CLI credentials automatically without requiring an API key
 
@@ -1701,13 +1701,13 @@ When more than one is configured, `AZURE_OPENAI_AD_TOKEN` takes precedence over 
 To use the Azure Credential Chain:
 - Ensure you're logged in with `az login`
 - Have appropriate Azure role assignments for the Azure OpenAI service
-- Configure with `goose configure` and select Azure OpenAI, leaving the API key field empty
+- Configure with `orion configure` and select Azure OpenAI, leaving the API key field empty
 
 This method simplifies authentication and enhances security for enterprise environments.
 
 ## Multi-Model Configuration
 
-Beyond single-model setups, goose supports [multi-model configurations](/docs/guides/multi-model/) that can use different models and providers for specialized tasks:
+Beyond single-model setups, orion supports [multi-model configurations](/docs/guides/multi-model/) that can use different models and providers for specialized tasks:
 
 - **Subagents** - Delegate scoped tasks to isolated sessions to keep your primary workflow focused and efficient
 
@@ -1720,12 +1720,12 @@ Meta's Muse Spark models support a configurable reasoning effort that maps to Me
 - **Max** - Sent as `xhigh`, the deepest reasoning level Meta supports
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     When selecting a Muse Spark model, a "Thinking Effort" dropdown appears automatically. Select your preference and the setting persists across sessions.
   </TabItem>
 
-  <TabItem value="cli" label="goose CLI">
-    When you run `goose configure` and select a Muse Spark model, you'll be prompted to choose a thinking effort:
+  <TabItem value="cli" label="orion CLI">
+    When you run `orion configure` and select a Muse Spark model, you'll be prompted to choose a thinking effort:
 
     ```
     ◆  Select thinking effort:
@@ -1736,7 +1736,7 @@ Meta's Muse Spark models support a configurable reasoning effort that maps to Me
     │  ○ Max - No constraints on thinking depth
     ```
 
-    You can also set this globally with the `GOOSE_THINKING_EFFORT` environment variable (`off`, `low`, `medium`, `high`, or `max`).
+    You can also set this globally with the `ORION_THINKING_EFFORT` environment variable (`off`, `low`, `medium`, `high`, or `max`).
   </TabItem>
 </Tabs>
 
@@ -1755,14 +1755,14 @@ When thinking is enabled, you can view the model's reasoning process. See [Viewi
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     When selecting a Gemini 3 model, a "Thinking Level" dropdown appears automatically. Select your preference and the setting persists across sessions.
   </TabItem>
 
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="orion CLI">
     **Interactive configuration:**
 
-    When you run `goose configure` and select a Gemini 3 model, you'll be prompted to choose a thinking level:
+    When you run `orion configure` and select a Gemini 3 model, you'll be prompted to choose a thinking level:
 
     ```
     ◆  Select thinking level for Gemini 3:
@@ -1781,7 +1781,7 @@ The thinking level is determined in this order (highest to lowest priority):
 
 ## Viewing Model Reasoning
 
-Some models expose their internal reasoning or "chain of thought" as part of their response. goose automatically captures this reasoning output and makes it available to you. The following models and providers support reasoning output:
+Some models expose their internal reasoning or "chain of thought" as part of their response. orion automatically captures this reasoning output and makes it available to you. The following models and providers support reasoning output:
 
 | Provider / Model | How It Works |
 |---|---|
@@ -1791,15 +1791,15 @@ Some models expose their internal reasoning or "chain of thought" as part of the
 | **Claude** (Anthropic, with [Claude thinking](/docs/guides/environment-variables#claude-thinking-configuration) enabled) | Thinking blocks captured from the API response |
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="orion Desktop" default>
     Reasoning output appears in a collapsible **Thinking** block above the model's response. Click it to expand and view the model's thought process. To change this, set `Show Thinking` in `Settings` > `Chat` to `Always` (open), `Collapsed` (default), or `Never` (hidden).
   </TabItem>
 
-  <TabItem value="cli" label="goose CLI">
-    Reasoning output is **hidden by default** in the CLI. To display it, set the `GOOSE_CLI_SHOW_THINKING` environment variable:
+  <TabItem value="cli" label="orion CLI">
+    Reasoning output is **hidden by default** in the CLI. To display it, set the `ORION_CLI_SHOW_THINKING` environment variable:
 
     ```bash
-    export GOOSE_CLI_SHOW_THINKING=1
+    export ORION_CLI_SHOW_THINKING=1
     ```
 
     When enabled, reasoning appears under a "Thinking:" header in dimmed text before the model's main response.
@@ -1816,7 +1816,7 @@ Reasoning output can be useful for understanding how the model arrived at its an
 
 ---
 
-If you have any questions or need help with a specific provider, feel free to reach out to us on [Discord](https://discord.gg/n8R5VaWDAn) or on the [goose repo](https://github.com/aaif-goose/goose).
+If you have any questions or need help with a specific provider, feel free to reach out to us on [Discord](https://discord.gg/n8R5VaWDAn) or on the [orion repo](https://github.com/aaif-orion/orion).
 
 
 [providers]: /docs/getting-started/providers

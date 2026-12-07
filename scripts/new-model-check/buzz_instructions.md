@@ -5,17 +5,17 @@ The new-model check runs every day on GitHub (`.github/workflows/new-model-check
 ## 1. Find the latest run
 
 ```
-gh run list -R aaif-goose/goose --workflow new-model-check.yml --branch main -L 1 --json databaseId,status,conclusion,createdAt,url
+gh run list -R aaif-orion/orion --workflow new-model-check.yml --branch main -L 1 --json databaseId,status,conclusion,createdAt,url
 ```
 
 - If there's no run, post "No new model check run found." and stop.
-- If the run is still `in_progress` or `queued`, wait for it to finish with `gh run watch <databaseId> -R aaif-goose/goose`, then get its result with `gh run view <databaseId> -R aaif-goose/goose --json conclusion`.
+- If the run is still `in_progress` or `queued`, wait for it to finish with `gh run watch <databaseId> -R aaif-orion/orion`, then get its result with `gh run view <databaseId> -R aaif-orion/orion --json conclusion`.
 
 ## 2. Get the report
 
 ```
 D=$(mktemp -d)
-gh run download <databaseId> -R aaif-goose/goose -n new-model-check-report -D "$D"
+gh run download <databaseId> -R aaif-orion/orion -n new-model-check-report -D "$D"
 ```
 
 The report is `$D/new-model-check-report.md`. If the download fails, post "New model check failed and left no report: <url>" and stop.
@@ -25,11 +25,11 @@ The report is `$D/new-model-check-report.md`. If the download fails, post "New m
 If the report has a line `Fix branch: <branch>`, run:
 
 ```
-gh pr list -R aaif-goose/goose --head <branch> --state all --json url,state
+gh pr list -R aaif-orion/orion --head <branch> --state all --json url,state
 ```
 
 - If it returns a PR, add "Fix PR: <url> (<state>)" to the message, with the state in lowercase, for example "(open)" or "(merged)".
-- If it returns nothing, add "goose prepared a fix, but the PR wasn't opened." to the message.
+- If it returns nothing, add "orion prepared a fix, but the PR wasn't opened." to the message.
 
 ## 4. Post
 

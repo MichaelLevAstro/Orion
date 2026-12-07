@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Switch } from '../../ui/switch';
 import { useConfig } from '../../ConfigContext';
-import { trackSettingToggled } from '../../../utils/analytics';
 import { defineMessages, useIntl } from '../../../i18n';
 
 const i18n = defineMessages({
@@ -265,7 +264,6 @@ export const SecurityToggle = () => {
 
   const handleToggle = async (enabled: boolean) => {
     await upsert('SECURITY_PROMPT_ENABLED', enabled, false);
-    trackSettingToggled('prompt_injection_detection', enabled);
   };
 
   const handleThresholdChange = async (threshold: number) => {
@@ -302,7 +300,6 @@ export const SecurityToggle = () => {
 
   const handleCommandClassifierToggle = async (enabled: boolean) => {
     await upsert('SECURITY_COMMAND_CLASSIFIER_ENABLED', enabled, false);
-    trackSettingToggled('command_classifier', enabled);
   };
 
   const handleCommandEndpointChange = async (endpoint: string) => {

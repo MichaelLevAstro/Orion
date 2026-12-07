@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router';
-import type { ScheduledJobDto } from '@aaif/goose-acp-client';
+import type { ScheduledJobDto } from '@aaif/orion-acp-client';
 import {
   acpListSchedules,
   acpCreateSchedule,
@@ -25,7 +25,6 @@ import { formatToLocalDateWithTimezone } from '../../utils/date';
 import { errorMessage } from '../../utils/conversionUtils';
 import { MainPanelLayout } from '../Layout/MainPanelLayout';
 import { ViewOptions } from '../../utils/navigationUtils';
-import { trackScheduleCreated, trackScheduleDeleted, getErrorType } from '../../utils/analytics';
 import { defineMessages, useIntl } from '../../i18n';
 
 const i18n = defineMessages({
@@ -318,7 +317,6 @@ const SchedulesView = () => {
             cron: newPayload.cron,
           });
         }
-        trackScheduleCreated(newPayload.sourceType, true);
       }
       await fetchSchedules();
       setIsModalOpen(false);
@@ -327,16 +325,6 @@ const SchedulesView = () => {
       console.error('Failed to save schedule:', error);
       const errorMsg = errorMessage(error, 'Unknown error saving schedule.');
       setSubmitApiError(errorMsg);
-
-      if (!editingSchedule) {
-        const failedSourceType =
-          typeof payload === 'object' && payload && 'sourceType' in payload
-            ? payload.sourceType
-            : pendingDeepLink
-              ? 'deeplink'
-              : 'file';
-        trackScheduleCreated(failedSourceType, false, getErrorType(error));
-      }
     } finally {
       setIsSubmitting(false);
     }
@@ -351,13 +339,12 @@ const SchedulesView = () => {
 
     try {
       await acpDeleteSchedule(id);
-      trackScheduleDeleted(true);
+
       await fetchSchedules();
     } catch (error) {
       console.error(`Failed to remove schedule "${id}":`, error);
       const errorMsg = errorMessage(error, `Unknown error removing schedule "${id}".`);
       setApiError(errorMsg);
-      trackScheduleDeleted(false, getErrorType(error));
     } finally {
       setActionsInProgress((prev) => {
         const newSet = new Set(prev);

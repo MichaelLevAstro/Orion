@@ -4,7 +4,7 @@ import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 
 import styles from "./index.module.css";
-import { GooseLogo } from "../components/GooseLogo";
+import { OrionLogo } from "../components/OrionLogo";
 
 function HeroSection() {
   return (
@@ -14,10 +14,10 @@ function HeroSection() {
           Open Source · Apache 2.0 · Agentic AI Foundation
         </div>
         <div className={styles.heroLogo}>
-          <GooseLogo />
+          <OrionLogo />
         </div>
         <p className={styles.heroSubtitle}>
-          Your open source AI agent. Use goose on desktop or in the terminal, or
+          Your open source AI agent. Use orion on desktop or in the terminal, or
           build agents into your own applications with the{" "}
           <Link to="/docs/oi-kit/">Open Intelligence Kit (oi-kit)</Link>.
         </p>
@@ -26,7 +26,7 @@ function HeroSection() {
             className="button button--primary button--lg"
             to="docs/getting-started/installation"
           >
-            Install goose
+            Install orion
           </Link>
           <Link
             className={`button button--outline button--lg ${styles.secondaryButton}`}
@@ -92,9 +92,9 @@ function FeaturesSection() {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.sectionTitle}>What goose does</h2>
+        <h2 className={styles.sectionTitle}>What orion does</h2>
         <p className={styles.sectionSubtitle}>
-          goose is a general-purpose AI agent that runs on your machine. Not
+          orion is a general-purpose AI agent that runs on your machine. Not
           just for code — use it for research, writing, automation, data
           analysis, or anything you need to get done.
         </p>
@@ -105,7 +105,7 @@ function FeaturesSection() {
             description={
               <p>
                 A native desktop app for macOS, Linux, and Windows. A full CLI
-                for terminal workflows. Use goose as the agent behind your own
+                for terminal workflows. Use orion as the agent behind your own
                 app through the{" "}
                 <Link to="/docs/oi-kit/acp/">Agent Client Protocol (ACP)</Link>.
                 Built in Rust for performance and portability.
@@ -119,7 +119,7 @@ function FeaturesSection() {
               <p>
                 Build agents on oi-kit that run across native apps, servers, and
                 the browser, and resume from saved state. Use the runtime
-                components behind goose, with control over models, tools, and
+                components behind orion, with control over models, tools, and
                 agent behavior. <Link to="/docs/oi-kit/">Explore oi-kit</Link>.
               </p>
             }
@@ -129,9 +129,9 @@ function FeaturesSection() {
             title="Local models and 85+ providers"
             description={
               <p>
-                Load and run local models directly inside goose, with control
+                Load and run local models directly inside orion, with control
                 over inference and visibility into how they run—no Ollama or
-                separate server required. goose also supports{" "}
+                separate server required. orion also supports{" "}
                 <Link to="/docs/getting-started/providers">over 85 providers</Link>,
                 including Anthropic, OpenAI, Gemini, OpenRouter, and Amazon
                 Bedrock.
@@ -157,7 +157,7 @@ function FeaturesSection() {
             title="MCP Apps"
             description={
               <p>
-                Extensions can render interactive UIs directly inside goose
+                Extensions can render interactive UIs directly inside orion
                 Desktop — buttons, forms, visualizations. A new way to build{" "}
                 <Link to="/docs/tutorials/building-mcp-apps">
                   agent-powered tools
@@ -208,7 +208,7 @@ function StandardsSection() {
             <p>
               <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a>{" "}
               is the open standard for connecting AI agents to tools and data
-              sources. goose was one of the earliest adopters and has one of the
+              sources. orion was one of the earliest adopters and has one of the
               deepest integrations in the ecosystem — with 70+ documented
               extensions and growing.
             </p>
@@ -218,16 +218,16 @@ function StandardsSection() {
             <h3>Agent Client Protocol</h3>
             <p>
               <a href="https://agentclientprotocol.com/" target="_blank" rel="noopener">ACP</a>{" "}
-              is a standard for communicating with coding agents. goose works as
+              is a standard for communicating with coding agents. orion works as
               an ACP server — connect from Zed, JetBrains, or VS Code — and can
               use ACP agents like Claude Code and Codex as providers.
             </p>
-            <Link to="/docs/guides/zed">Set up goose in Zed →</Link>
+            <Link to="/docs/guides/zed">Set up orion in Zed →</Link>
           </div>
           <div className={styles.standardCard}>
             <h3>Agentic AI Foundation</h3>
             <p>
-              goose is part of the{" "}
+              orion is part of the{" "}
               <a href="https://aaif.io/" target="_blank" rel="noopener">
                 Agentic AI Foundation
               </a>{" "}
@@ -268,14 +268,14 @@ function CommunitySection() {
             </p>
           </a>
           <a
-            href="https://github.com/aaif-goose/goose"
+            href="https://github.com/aaif-orion/orion"
             target="_blank"
             rel="noopener"
             className={styles.communityCard}
           >
             <h3>🐙 GitHub</h3>
             <p>
-              Star, fork, file issues, contribute code. goose is built in the
+              Star, fork, file issues, contribute code. orion is built in the
               open.
             </p>
           </a>
@@ -321,7 +321,7 @@ function InstallSection() {
             </div>
             <pre className={styles.terminalBody}>
               <code>
-{`curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash`}
+{`curl -fsSL https://github.com/aaif-orion/orion/releases/download/stable/download_cli.sh | bash`}
               </code>
             </pre>
           </div>
@@ -335,12 +335,12 @@ function VideoSection() {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.sectionTitle}>See goose in action</h2>
+        <h2 className={styles.sectionTitle}>See orion in action</h2>
         <div className={styles.videoWrapper}>
           <iframe
             src="https://www.youtube.com/embed/D-DpDunrbpo"
             className={styles.video}
-            title="vibe coding with goose"
+            title="vibe coding with orion"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -352,7 +352,7 @@ function VideoSection() {
 
 export default function Home(): ReactNode {
   return (
-    <Layout description="Your open source AI agent. Use goose on desktop or in the terminal, or build agents into your own applications with the Open Intelligence Kit (oi-kit).">
+    <Layout description="Your open source AI agent. Use orion on desktop or in the terminal, or build agents into your own applications with the Open Intelligence Kit (oi-kit).">
       <HeroSection />
       <main>
         <FeaturesSection />

@@ -42,16 +42,6 @@ import { SearchView } from '../conversation/SearchView';
 import cronstrue from 'cronstrue';
 import { getInitialWorkingDir } from '../../utils/workingDir';
 import {
-  trackRecipeDeleted,
-  trackRecipeStarted,
-  trackRecipeDeeplinkCopied,
-  trackRecipeYamlCopied,
-  trackRecipeExportedToFile,
-  trackRecipeScheduled,
-  trackRecipeSlashCommandSet,
-  getErrorType,
-} from '../../utils/analytics';
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -382,7 +372,6 @@ export default function RecipesView() {
   const handleStartRecipeChat = async (recipeId: string) => {
     try {
       const session = await createSession(getInitialWorkingDir(), { recipeId });
-      trackRecipeStarted(true, undefined, false);
 
       window.dispatchEvent(new CustomEvent(AppEvents.SESSION_CREATED, { detail: { session } }));
 
@@ -400,7 +389,7 @@ export default function RecipesView() {
       }
       console.error('Failed to load recipe:', error);
       const errorMsg = errorMessage(error, 'Failed to load recipe');
-      trackRecipeStarted(false, getErrorType(error), false);
+
       toastError({ title: intl.formatMessage(i18n.errorLoadingRecipes), msg: errorMsg });
     }
   };
@@ -412,10 +401,8 @@ export default function RecipesView() {
         viewType: 'pair',
         recipeId,
       });
-      trackRecipeStarted(true, undefined, true);
     } catch (error) {
       console.error('Failed to open recipe in new window:', error);
-      trackRecipeStarted(false, getErrorType(error), true);
     }
   };
 
@@ -435,7 +422,7 @@ export default function RecipesView() {
 
     try {
       await deleteRecipe(recipeManifest.id);
-      trackRecipeDeleted(true);
+
       await loadSavedRecipes();
       toastSuccess({
         title: recipeManifest.recipe.title,
@@ -444,7 +431,7 @@ export default function RecipesView() {
     } catch (err) {
       console.error('Failed to delete recipe:', err);
       const errorMsg = errorMessage(err, 'Failed to delete recipe');
-      trackRecipeDeleted(false, getErrorType(err));
+
       setError(errorMsg);
     }
   };
@@ -466,14 +453,14 @@ export default function RecipesView() {
     try {
       const deeplink = await generateDeepLink(recipeManifest.recipe);
       await navigator.clipboard.writeText(deeplink);
-      trackRecipeDeeplinkCopied(true);
+
       toastSuccess({
         title: intl.formatMessage(i18n.deeplinkCopiedTitle),
         msg: intl.formatMessage(i18n.deeplinkCopiedMsg),
       });
     } catch (error) {
       console.error('Failed to copy deeplink:', error);
-      trackRecipeDeeplinkCopied(false, getErrorType(error));
+
       toastError({
         title: intl.formatMessage(i18n.copyFailedTitle),
         msg: intl.formatMessage(i18n.copyDeeplinkFailedMsg),
@@ -490,14 +477,14 @@ export default function RecipesView() {
       }
 
       await navigator.clipboard.writeText(yaml);
-      trackRecipeYamlCopied(true);
+
       toastSuccess({
         title: intl.formatMessage(i18n.yamlCopiedTitle),
         msg: intl.formatMessage(i18n.yamlCopiedMsg),
       });
     } catch (error) {
       console.error('Failed to copy YAML:', error);
-      trackRecipeYamlCopied(false, getErrorType(error));
+
       toastError({
         title: intl.formatMessage(i18n.copyFailedTitle),
         msg: intl.formatMessage(i18n.copyYamlFailedMsg),
@@ -531,7 +518,7 @@ export default function RecipesView() {
 
       if (!result.canceled && result.filePath) {
         await window.electron.writeFile(result.filePath, yaml);
-        trackRecipeExportedToFile(true);
+
         toastSuccess({
           title: intl.formatMessage(i18n.recipeExportedTitle),
           msg: intl.formatMessage(i18n.recipeExportedMsg, { filePath: result.filePath }),
@@ -539,7 +526,7 @@ export default function RecipesView() {
       }
     } catch (error) {
       console.error('Failed to export recipe:', error);
-      trackRecipeExportedToFile(false, getErrorType(error));
+
       toastError({
         title: intl.formatMessage(i18n.exportFailedTitle),
         msg: intl.formatMessage(i18n.exportFailedMsg),
@@ -556,12 +543,9 @@ export default function RecipesView() {
   const handleSaveSchedule = async () => {
     if (!scheduleRecipeManifest) return;
 
-    const action = scheduleRecipeManifest.schedule_cron ? 'edit' : 'add';
-
     try {
       await scheduleRecipe(scheduleRecipeManifest.id, scheduleCron);
 
-      trackRecipeScheduled(true, action);
       toastSuccess({
         title: intl.formatMessage(i18n.scheduleSavedTitle),
         msg: intl.formatMessage(i18n.scheduleSavedMsg, { schedule: getReadableCron(scheduleCron) }),
@@ -573,7 +557,7 @@ export default function RecipesView() {
     } catch (error) {
       console.error('Failed to save schedule:', error);
       const errorMsg = errorMessage(error, 'Failed to save schedule');
-      trackRecipeScheduled(false, action, getErrorType(error));
+
       setError(errorMsg);
     }
   };
@@ -584,7 +568,6 @@ export default function RecipesView() {
     try {
       await scheduleRecipe(scheduleRecipeManifest.id, null);
 
-      trackRecipeScheduled(true, 'remove');
       toastSuccess({
         title: intl.formatMessage(i18n.scheduleRemovedTitle),
         msg: intl.formatMessage(i18n.scheduleRemovedMsg),
@@ -596,7 +579,7 @@ export default function RecipesView() {
     } catch (error) {
       console.error('Failed to remove schedule:', error);
       const errorMsg = errorMessage(error, 'Failed to remove schedule');
-      trackRecipeScheduled(false, 'remove', getErrorType(error));
+
       setError(errorMsg);
     }
   };
@@ -610,16 +593,9 @@ export default function RecipesView() {
   const handleSaveSlashCommand = async () => {
     if (!slashCommandRecipeManifest) return;
 
-    const action = slashCommand
-      ? slashCommandRecipeManifest.slash_command
-        ? 'edit'
-        : 'add'
-      : 'remove';
-
     try {
       await setRecipeSlashCommand(slashCommandRecipeManifest.id, slashCommand || null);
 
-      trackRecipeSlashCommandSet(true, action);
       toastSuccess({
         title: intl.formatMessage(i18n.slashCommandSavedTitle),
         msg: slashCommand
@@ -633,7 +609,7 @@ export default function RecipesView() {
     } catch (error) {
       console.error('Failed to save slash command:', error);
       const errorMsg = errorMessage(error, 'Failed to save slash command');
-      trackRecipeSlashCommandSet(false, action, getErrorType(error));
+
       setError(errorMsg);
     }
   };
@@ -644,7 +620,6 @@ export default function RecipesView() {
     try {
       await setRecipeSlashCommand(slashCommandRecipeManifest.id, null);
 
-      trackRecipeSlashCommandSet(true, 'remove');
       toastSuccess({
         title: intl.formatMessage(i18n.slashCommandRemovedTitle),
         msg: intl.formatMessage(i18n.slashCommandRemovedMsg),
@@ -656,7 +631,7 @@ export default function RecipesView() {
     } catch (error) {
       console.error('Failed to remove slash command:', error);
       const errorMsg = errorMessage(error, 'Failed to remove slash command');
-      trackRecipeSlashCommandSet(false, 'remove', getErrorType(error));
+
       setError(errorMsg);
     }
   };

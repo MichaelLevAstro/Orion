@@ -144,7 +144,7 @@ export default function ElicitationRequest({
 
   if (isCancelledMessage) {
     return (
-      <div className="goose-message-content bg-background-secondary rounded-2xl px-4 py-2 text-text-primary">
+      <div className="orion-message-content bg-background-secondary rounded-2xl px-4 py-2 text-text-primary">
         {requesterLabel}
         {intl.formatMessage(i18n.cancelled)}
       </div>
@@ -153,7 +153,7 @@ export default function ElicitationRequest({
 
   if (submitted) {
     return (
-      <div className="goose-message-content bg-background-secondary rounded-2xl px-4 py-2 text-text-primary">
+      <div className="orion-message-content bg-background-secondary rounded-2xl px-4 py-2 text-text-primary">
         {requesterLabel}
         <div className="flex items-center gap-2">
           <svg
@@ -177,7 +177,7 @@ export default function ElicitationRequest({
 
   if (isExpired) {
     return (
-      <div className="goose-message-content bg-background-secondary rounded-2xl px-4 py-2 text-text-primary">
+      <div className="orion-message-content bg-background-secondary rounded-2xl px-4 py-2 text-text-primary">
         {requesterLabel}
         <div className="flex items-center gap-2 text-text-secondary">
           <svg
@@ -202,13 +202,13 @@ export default function ElicitationRequest({
 
   return (
     <div className="flex flex-col">
-      <div className="goose-message-content bg-background-secondary rounded-2xl rounded-b-none px-4 py-2 text-text-primary">
+      <div className="orion-message-content bg-background-secondary rounded-2xl rounded-b-none px-4 py-2 text-text-primary">
         {requesterLabel}
         <div className="flex justify-between items-start gap-4">
           <span>{message || intl.formatMessage(i18n.defaultMessage)}</span>
         </div>
       </div>
-      <div className="goose-message-content bg-background-primary border border-border-primary dark:border-gray-700 rounded-b-2xl px-4 py-3">
+      <div className="orion-message-content bg-background-primary border border-border-primary dark:border-gray-700 rounded-b-2xl px-4 py-3">
         {hasSchemaFields ? (
           <JsonSchemaForm
             schema={schema}

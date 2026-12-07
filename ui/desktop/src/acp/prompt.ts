@@ -2,7 +2,7 @@ import { methods, type ContentBlock, type PromptResponse } from '@agentclientpro
 import type {
   SteerSessionRequest_unstable,
   SteerSessionResponse_unstable,
-} from '@aaif/goose-acp-client';
+} from '@aaif/orion-acp-client';
 import type { Message } from '../types/message';
 import { getAcpClient } from './acpConnection';
 
@@ -28,7 +28,7 @@ export async function acpSteerSession(
   expectedRunId: string
 ): Promise<SteerSessionResponse_unstable> {
   const client = await getAcpClient();
-  return client.goose.sessionSteer_unstable({
+  return client.orion.sessionSteer_unstable({
     sessionId,
     expectedRunId,
     prompt: messageToAcpPromptContent(message) as unknown as SteerSessionRequest_unstable['prompt'],

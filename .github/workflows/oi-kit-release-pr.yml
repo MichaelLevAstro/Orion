@@ -7,7 +7,7 @@ on:
     paths:
       # BEGIN oi-kit CRATE PATHS
       - "crates/oi-kit-provider-types/**"
-      - "crates/goose-acp-types/**"
+      - "crates/orion-acp-types/**"
       - "crates/oi-kit-download-manager/**"
       - "crates/oi-kit-local-inference/**"
       - "crates/oi-kit-providers/**"

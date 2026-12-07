@@ -3,7 +3,7 @@
 //! Models that do not have native tool-calling support are prompted to emit shell commands
 //! as `$ command` on a new line, JavaScript in ```execute_javascript fences, and
 //! JSON discovery arguments in ```list_functions or ```get_function_details fences.
-//! The parser converts those patterns into Goose tool-call messages.
+//! The parser converts those patterns into Orion tool-call messages.
 
 use pulldown_cmark::{CodeBlockKind, Event, Parser, Tag};
 
@@ -43,7 +43,7 @@ pub(crate) fn load_tiny_model_prompt() -> String {
 
     crate::prompt_template::render_template("tiny_model_system.md", &context).unwrap_or_else(|e| {
         tracing::warn!("Failed to load tiny_model_system.md: {:?}", e);
-        "You are Goose, an AI assistant. You can execute shell commands by starting lines with $."
+        "You are Orion, an AI assistant. You can execute shell commands by starting lines with $."
             .to_string()
     })
 }

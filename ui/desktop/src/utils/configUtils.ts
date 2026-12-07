@@ -1,14 +1,14 @@
 export const configLabels: Record<string, string> = {
-  // goose settings
-  GOOSE_PROVIDER: 'Provider',
-  GOOSE_MODEL: 'Model',
-  GOOSE_TEMPERATURE: 'Temperature',
-  GOOSE_MODE: 'Mode',
-  GOOSE_TOOLSHIM: 'Tool Shim',
-  GOOSE_TOOLSHIM_OLLAMA_MODEL: 'Tool Shim Ollama Model',
-  GOOSE_CLI_MIN_PRIORITY: 'CLI Min Priority',
-  GOOSE_ALLOWLIST: 'Allow List',
-  GOOSE_RECIPE_GITHUB_REPO: 'Recipe GitHub Repo',
+  // orion settings
+  ORION_PROVIDER: 'Provider',
+  ORION_MODEL: 'Model',
+  ORION_TEMPERATURE: 'Temperature',
+  ORION_MODE: 'Mode',
+  ORION_TOOLSHIM: 'Tool Shim',
+  ORION_TOOLSHIM_OLLAMA_MODEL: 'Tool Shim Ollama Model',
+  ORION_CLI_MIN_PRIORITY: 'CLI Min Priority',
+  ORION_ALLOWLIST: 'Allow List',
+  ORION_RECIPE_GITHUB_REPO: 'Recipe GitHub Repo',
 
   // security settings
   SECURITY_PROMPT_ENABLED: 'Prompt Injection Detection Enabled',

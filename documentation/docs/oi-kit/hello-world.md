@@ -23,8 +23,8 @@ and session store. This walkthrough uses revision `5c438bf`, which pins oi-kit
 ## Run it first
 
 You need Rust 1.95.0 or later, macOS or Linux with `/bin/bash`, and an OpenAI
-API key. Choose a model that supports tool calling. You do not need the goose
-CLI, a goose configuration file, or an MCP server.
+API key. Choose a model that supports tool calling. You do not need the orion
+CLI, an orion configuration file, or an MCP server.
 
 :::warning Shell access
 This example executes shell commands without approval or sandboxing, with your

@@ -198,7 +198,7 @@ pub(super) fn resolve_static_oauth_client(
 
 fn header_map(headers: &HashMap<String, String>, version: &str) -> ExtensionResult<HeaderMap> {
     let mut map = HeaderMap::new();
-    if let Ok(user_agent) = HeaderValue::from_str(&format!("goose/{version}")) {
+    if let Ok(user_agent) = HeaderValue::from_str(&format!("orion/{version}")) {
         map.insert(reqwest::header::USER_AGENT, user_agent);
     }
     for (key, value) in headers {
@@ -232,7 +232,7 @@ fn http_client(
 
 fn should_retry_legacy_after_empty_discover(
     result: &Result<McpClient, Box<ClientInitializeError>>,
-    capabilities: &super::client::GooseMcpClientCapabilities,
+    capabilities: &super::client::OrionMcpClientCapabilities,
 ) -> bool {
     capabilities.protocol_version.is_none()
         && result.as_ref().is_err_and(|error| {
@@ -694,7 +694,7 @@ async fn connect_over_unix_socket(
 mod tests {
     use super::*;
     use crate::action_required_manager::ActionRequiredManager;
-    use crate::mcp::client::GooseMcpClientCapabilities;
+    use crate::mcp::client::OrionMcpClientCapabilities;
     use rmcp::transport::auth::InMemoryCredentialStore;
     use std::time::Duration;
     use tempfile::tempdir;
@@ -702,9 +702,9 @@ mod tests {
     fn test_ctx(working_dir: &std::path::Path) -> ConnectContext {
         ConnectContext {
             timeout: Duration::from_secs(5),
-            client_name: "goose-test".to_string(),
+            client_name: "orion-test".to_string(),
             client_version: "1.0.0".to_string(),
-            capabilities: GooseMcpClientCapabilities {
+            capabilities: OrionMcpClientCapabilities {
                 mcpui: false,
                 host_info: None,
                 elicitation_handler: None,
