@@ -9,6 +9,7 @@ import type {
   LmStudioAutoGpuOptions,
   LmStudioLoadedModel,
   LmStudioLoadOptions,
+  LmStudioMemoryEstimate,
   LmStudioModel,
 } from './types/lmStudio';
 import type { Settings, SettingKey } from './utils/settings';
@@ -187,6 +188,7 @@ type ElectronAPI = {
   unloadAllLmStudioModels: () => Promise<void>;
   getLmStudioServerUrl: () => Promise<string | null>;
   autoLmStudioGpuOffload: (options: LmStudioAutoGpuOptions) => Promise<string>;
+  estimateLmStudioMemory: (options: LmStudioLoadOptions) => Promise<LmStudioMemoryEstimate>;
   listGitWorktreeDirs: (dir: string) => Promise<string[]>;
   getGitBranchInfo: (dir: string) => Promise<{ branch: string } | null>;
   listGitBranches: (dir: string) => Promise<string[]>;
@@ -347,6 +349,8 @@ const electronAPI: ElectronAPI = {
   getLmStudioServerUrl: () => ipcRenderer.invoke('lmstudio-server-url'),
   autoLmStudioGpuOffload: (options: LmStudioAutoGpuOptions) =>
     ipcRenderer.invoke('lmstudio-auto-gpu', options),
+  estimateLmStudioMemory: (options: LmStudioLoadOptions) =>
+    ipcRenderer.invoke('lmstudio-estimate-memory', options),
   listGitWorktreeDirs: (dir: string) => ipcRenderer.invoke('list-git-worktree-dirs', dir),
   getGitBranchInfo: (dir: string) => ipcRenderer.invoke('get-git-branch-info', dir),
   listGitBranches: (dir: string) => ipcRenderer.invoke('list-git-branches', dir),

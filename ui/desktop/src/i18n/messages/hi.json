@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "लोड हो रहा है…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "अभी खाली: {vram} GB VRAM, {ram} GB RAM"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "लगभग {vram} GB VRAM और {ram} GB RAM चाहिए"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "लोड किया गया मॉडल पहले अनलोड होता है, जिससे उसकी मेमोरी खाली हो जाती है।"
+  },
   "modelLoader.model": {
     "defaultMessage": "मॉडल"
   },

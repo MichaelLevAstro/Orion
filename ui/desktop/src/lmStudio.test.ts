@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   parseEstimatedGpuBytes,
+  parseEstimatedTotalBytes,
   parseLmsLoaded,
   parseLmsModels,
   parseServerPort,
@@ -102,6 +103,17 @@ describe('parseEstimatedGpuBytes', () => {
 
   it('returns null when the line is missing', () => {
     expect(parseEstimatedGpuBytes('nothing here')).toBeNull();
+  });
+});
+
+describe('parseEstimatedTotalBytes', () => {
+  it('reads the total line, not the GPU line', () => {
+    const stdout = 'Estimated GPU Memory:   23.44 GiB\nEstimated Total Memory: 35.61 GiB\n';
+    expect(parseEstimatedTotalBytes(stdout)).toBeCloseTo(35.61 * 1024 ** 3, -3);
+  });
+
+  it('returns null when the line is missing', () => {
+    expect(parseEstimatedTotalBytes('Estimated GPU Memory: 1 GiB')).toBeNull();
   });
 });
 

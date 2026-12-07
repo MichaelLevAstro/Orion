@@ -7,6 +7,7 @@ import type {
   LmStudioAutoGpuOptions,
   LmStudioLoadedModel,
   LmStudioLoadOptions,
+  LmStudioMemoryEstimate,
   LmStudioModel,
 } from './types/lmStudio';
 
@@ -88,14 +89,18 @@ const BYTES_PER_UNIT: Record<string, number> = {
   GB: 1000 ** 3,
 };
 
-export function parseEstimatedGpuBytes(stdout: string): number | null {
-  const match = /Estimated GPU Memory:\s+([\d.,]+)\s*([KMG]i?B)/.exec(stdout);
+function parseEstimatedBytes(stdout: string, kind: 'GPU' | 'Total'): number | null {
+  const match = new RegExp(`Estimated ${kind} Memory:\\s+([\\d.,]+)\\s*([KMG]i?B)`).exec(stdout);
   if (!match) {
     return null;
   }
   const value = Number(match[1].replace(/,/g, ''));
   return Number.isFinite(value) ? value * BYTES_PER_UNIT[match[2]] : null;
 }
+
+export const parseEstimatedGpuBytes = (stdout: string) => parseEstimatedBytes(stdout, 'GPU');
+
+export const parseEstimatedTotalBytes = (stdout: string) => parseEstimatedBytes(stdout, 'Total');
 
 function lmsExecutable(): string {
   const bundled = path.join(
@@ -179,24 +184,42 @@ function gpuArgument(percent: number): string {
   return (percent / 100).toFixed(2);
 }
 
-async function estimateGpuBytes(options: LmStudioAutoGpuOptions, percent: number): Promise<number> {
-  const stdout = await runLms(
-    [
-      'load',
-      options.modelKey,
-      '--estimate-only',
-      '--gpu',
-      gpuArgument(percent),
-      '--context-length',
-      String(options.contextLength),
-    ],
+function runEstimate(modelKey: string, contextLength: number, gpu: string): Promise<string> {
+  return runLms(
+    ['load', modelKey, '--estimate-only', '--gpu', gpu, '--context-length', String(contextLength)],
     QUICK_TIMEOUT_MS
   );
+}
+
+async function estimateGpuBytes(options: LmStudioAutoGpuOptions, percent: number): Promise<number> {
+  const stdout = await runEstimate(options.modelKey, options.contextLength, gpuArgument(percent));
   const bytes = parseEstimatedGpuBytes(stdout);
   if (bytes === null) {
     throw new Error('Could not read the GPU memory estimate from LM Studio');
   }
   return bytes;
+}
+
+export async function estimateLmStudioMemory(
+  options: LmStudioLoadOptions
+): Promise<LmStudioMemoryEstimate> {
+  const invalid = validateLoadOptions(options, await listLmStudioModels());
+  if (invalid) {
+    throw new Error(invalid);
+  }
+  const stdout = await runEstimate(options.modelKey, options.contextLength, options.gpu);
+  const gpuBytes = parseEstimatedGpuBytes(stdout);
+  const totalBytes = parseEstimatedTotalBytes(stdout);
+  if (gpuBytes === null || totalBytes === null) {
+    throw new Error('Could not read the memory estimate from LM Studio');
+  }
+  const vram = await readVram();
+  return {
+    gpuBytes,
+    ramBytes: Math.max(0, totalBytes - gpuBytes),
+    freeVramBytes: vram ? vram.totalBytes - vram.usedBytes : null,
+    freeRamBytes: os.freemem(),
+  };
 }
 
 // LM Studio's estimate runs slightly above real use, so fitting it inside the

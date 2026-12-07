@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "Yükleniyor…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "Şu an boş: {vram} GB VRAM, {ram} GB RAM"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "Yaklaşık {vram} GB VRAM ve {ram} GB RAM gerekir"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "Yüklü model önce kaldırılır ve belleği serbest kalır."
+  },
   "modelLoader.model": {
     "defaultMessage": "Model"
   },

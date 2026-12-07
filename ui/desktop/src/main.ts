@@ -47,6 +47,7 @@ import { readSystemMetrics } from './systemMetrics';
 import { attachNetworkLog, clearNetworkLog, readNetworkLog } from './utils/networkLog';
 import {
   autoGpuOffload,
+  estimateLmStudioMemory,
   getLmStudioLoaded,
   getLmStudioServerUrl,
   listLmStudioModels,
@@ -1922,6 +1923,9 @@ ipcMain.handle('lmstudio-server-url', () => getLmStudioServerUrl());
 ipcMain.handle('lmstudio-unload-all', () => unloadAllLmStudioModels());
 ipcMain.handle('lmstudio-auto-gpu', (_event, options: LmStudioAutoGpuOptions) =>
   autoGpuOffload(options)
+);
+ipcMain.handle('lmstudio-estimate-memory', (_event, options: LmStudioLoadOptions) =>
+  estimateLmStudioMemory(options)
 );
 
 ipcMain.handle('list-git-worktree-dirs', async (_event, dir: string) => {

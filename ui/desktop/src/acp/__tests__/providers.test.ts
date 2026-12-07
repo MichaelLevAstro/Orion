@@ -65,6 +65,7 @@ describe('ACP providers', () => {
     expect(setup[0].metadata.config_keys[0].name).toBe('ZAI_CODING_PLAN_API_KEY');
 
     const refreshed = await acpRefreshProviderDetails('zai_coding_plan');
+    expect(client.orion.providersReadinessCheck_unstable).not.toHaveBeenCalled();
     expect(client.orion.providersInventoryRefresh_unstable).toHaveBeenCalledWith({
       providerIds: ['zai_coding_plan'],
     });

@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "Memuatkan…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "Kosong sekarang: {vram} GB VRAM, {ram} GB RAM"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "Memerlukan kira-kira {vram} GB VRAM dan {ram} GB RAM"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "Model yang dimuatkan dinyahmuat dahulu, jadi memorinya dibebaskan."
+  },
   "modelLoader.model": {
     "defaultMessage": "Model"
   },

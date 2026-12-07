@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "Загрузка…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "Сейчас свободно: {vram} ГБ VRAM, {ram} ГБ RAM"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "Требуется около {vram} ГБ VRAM и {ram} ГБ RAM"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "Загруженная модель сначала выгружается, и её память освобождается."
+  },
   "modelLoader.model": {
     "defaultMessage": "Модель"
   },

@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "Chargement…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "Libre actuellement : {vram} Go de VRAM, {ram} Go de RAM"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "Nécessite environ {vram} Go de VRAM et {ram} Go de RAM"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "Le modèle chargé est d’abord déchargé, ce qui libère sa mémoire."
+  },
   "modelLoader.model": {
     "defaultMessage": "Modèle"
   },

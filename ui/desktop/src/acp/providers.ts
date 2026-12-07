@@ -166,14 +166,16 @@ export async function acpRefreshProviderDetails(
     };
   }
 
-  const readiness = await client.orion.providersReadinessCheck_unstable({ providerId });
-  throwIfAborted(signal);
-  if (!readiness.ready) {
-    return {
-      provider: providerEntryToDetails(entry),
-      connectionChecked: true,
-      readinessError: readiness.error ?? 'Provider is not ready',
-    };
+  if (entry.acp) {
+    const readiness = await client.orion.providersReadinessCheck_unstable({ providerId });
+    throwIfAborted(signal);
+    if (!readiness.ready) {
+      return {
+        provider: providerEntryToDetails(entry),
+        connectionChecked: true,
+        readinessError: readiness.error ?? 'Provider is not ready',
+      };
+    }
   }
 
   if (entry.supportsRefresh) {

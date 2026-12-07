@@ -2,7 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Cpu, Info } from 'lucide-react';
 import { defineMessages, useIntl } from '../../i18n';
 import { acpRefreshProviderDetails, acpSaveProviderConfig } from '../../acp/providers';
-import type { LmStudioLoadedModel, LmStudioModel } from '../../types/lmStudio';
+import type {
+  LmStudioLoadedModel,
+  LmStudioMemoryEstimate,
+  LmStudioModel,
+} from '../../types/lmStudio';
 import { Button } from '../ui/button';
 import {
   Dialog,
@@ -21,6 +25,15 @@ const LM_STUDIO_PROVIDER_ID = 'lmstudio';
 const DEFAULT_CONTEXT_LENGTH = 131072;
 const COMMON_CONTEXT_LENGTHS = [4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576];
 const DEFAULT_GPU = '0.64';
+const ESTIMATE_DEBOUNCE_MS = 400;
+const BYTES_PER_GB = 1024 ** 3;
+
+const formatGb = (bytes: number | null): string =>
+  bytes === null ? '?' : (bytes / BYTES_PER_GB).toFixed(1);
+
+const exceedsFreeMemory = (memory: LmStudioMemoryEstimate): boolean =>
+  memory.ramBytes > memory.freeRamBytes ||
+  (memory.freeVramBytes !== null && memory.gpuBytes > memory.freeVramBytes);
 
 const formatContextLength = (tokens: number): string =>
   tokens >= 1048576 ? `${tokens / 1048576}M` : `${tokens / 1024}K`;
@@ -82,6 +95,18 @@ const i18n = defineMessages({
     id: 'modelLoader.gpuAutoCalculating',
     defaultMessage: 'Calculating…',
   },
+  memoryNeeds: {
+    id: 'modelLoader.memoryNeeds',
+    defaultMessage: 'Needs about {vram} GB VRAM and {ram} GB RAM',
+  },
+  memoryFree: {
+    id: 'modelLoader.memoryFree',
+    defaultMessage: 'Free now: {vram} GB VRAM, {ram} GB RAM',
+  },
+  memoryWhileLoaded: {
+    id: 'modelLoader.memoryWhileLoaded',
+    defaultMessage: 'The loaded model is unloaded first, which frees its memory.',
+  },
   load: {
     id: 'modelLoader.load',
     defaultMessage: 'Load',
@@ -138,6 +163,26 @@ export function ModelLoader() {
   const [gpu, setGpu] = useState(DEFAULT_GPU);
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
+  const [memory, setMemory] = useState<LmStudioMemoryEstimate | null>(null);
+
+  useEffect(() => {
+    if (!open || !modelKey || busy !== null) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      window.electron
+        .estimateLmStudioMemory({ modelKey, contextLength, gpu: gpu.trim() })
+        .then((estimate) => {
+          if (!cancelled) setMemory(estimate);
+        })
+        .catch(() => {
+          if (!cancelled) setMemory(null);
+        });
+    }, ESTIMATE_DEBOUNCE_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [open, modelKey, contextLength, gpu, busy]);
 
   useEffect(() => {
     if (!open) return;
@@ -294,6 +339,29 @@ export function ModelLoader() {
             </Button>
           </div>
         </div>
+
+        {memory && (
+          <div
+            role="status"
+            className={`grid gap-0.5 text-sm ${
+              !current && exceedsFreeMemory(memory) ? 'text-text-danger' : 'text-text-secondary'
+            }`}
+          >
+            <span>
+              {intl.formatMessage(i18n.memoryNeeds, {
+                vram: formatGb(memory.gpuBytes),
+                ram: formatGb(memory.ramBytes),
+              })}
+            </span>
+            <span>
+              {intl.formatMessage(i18n.memoryFree, {
+                vram: formatGb(memory.freeVramBytes),
+                ram: formatGb(memory.freeRamBytes),
+              })}
+            </span>
+            {current && <span>{intl.formatMessage(i18n.memoryWhileLoaded)}</span>}
+          </div>
+        )}
 
         {error && (
           <p role="alert" className="text-sm text-text-danger">

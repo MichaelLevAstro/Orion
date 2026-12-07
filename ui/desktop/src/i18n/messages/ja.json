@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "ロード中…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "現在の空き: VRAM {vram} GB、RAM {ram} GB"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "VRAM 約{vram} GB、RAM 約{ram} GB が必要です"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "読み込み済みのモデルを先にアンロードするため、そのメモリが解放されます。"
+  },
   "modelLoader.model": {
     "defaultMessage": "モデル"
   },

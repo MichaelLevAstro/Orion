@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "加载中…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "当前可用：{vram} GB 显存，{ram} GB 内存"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "需要约 {vram} GB 显存和 {ram} GB 内存"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "会先卸载已加载的模型，从而释放其占用的内存。"
+  },
   "modelLoader.model": {
     "defaultMessage": "模型"
   },

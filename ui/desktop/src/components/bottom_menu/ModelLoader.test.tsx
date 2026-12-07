@@ -1,7 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IntlTestWrapper } from '../../i18n/test-utils';
-import type { LmStudioLoadedModel, LmStudioModel } from '../../types/lmStudio';
+import type {
+  LmStudioLoadedModel,
+  LmStudioMemoryEstimate,
+  LmStudioModel,
+} from '../../types/lmStudio';
 import { ModelLoader } from './ModelLoader';
 
 const providerApi = vi.hoisted(() => ({
@@ -31,6 +35,15 @@ const api = {
   unloadAllLmStudioModels: vi.fn<() => Promise<void>>(),
   autoLmStudioGpuOffload: vi.fn<(options: unknown) => Promise<string>>(),
   getLmStudioServerUrl: vi.fn<() => Promise<string | null>>(),
+  estimateLmStudioMemory: vi.fn<(options: unknown) => Promise<LmStudioMemoryEstimate>>(),
+};
+
+const GB = 1024 ** 3;
+const memoryEstimate: LmStudioMemoryEstimate = {
+  gpuBytes: 23.4 * GB,
+  ramBytes: 12.2 * GB,
+  freeVramBytes: 21.6 * GB,
+  freeRamBytes: 18.1 * GB,
 };
 
 function renderLoader() {
@@ -49,6 +62,7 @@ describe('ModelLoader', () => {
     api.unloadAllLmStudioModels.mockResolvedValue();
     api.autoLmStudioGpuOffload.mockResolvedValue('0.61');
     api.getLmStudioServerUrl.mockResolvedValue('http://127.0.0.1:1234');
+    api.estimateLmStudioMemory.mockResolvedValue(memoryEstimate);
     providerApi.acpSaveProviderConfig.mockResolvedValue(undefined);
     providerApi.acpRefreshProviderDetails.mockResolvedValue(undefined);
     Object.assign(window.electron, api);
@@ -125,6 +139,20 @@ describe('ModelLoader', () => {
       })
     );
     expect(await screen.findByDisplayValue('0.61')).toBeTruthy();
+  });
+
+  it('shows the memory the model needs next to what is free', async () => {
+    renderLoader();
+    fireEvent.click(await screen.findByRole('button', { name: /No model loaded/ }));
+
+    const status = await screen.findByRole('status');
+    expect(status.textContent).toContain('Needs about 23.4 GB VRAM and 12.2 GB RAM');
+    expect(status.textContent).toContain('Free now: 21.6 GB VRAM, 18.1 GB RAM');
+    expect(api.estimateLmStudioMemory).toHaveBeenCalledWith({
+      modelKey: 'qwen4-35b-a3b',
+      contextLength: 131072,
+      gpu: '0.64',
+    });
   });
 
   it('shows the error when loading fails', async () => {

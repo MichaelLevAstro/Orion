@@ -2240,6 +2240,15 @@
   "modelLoader.loading": {
     "defaultMessage": "로드 중…"
   },
+  "modelLoader.memoryFree": {
+    "defaultMessage": "현재 여유: VRAM {vram}GB, RAM {ram}GB"
+  },
+  "modelLoader.memoryNeeds": {
+    "defaultMessage": "VRAM 약 {vram}GB와 RAM {ram}GB가 필요합니다"
+  },
+  "modelLoader.memoryWhileLoaded": {
+    "defaultMessage": "로드된 모델을 먼저 언로드하므로 해당 메모리가 확보됩니다."
+  },
   "modelLoader.model": {
     "defaultMessage": "모델"
   },

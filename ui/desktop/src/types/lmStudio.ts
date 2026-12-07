@@ -21,3 +21,10 @@ export interface LmStudioLoadOptions {
   contextLength: number;
   gpu: string;
 }
+
+export interface LmStudioMemoryEstimate {
+  gpuBytes: number;
+  ramBytes: number;
+  freeVramBytes: number | null;
+  freeRamBytes: number;
+}
