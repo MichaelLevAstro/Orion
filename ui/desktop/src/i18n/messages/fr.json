@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Utiliser un autre fournisseur"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label} : {used} sur {total} Go utilisés"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Longueur du contexte (jetons)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Chargez ou déchargez des modèles dans LM Studio. Décharger libère la mémoire GPU et système, mais interrompt toute réponse en cours."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Calcul…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "À propos du GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Part du modèle exécutée sur le GPU. 1 ou max place tout sur le GPU : le plus rapide, mais il faut le plus de VRAM. 0 ou off garde tout sur le CPU. En gros, divisez la VRAM libre par la mémoire dont le modèle a besoin pour votre longueur de contexte. Baissez la valeur si le chargement échoue ou si la VRAM est saturée. Auto le fait pour vous."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Charger"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Chargé : {name} ({context} jetons)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Chargement…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Modèle"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Aucun modèle chargé"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Aucun modèle chargé pour le moment."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Modèles locaux"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio est introuvable. Installez-le et lancez-le une fois."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Tout décharger"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Déchargement…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Souhaitez-vous partager des données d'utilisation anonymes pour aider à améliorer goose ? Nous ne collectons jamais vos conversations, votre code ou vos données personnelles."
   },

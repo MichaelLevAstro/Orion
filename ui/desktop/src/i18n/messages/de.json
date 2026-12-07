@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Anderen Anbieter verwenden"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {used} von {total} GB belegt"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Kontextlänge (Token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Modelle in LM Studio laden oder entladen. Entladen gibt GPU- und Arbeitsspeicher frei, stoppt aber jede laufende Antwort."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU-Offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Wird berechnet…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Über GPU-Offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Anteil des Modells, der auf der GPU läuft. 1 oder max legt alles auf die GPU: am schnellsten, braucht aber am meisten VRAM. 0 oder off belässt alles auf der CPU. Als Faustregel teilst du den freien VRAM durch den Speicherbedarf des Modells bei deiner Kontextlänge. Senke den Wert, wenn das Laden fehlschlägt oder der VRAM ausgeht. Auto übernimmt das für dich."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Laden"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Geladen: {name} ({context} Token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Wird geladen…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Modell"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Kein Modell geladen"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Es ist kein Modell geladen."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Lokale Modelle"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio wurde nicht gefunden. Installiere es und starte es einmal."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Alle entladen"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Wird entladen…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Möchten Sie anonyme Nutzungsdaten teilen, um goose zu verbessern? Wir erfassen niemals Ihre Unterhaltungen, Ihren Code oder Ihre persönlichen Daten."
   },

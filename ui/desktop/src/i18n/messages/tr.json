@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Başka sağlayıcı kullan"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {total} GB içinde {used} GB kullanımda"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Bağlam uzunluğu (token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "LM Studio içinde modelleri yükleyin veya kaldırın. Kaldırma GPU ve sistem belleğini boşaltır, ancak sürmekte olan yanıtı durdurur."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Otomatik"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Hesaplanıyor…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "GPU offload hakkında"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Modelin GPU üzerinde çalışan kısmı. 1 veya max her şeyi GPU üzerine koyar: en hızlısıdır ama en çok VRAM gerekir. 0 veya off her şeyi CPU üzerinde tutar. Kabaca, boş VRAM değerini modelin bağlam uzunluğunuzdaki bellek ihtiyacına bölün. Yükleme başarısız olursa veya VRAM biterse değeri düşürün. Otomatik bunu sizin için hesaplar."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Yükle"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Yüklendi: {name} ({context} token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Yükleniyor…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Yüklü model yok"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Yüklü model yok."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Yerel modeller"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio bulunamadı. Kurun ve bir kez çalıştırın."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Tümünü kaldır"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Kaldırılıyor…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "goose'nin iyileştirilmesine yardımcı olmak için anonim kullanım verilerini paylaşmak ister misiniz? Konuşmalarınızı, kodlarınızı veya kişisel verilerinizi asla toplamıyoruz."
   },

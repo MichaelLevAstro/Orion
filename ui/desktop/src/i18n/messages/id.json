@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Gunakan penyedia lain"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {used} dari {total} GB digunakan"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Panjang konteks (token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Muat atau bongkar model di LM Studio. Membongkar membebaskan memori GPU dan sistem, tetapi menghentikan balasan yang sedang berjalan."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Otomatis"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Menghitung…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Tentang GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Bagian model yang berjalan di GPU. 1 atau max menaruh semuanya di GPU: tercepat, tetapi butuh VRAM paling banyak. 0 atau off menyimpan semuanya di CPU. Sebagai panduan kasar, bagi VRAM yang bebas dengan memori yang dibutuhkan model pada panjang konteks Anda. Turunkan nilainya jika pemuatan gagal atau VRAM habis. Otomatis menghitungnya untuk Anda."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Muat"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Dimuat: {name} ({context} token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Memuat…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Tidak ada model dimuat"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Tidak ada model yang dimuat."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Model lokal"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio tidak ditemukan. Instal lalu jalankan sekali."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Bongkar semua"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Membongkar…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Apakah Anda ingin membagikan data penggunaan anonim untuk membantu meningkatkan goose? Kami tidak pernah mengumpulkan percakapan, kode, atau data pribadi Anda."
   },

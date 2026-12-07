@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "別のプロバイダーを使用"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {total} GB 中 {used} GB 使用中"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "コンテキスト長（トークン）"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "LM Studio のモデルをロード/アンロードします。アンロードすると GPU とシステムのメモリが解放されますが、進行中の応答は停止します。"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU オフロード"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "自動"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "計算中…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "GPU オフロードについて"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "モデルのうち GPU で実行する割合です。1 または max はすべてを GPU に置き、最速ですが VRAM を最も使います。0 または off はすべて CPU に置きます。目安として、空き VRAM を、使用するコンテキスト長でモデルが必要とするメモリ量で割ってください。ロードに失敗する場合や VRAM が足りなくなる場合は値を下げてください。「自動」がこれを代わりに計算します。"
+  },
+  "modelLoader.load": {
+    "defaultMessage": "ロード"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "ロード済み: {name}（{context} トークン）"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "ロード中…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "モデル"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "モデル未ロード"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "モデルはロードされていません。"
+  },
+  "modelLoader.title": {
+    "defaultMessage": "ローカルモデル"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio が見つかりません。インストールして一度起動してください。"
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "すべてアンロード"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "アンロード中…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "gooseの改善のため、匿名の使用状況データを共有しますか？会話、コード、個人データは一切収集しません。"
   },

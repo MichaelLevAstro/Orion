@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Sử dụng nhà cung cấp khác"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: đang dùng {used} trên {total} GB"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Độ dài ngữ cảnh (token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Tải hoặc gỡ mô hình trong LM Studio. Gỡ mô hình giải phóng bộ nhớ GPU và hệ thống nhưng sẽ dừng mọi phản hồi đang chạy."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Tự động"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Đang tính…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Giới thiệu GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Phần của mô hình chạy trên GPU. 1 hoặc max đặt toàn bộ lên GPU: nhanh nhất nhưng cần nhiều VRAM nhất. 0 hoặc off giữ toàn bộ trên CPU. Nói đại khái, hãy chia VRAM trống cho dung lượng bộ nhớ mô hình cần ở độ dài ngữ cảnh của bạn. Hạ giá trị nếu tải thất bại hoặc hết VRAM. Tự động sẽ tính giúp bạn."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Tải"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Đã tải: {name} ({context} token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Đang tải…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Mô hình"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Chưa tải mô hình"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Chưa có mô hình nào được tải."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Mô hình cục bộ"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "Không tìm thấy LM Studio. Hãy cài đặt và chạy một lần."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Gỡ tất cả"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Đang gỡ…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Bạn có muốn chia sẻ dữ liệu sử dụng ẩn danh để giúp cải thiện goose không? Chúng tôi không bao giờ thu thập các cuộc trò chuyện, mã hoặc dữ liệu cá nhân của bạn."
   },

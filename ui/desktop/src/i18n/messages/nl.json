@@ -4631,6 +4631,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Andere provider gebruiken"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {used} van {total} GB in gebruik"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Contextlengte (tokens)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Laad modellen in LM Studio of ontlaad ze. Ontladen maakt GPU- en systeemgeheugen vrij, maar stopt elk lopend antwoord."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU-offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Berekenen…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Over GPU-offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Het deel van het model dat op de GPU draait. 1 of max zet alles op de GPU: het snelst, maar vraagt het meeste VRAM. 0 of off houdt alles op de CPU. Als vuistregel deel je het vrije VRAM door het geheugen dat het model nodig heeft bij jouw contextlengte. Verlaag de waarde als laden mislukt of het VRAM opraakt. Auto rekent dit voor je uit."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Laden"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Geladen: {name} ({context} tokens)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Laden…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Geen model geladen"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Er is geen model geladen."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Lokale modellen"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio is niet gevonden. Installeer het en start het één keer."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Alles ontladen"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Ontladen…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Wil je anonieme gebruiksgegevens delen om goose beter te maken? We verzamelen nooit je gesprekken, je code of persoonlijke gegevens."
   },

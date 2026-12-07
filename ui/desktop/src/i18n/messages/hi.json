@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "अन्य प्रदाता का उपयोग करें"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {total} GB में से {used} GB उपयोग में"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "संदर्भ लंबाई (टोकन)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "LM Studio में मॉडल लोड या अनलोड करें। अनलोड करने से GPU और सिस्टम मेमोरी खाली होती है, लेकिन चल रहा कोई भी उत्तर रुक जाता है।"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU ऑफ़लोड"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "ऑटो"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "गणना हो रही है…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "GPU ऑफ़लोड के बारे में"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "मॉडल का वह हिस्सा जो GPU पर चलता है। 1 या max सब कुछ GPU पर रखता है: सबसे तेज़, पर सबसे ज़्यादा VRAM चाहिए। 0 या off सब कुछ CPU पर रखता है। मोटे तौर पर, खाली VRAM को आपकी संदर्भ लंबाई पर मॉडल की मेमोरी ज़रूरत से भाग दें। लोड विफल हो या VRAM खत्म हो तो मान घटाएँ। ऑटो यह आपके लिए कर देता है।"
+  },
+  "modelLoader.load": {
+    "defaultMessage": "लोड करें"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "लोड किया गया: {name} ({context} टोकन)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "लोड हो रहा है…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "मॉडल"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "कोई मॉडल लोड नहीं"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "कोई मॉडल लोड नहीं है।"
+  },
+  "modelLoader.title": {
+    "defaultMessage": "लोकल मॉडल"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio नहीं मिला। इसे इंस्टॉल करें और एक बार चलाएँ।"
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "सभी अनलोड करें"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "अनलोड हो रहा है…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "क्या आप goose को बेहतर बनाने में सहायता के लिए अनाम उपयोग डेटा साझा करना चाहेंगे? हम कभी भी आपकी बातचीत, कोड या व्यक्तिगत डेटा एकत्र नहीं करते हैं।"
   },

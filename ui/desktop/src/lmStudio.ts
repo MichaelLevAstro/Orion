@@ -1,0 +1,239 @@
+import { execFile } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { readVram } from './systemMetrics';
+import type {
+  LmStudioAutoGpuOptions,
+  LmStudioLoadedModel,
+  LmStudioLoadOptions,
+  LmStudioModel,
+} from './types/lmStudio';
+
+const QUICK_TIMEOUT_MS = 10_000;
+const LOAD_TIMEOUT_MS = 10 * 60_000;
+const MIN_CONTEXT_LENGTH = 512;
+const MODEL_TTL_SECONDS = 24 * 60 * 60;
+const GPU_RATIO = /^(off|max|0(\.\d+)?|1(\.0+)?)$/;
+
+function parseJsonArray(stdout: string): Record<string, unknown>[] {
+  try {
+    const parsed: unknown = JSON.parse(stdout);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function parseLmsModels(stdout: string): LmStudioModel[] {
+  return parseJsonArray(stdout)
+    .filter((entry) => entry.type === 'llm' && typeof entry.modelKey === 'string')
+    .map((entry) => ({
+      modelKey: entry.modelKey as string,
+      displayName:
+        typeof entry.displayName === 'string' ? entry.displayName : (entry.modelKey as string),
+      sizeBytes: typeof entry.sizeBytes === 'number' ? entry.sizeBytes : 0,
+      maxContextLength: typeof entry.maxContextLength === 'number' ? entry.maxContextLength : 0,
+    }));
+}
+
+export function parseLmsLoaded(stdout: string): LmStudioLoadedModel[] {
+  return parseJsonArray(stdout)
+    .filter((entry) => typeof entry.identifier === 'string')
+    .map((entry) => ({
+      identifier: entry.identifier as string,
+      modelKey: typeof entry.modelKey === 'string' ? entry.modelKey : (entry.identifier as string),
+      contextLength: typeof entry.contextLength === 'number' ? entry.contextLength : null,
+    }));
+}
+
+export function validateLoadOptions(
+  options: LmStudioLoadOptions,
+  models: LmStudioModel[]
+): string | null {
+  const model = models.find((candidate) => candidate.modelKey === options.modelKey);
+  if (!model) {
+    return `Unknown model: ${options.modelKey}`;
+  }
+  if (!GPU_RATIO.test(options.gpu)) {
+    return 'GPU offload must be "off", "max" or a number between 0 and 1';
+  }
+  const { contextLength } = options;
+  if (!Number.isInteger(contextLength) || contextLength < MIN_CONTEXT_LENGTH) {
+    return `Context length must be a whole number of at least ${MIN_CONTEXT_LENGTH}`;
+  }
+  if (model.maxContextLength > 0 && contextLength > model.maxContextLength) {
+    return `Context length exceeds the model maximum of ${model.maxContextLength}`;
+  }
+  return null;
+}
+
+export function parseServerPort(stdout: string): number | null {
+  try {
+    const status: unknown = JSON.parse(stdout);
+    if (typeof status !== 'object' || status === null) return null;
+    const { running, port } = status as { running?: unknown; port?: unknown };
+    return running === true && typeof port === 'number' ? port : null;
+  } catch {
+    return null;
+  }
+}
+
+const BYTES_PER_UNIT: Record<string, number> = {
+  KiB: 1024,
+  MiB: 1024 ** 2,
+  GiB: 1024 ** 3,
+  KB: 1000,
+  MB: 1000 ** 2,
+  GB: 1000 ** 3,
+};
+
+export function parseEstimatedGpuBytes(stdout: string): number | null {
+  const match = /Estimated GPU Memory:\s+([\d.,]+)\s*([KMG]i?B)/.exec(stdout);
+  if (!match) {
+    return null;
+  }
+  const value = Number(match[1].replace(/,/g, ''));
+  return Number.isFinite(value) ? value * BYTES_PER_UNIT[match[2]] : null;
+}
+
+function lmsExecutable(): string {
+  const bundled = path.join(
+    os.homedir(),
+    '.lmstudio',
+    'bin',
+    process.platform === 'win32' ? 'lms.exe' : 'lms'
+  );
+  return fs.existsSync(bundled) ? bundled : 'lms';
+}
+
+function runLms(args: string[], timeout: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    execFile(
+      lmsExecutable(),
+      args,
+      { timeout, windowsHide: true, maxBuffer: 16 * 1024 * 1024 },
+      (error, stdout, stderr) => {
+        if (error) {
+          reject(new Error(stderr.trim() || stdout.trim() || error.message));
+        } else {
+          resolve(stdout);
+        }
+      }
+    );
+  });
+}
+
+// No-op when LM Studio is already running; otherwise starts its headless daemon.
+async function ensureDaemon(): Promise<void> {
+  await runLms(['daemon', 'up'], LOAD_TIMEOUT_MS).catch(() => undefined);
+}
+
+export async function listLmStudioModels(): Promise<LmStudioModel[]> {
+  await ensureDaemon();
+  return parseLmsModels(await runLms(['ls', '--json'], QUICK_TIMEOUT_MS));
+}
+
+export async function getLmStudioLoaded(): Promise<LmStudioLoadedModel[]> {
+  try {
+    return parseLmsLoaded(await runLms(['ps', '--json'], QUICK_TIMEOUT_MS));
+  } catch {
+    return [];
+  }
+}
+
+export async function loadLmStudioModel(options: LmStudioLoadOptions): Promise<void> {
+  const invalid = validateLoadOptions(options, await listLmStudioModels());
+  if (invalid) {
+    throw new Error(invalid);
+  }
+  await unloadAllLmStudioModels();
+  await runLms(
+    [
+      'load',
+      options.modelKey,
+      '--yes',
+      '--gpu',
+      options.gpu,
+      '--context-length',
+      String(options.contextLength),
+      '--parallel',
+      '1',
+      '--ttl',
+      String(MODEL_TTL_SECONDS),
+      '--identifier',
+      options.modelKey,
+    ],
+    LOAD_TIMEOUT_MS
+  );
+  await runLms(['server', 'start'], QUICK_TIMEOUT_MS);
+}
+
+export async function unloadAllLmStudioModels(): Promise<void> {
+  await runLms(['unload', '--all'], QUICK_TIMEOUT_MS);
+}
+
+function gpuArgument(percent: number): string {
+  if (percent >= 100) return 'max';
+  if (percent <= 0) return 'off';
+  return (percent / 100).toFixed(2);
+}
+
+async function estimateGpuBytes(options: LmStudioAutoGpuOptions, percent: number): Promise<number> {
+  const stdout = await runLms(
+    [
+      'load',
+      options.modelKey,
+      '--estimate-only',
+      '--gpu',
+      gpuArgument(percent),
+      '--context-length',
+      String(options.contextLength),
+    ],
+    QUICK_TIMEOUT_MS
+  );
+  const bytes = parseEstimatedGpuBytes(stdout);
+  if (bytes === null) {
+    throw new Error('Could not read the GPU memory estimate from LM Studio');
+  }
+  return bytes;
+}
+
+// LM Studio's estimate runs slightly above real use, so fitting it inside the
+// currently free VRAM leaves headroom without a separate safety margin.
+export async function autoGpuOffload(options: LmStudioAutoGpuOptions): Promise<string> {
+  const invalid = validateLoadOptions({ ...options, gpu: 'max' }, await listLmStudioModels());
+  if (invalid) {
+    throw new Error(invalid);
+  }
+  if ((await getLmStudioLoaded()).length > 0) {
+    throw new Error('Unload the current model first so free GPU memory can be measured.');
+  }
+  const vram = await readVram();
+  if (!vram) {
+    throw new Error('Could not read GPU memory (nvidia-smi not found).');
+  }
+  const freeBytes = vram.totalBytes - vram.usedBytes;
+  const fits = async (percent: number) => (await estimateGpuBytes(options, percent)) <= freeBytes;
+
+  if (await fits(100)) {
+    return gpuArgument(100);
+  }
+  let fitting = 0;
+  let tooBig = 100;
+  while (tooBig - fitting > 1) {
+    const middle = Math.floor((fitting + tooBig) / 2);
+    if (await fits(middle)) {
+      fitting = middle;
+    } else {
+      tooBig = middle;
+    }
+  }
+  return gpuArgument(fitting);
+}
+
+// Numeric loopback address: "localhost" can resolve to IPv6 first, and LM Studio only listens on IPv4.
+export async function getLmStudioServerUrl(): Promise<string | null> {
+  const port = parseServerPort(await runLms(['server', 'status', '--json'], QUICK_TIMEOUT_MS));
+  return port === null ? null : `http://127.0.0.1:${port}`;
+}

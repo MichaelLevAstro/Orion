@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Gunakan penyedia lain"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {used} daripada {total} GB digunakan"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Panjang konteks (token)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Muatkan atau nyahmuat model dalam LM Studio. Nyahmuat membebaskan memori GPU dan sistem tetapi menghentikan sebarang balasan yang sedang berjalan."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Mengira…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Tentang GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Bahagian model yang berjalan pada GPU. 1 atau max meletakkan semuanya pada GPU: paling pantas tetapi memerlukan VRAM paling banyak. 0 atau off mengekalkan semuanya pada CPU. Sebagai panduan kasar, bahagikan VRAM bebas dengan memori yang diperlukan model pada panjang konteks anda. Rendahkan nilai jika pemuatan gagal atau VRAM habis. Auto mengiranya untuk anda."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Muatkan"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Dimuatkan: {name} ({context} token)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Memuatkan…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Tiada model dimuatkan"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Tiada model dimuatkan."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Model tempatan"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio tidak dijumpai. Pasang dan jalankan sekali."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Nyahmuat semua"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Menyahmuat…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Adakah anda ingin berkongsi data penggunaan tanpa nama untuk membantu menambah baik goose? Kami tidak pernah mengumpul perbualan, kod, atau data peribadi anda."
   },

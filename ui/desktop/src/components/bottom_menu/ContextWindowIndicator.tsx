@@ -32,7 +32,7 @@ export function ContextWindowIndicator({
   const used = formatTokenCount(totalTokens);
   const limit = formatTokenCount(tokenLimit);
   const content = (
-    <span className={`text-xs font-mono ${getTextColor(percentage)}`}>
+    <span className={`whitespace-nowrap text-xs font-mono ${getTextColor(percentage)}`}>
       {used} / {limit}
     </span>
   );

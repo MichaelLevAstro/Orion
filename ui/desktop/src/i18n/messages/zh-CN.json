@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "使用其他提供商"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}：已使用 {used} / {total} GB"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "上下文长度（token）"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "在 LM Studio 中加载或卸载模型。卸载会释放 GPU 和系统内存，但会中断正在进行的回复。"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "自动"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "计算中…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "关于 GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "模型运行在 GPU 上的比例。1 或 max 会把全部放在 GPU 上：速度最快，但需要最多显存。0 或 off 会全部留在 CPU 上。粗略做法是用可用显存除以模型在你所选上下文长度下所需的内存。如果加载失败或显存不足，请调低该值。“自动”会替你完成计算。"
+  },
+  "modelLoader.load": {
+    "defaultMessage": "加载"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "已加载：{name}（{context} 个 token）"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "加载中…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "模型"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "未加载模型"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "当前没有加载模型。"
+  },
+  "modelLoader.title": {
+    "defaultMessage": "本地模型"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "未找到 LM Studio。请安装并运行一次。"
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "全部卸载"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "卸载中…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "是否愿意分享匿名使用数据帮助改进 goose？我们绝不采集你的对话、代码或个人数据。"
   },

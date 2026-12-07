@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Использовать другого провайдера"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: используется {used} из {total} ГБ"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Длина контекста (токены)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Загружайте и выгружайте модели в LM Studio. Выгрузка освобождает память GPU и системы, но прерывает текущий ответ."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Авто"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Расчёт…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "О GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Доля модели, которая работает на GPU. 1 или max помещает всё на GPU: быстрее всего, но нужно больше всего VRAM. 0 или off оставляет всё на CPU. Ориентировочно разделите свободную VRAM на объём памяти, который нужен модели при вашей длине контекста. Уменьшите значение, если загрузка не удаётся или VRAM заканчивается. Авто делает это за вас."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Загрузить"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Загружено: {name} ({context} токенов)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Загрузка…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Модель"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Модель не загружена"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "Ни одна модель не загружена."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Локальные модели"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio не найден. Установите его и запустите один раз."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Выгрузить все"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Выгрузка…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Хотите поделиться анонимными данными об использовании, чтобы помочь улучшить goose? Мы никогда не собираем ваши разговоры, код или персональные данные."
   },

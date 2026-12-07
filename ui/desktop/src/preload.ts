@@ -3,6 +3,13 @@ import type { AcpConnectionInfo } from './gooseServeLeaseRegistry';
 import { Recipe } from './recipe';
 import type { GooseApp } from './types/apps';
 import type { StartRecipePayload } from './types/recipeDeepLink';
+import type { SystemMetrics } from './types/systemMetrics';
+import type {
+  LmStudioAutoGpuOptions,
+  LmStudioLoadedModel,
+  LmStudioLoadOptions,
+  LmStudioModel,
+} from './types/lmStudio';
 import type { Settings, SettingKey } from './utils/settings';
 import { defaultSettings } from './utils/settings';
 import type { OpenExternalUrlResult } from './utils/urlSecurity';
@@ -183,6 +190,13 @@ type ElectronAPI = {
   closeApp: (appName: string) => Promise<void>;
   addRecentDir: (dir: string) => Promise<boolean>;
   listRecentDirs: () => Promise<string[]>;
+  getSystemMetrics: () => Promise<SystemMetrics>;
+  listLmStudioModels: () => Promise<LmStudioModel[]>;
+  getLmStudioLoaded: () => Promise<LmStudioLoadedModel[]>;
+  loadLmStudioModel: (options: LmStudioLoadOptions) => Promise<void>;
+  unloadAllLmStudioModels: () => Promise<void>;
+  getLmStudioServerUrl: () => Promise<string | null>;
+  autoLmStudioGpuOffload: (options: LmStudioAutoGpuOptions) => Promise<string>;
   listGitWorktreeDirs: (dir: string) => Promise<string[]>;
   getGitBranchInfo: (dir: string) => Promise<{ branch: string } | null>;
   listGitBranches: (dir: string) => Promise<string[]>;
@@ -354,6 +368,15 @@ const electronAPI: ElectronAPI = {
   closeApp: (appName: string) => ipcRenderer.invoke('close-app', appName),
   addRecentDir: (dir: string) => ipcRenderer.invoke('add-recent-dir', dir),
   listRecentDirs: () => ipcRenderer.invoke('list-recent-dirs'),
+  getSystemMetrics: () => ipcRenderer.invoke('get-system-metrics'),
+  listLmStudioModels: () => ipcRenderer.invoke('lmstudio-list-models'),
+  getLmStudioLoaded: () => ipcRenderer.invoke('lmstudio-get-loaded'),
+  loadLmStudioModel: (options: LmStudioLoadOptions) =>
+    ipcRenderer.invoke('lmstudio-load', options),
+  unloadAllLmStudioModels: () => ipcRenderer.invoke('lmstudio-unload-all'),
+  getLmStudioServerUrl: () => ipcRenderer.invoke('lmstudio-server-url'),
+  autoLmStudioGpuOffload: (options: LmStudioAutoGpuOptions) =>
+    ipcRenderer.invoke('lmstudio-auto-gpu', options),
   listGitWorktreeDirs: (dir: string) => ipcRenderer.invoke('list-git-worktree-dirs', dir),
   getGitBranchInfo: (dir: string) => ipcRenderer.invoke('get-git-branch-info', dir),
   listGitBranches: (dir: string) => ipcRenderer.invoke('list-git-branches', dir),

@@ -4436,6 +4436,66 @@
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Usar otro proveedor"
   },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {used} de {total} GB en uso"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
+  },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Longitud de contexto (tokens)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Carga o descarga modelos en LM Studio. Descargar libera memoria de GPU y del sistema, pero detiene cualquier respuesta en curso."
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Calculando…"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "Acerca de GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Proporción del modelo que se ejecuta en la GPU. 1 o max lo pone todo en la GPU: es lo más rápido, pero requiere más VRAM. 0 u off lo deja todo en la CPU. Como guía, divide la VRAM libre entre la memoria que necesita el modelo con tu longitud de contexto. Baja el valor si la carga falla o se agota la VRAM. Auto lo calcula por ti."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Cargar"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Cargado: {name} ({context} tokens)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Cargando…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Modelo"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "Ningún modelo cargado"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "No hay ningún modelo cargado."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Modelos locales"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "No se encontró LM Studio. Instálalo y ábrelo una vez."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Descargar todo"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Descargando…"
+  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "¿Te gustaría compartir datos de uso anónimos para ayudar a mejorar goose? Nunca recopilamos tus conversaciones, código ni datos personales."
   },

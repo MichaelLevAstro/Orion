@@ -2270,6 +2270,57 @@
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Provider name lookup"
   },
+  "modelLoader.contextLength": {
+    "defaultMessage": "Context length (tokens)"
+  },
+  "modelLoader.description": {
+    "defaultMessage": "Load or unload models in LM Studio. Unloading frees GPU and system memory but stops any reply in progress."
+  },
+  "modelLoader.gpuAuto": {
+    "defaultMessage": "Auto"
+  },
+  "modelLoader.gpuAutoCalculating": {
+    "defaultMessage": "Calculating…"
+  },
+  "modelLoader.gpuOffload": {
+    "defaultMessage": "GPU offload"
+  },
+  "modelLoader.gpuOffloadAbout": {
+    "defaultMessage": "About GPU offload"
+  },
+  "modelLoader.gpuOffloadHelp": {
+    "defaultMessage": "Share of the model that runs on the GPU. 1 or max puts all of it on the GPU: fastest, but needs the most VRAM. 0 or off keeps it all on the CPU. As a rough guide, divide your free VRAM by the memory the model needs at your context length. Lower the value if loading fails or VRAM runs out. Auto does this for you."
+  },
+  "modelLoader.load": {
+    "defaultMessage": "Load"
+  },
+  "modelLoader.loadedNow": {
+    "defaultMessage": "Loaded: {name} ({context} tokens)"
+  },
+  "modelLoader.loading": {
+    "defaultMessage": "Loading…"
+  },
+  "modelLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "modelLoader.none": {
+    "defaultMessage": "No model loaded"
+  },
+  "modelLoader.nothingLoaded": {
+    "defaultMessage": "No model is loaded."
+  },
+  "modelLoader.title": {
+    "defaultMessage": "Local models"
+  },
+  "modelLoader.unavailable": {
+    "defaultMessage": "LM Studio was not found. Install it and run it once."
+  },
+  "modelLoader.unload": {
+    "defaultMessage": "Unload all"
+  },
+  "modelLoader.unloading": {
+    "defaultMessage": "Unloading…"
+  },
   "modelSettingsButtons.configureProviders": {
     "defaultMessage": "Configure providers"
   },
@@ -4630,6 +4681,15 @@
   },
   "switchModelModal.useOtherProvider": {
     "defaultMessage": "Use other provider"
+  },
+  "systemMemoryBars.ram": {
+    "defaultMessage": "RAM"
+  },
+  "systemMemoryBars.usage": {
+    "defaultMessage": "{label}: {used} of {total} GB in use"
+  },
+  "systemMemoryBars.vram": {
+    "defaultMessage": "VRAM"
   },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Would you like to share anonymous usage data to help improve goose? We never collect your conversations, code, or personal data."

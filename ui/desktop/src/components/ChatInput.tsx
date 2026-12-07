@@ -22,6 +22,7 @@ import MentionPopover, { DisplayItemWithMatch } from './MentionPopover';
 import { COST_TRACKING_ENABLED } from '../updates';
 import { CostTracker } from './bottom_menu/CostTracker';
 import { ContextWindowIndicator } from './bottom_menu/ContextWindowIndicator';
+import { ModelLoader } from './bottom_menu/ModelLoader';
 import { ContextXrayDialog } from './context_xray/ContextXrayDialog';
 import { DroppedFile, useFileDrop } from '../hooks/useFileDrop';
 import { Recipe } from '../recipe';
@@ -1720,6 +1721,8 @@ export default function ChatInput({
                 provider={effectiveProvider}
               />
             )}
+
+            <ModelLoader />
 
             {/* Right: context window indicator */}
             <ContextWindowIndicator

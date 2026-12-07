@@ -52,6 +52,16 @@ import {
   updateTrayMenu,
 } from './utils/autoUpdater';
 import { UPDATES_ENABLED } from './updates';
+import { readSystemMetrics } from './systemMetrics';
+import {
+  autoGpuOffload,
+  getLmStudioLoaded,
+  getLmStudioServerUrl,
+  listLmStudioModels,
+  loadLmStudioModel,
+  unloadAllLmStudioModels,
+} from './lmStudio';
+import type { LmStudioAutoGpuOptions, LmStudioLoadOptions } from './types/lmStudio';
 import './utils/gitBranchIpc';
 import './utils/recipeHash';
 import type { GooseApp } from './types/apps';
@@ -302,7 +312,7 @@ if (started) app.quit();
 // The installer's shortcuts carry this AppUserModelID (electron-builder appId). The running app
 // must use the same one so Windows groups it with them on the taskbar and shows its notifications.
 if (process.platform === 'win32') {
-  app.setAppUserModelId('com.electron.goose');
+  app.setAppUserModelId('com.electron.orion');
 }
 
 // Certificate trust for active backend leases. Renderer requests and
@@ -720,7 +730,7 @@ app.on('open-url', async (_event, url) => {
 app.on('will-finish-launching', () => {
   if (process.platform === 'darwin') {
     app.setAboutPanelOptions({
-      applicationName: 'Goose',
+      applicationName: 'Orion',
       applicationVersion: app.getVersion(),
     });
   }
@@ -775,7 +785,7 @@ async function handleFileOpen(filePath: string) {
 
     // Show user-friendly error notification
     new Notification({
-      title: 'Goose',
+      title: 'Orion',
       body: `Could not open directory: ${path.basename(filePath)}`,
     }).show();
   }
@@ -1911,6 +1921,19 @@ ipcMain.handle('add-recent-dir', (_event, dir: string) => {
 ipcMain.handle('list-recent-dirs', () => {
   return loadRecentDirs();
 });
+
+ipcMain.handle('get-system-metrics', () => readSystemMetrics());
+
+ipcMain.handle('lmstudio-list-models', () => listLmStudioModels());
+ipcMain.handle('lmstudio-get-loaded', () => getLmStudioLoaded());
+ipcMain.handle('lmstudio-load', (_event, options: LmStudioLoadOptions) =>
+  loadLmStudioModel(options)
+);
+ipcMain.handle('lmstudio-server-url', () => getLmStudioServerUrl());
+ipcMain.handle('lmstudio-unload-all', () => unloadAllLmStudioModels());
+ipcMain.handle('lmstudio-auto-gpu', (_event, options: LmStudioAutoGpuOptions) =>
+  autoGpuOffload(options)
+);
 
 ipcMain.handle('list-git-worktree-dirs', async (_event, dir: string) => {
   return await listGitWorktreeDirs(dir);
