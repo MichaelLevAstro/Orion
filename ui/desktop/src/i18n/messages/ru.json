@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "Показывать только рекомендуемые"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "Лучше всего для вашего компьютера"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "Отменить скачивание"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "Проверка доступных моделей..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "Скачать {modelId} ({size})"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "Скачивание {modelId}"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "Не удалось загрузить доступные модели. Повторите попытку."
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "Не удалось начать скачивание. Повторите попытку."
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "Скрыть другие размеры"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "Локальные модели хранят всё на вашем компьютере для полной приватности. Производительность и размер контекстного окна могут отличаться от облачных провайдеров в зависимости от оборудования и размера модели."
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "Соединение для скачивания потеряно. Повторите попытку."
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "Модель не найдена"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "Готово"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "Выберите модель"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "Показать другие размеры ({count})"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "Начало скачивания..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "Повторить попытку"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "Использовать {modelId}"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "Копировать код"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "Сервер может запускаться или быть временно недоступен."
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Не удалось подключиться к серверу Orion"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "Повторить"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "Ваш локальный ИИ-агент. Подключите провайдера ИИ-модели, чтобы начать."
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Добро пожаловать в orion"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "Все готово для начала работы с orion."
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "Подключено к {providerName}"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "Начать"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "Локальная модель готова"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "Закрыть"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "Выберите формат API и провайдера. Мы автоматически заполним конфигурацию."
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "Откроется окно браузера для завершения входа."
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "Настройка..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "Продолжить"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "и введите:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Копировать"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "Откроется окно браузера. Код подтверждения появится здесь — введите его, чтобы завершить вход."
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Перейдите на"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "Нет API-ключа?"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "Войти через {providerName}"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "Вход..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "Добавьте API-ключи для этого провайдера, чтобы интегрировать его в orion"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "Логотип {providerName}"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "Добавить пользовательского провайдера"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "Добавить пользовательского провайдера"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "Подключиться к провайдеру"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "Подключите OpenAI, Anthropic, Google и т. д."
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "Скачайте модель и запускайте её полностью на своем компьютере. Без API-ключей и учетных записей."
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "Выберите провайдера"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "Использовать локальную модель"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "Настройки конфигурации провайдера"

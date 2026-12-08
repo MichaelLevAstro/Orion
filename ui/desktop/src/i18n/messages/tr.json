@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "Yalnızca önerilenleri göster"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "Makineniz için en iyisi"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "İndirmeyi İptal Et"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "Mevcut modeller kontrol ediliyor..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "{modelId}'yi ({size}) indirin"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "{modelId} indiriliyor"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "Mevcut modeller yüklenemedi. Lütfen tekrar deneyin."
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "İndirme işlemi başlatılamadı. Lütfen tekrar deneyin."
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "Diğer boyutları gizle"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "Yerel modeller, tam gizlilik için her şeyi makinenizde tutar. Performans ve bağlam penceresi boyutu, donanım ve model boyutunuza bağlı olarak bulut sağlayıcılara göre farklılık gösterebilir."
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "İndirmek için bağlantı kesildi. Lütfen tekrar deneyin."
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "Model bulunamadı"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "Hazır"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "Bir model seçin"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "{count} diğer boyutları göster"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "İndirme başlatılıyor..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "Tekrar Deneyin"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "{modelId}'yi kullanın"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "Kodu kopyala"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "Sunucu başlatılıyor veya geçici olarak kullanılamıyor olabilir."
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Orion sunucusuna bağlanılamıyor"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "Yeniden dene"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "Yerel AI temsilciniz. Başlamak için bir AI model sağlayıcısına bağlanın."
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "orion'a hoş geldiniz"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "orion'yi kullanmaya başlamaya hazırsınız."
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "{providerName}'ye bağlanıldı"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "Başlayın"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "Yerli model hazır"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "Kapat"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "Bir API formatı ve sağlayıcı seçin. Yapılandırmayı sizin için otomatik olarak dolduracağız."
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "Oturum açma işlemini tamamlamanız için bir tarayıcı penceresi açılacaktır."
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "Yapılandırılıyor..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "Devam et"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "ve girin:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Kopyala"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "Bir tarayıcı penceresi açılacak. Doğrulama kodu burada görünecek; oturum açmayı tamamlamak için kodu girin."
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Ziyaret edin"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "API anahtarınız yok mu?"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "{providerName} ile oturum açın"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "Oturum açılıyor..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "Bu sağlayıcının orion'a entegre olması için API anahtarlarınızı ekleyin"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "{providerName} logosu"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "Özel bir sağlayıcı ekleyin"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "Özel Sağlayıcı Ekle"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "Bir Sağlayıcıya Bağlan"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "OpenAI, Anthropic, Google, vb.'yi bağlayın"
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "Bir model indirin ve tamamen makinenizde çalıştırın. API anahtarı yok, hesap yok."
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "Bir sağlayıcı seçin"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "Yerel Bir Model Kullanın"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "Sağlayıcı Yapılandırma Ayarları"

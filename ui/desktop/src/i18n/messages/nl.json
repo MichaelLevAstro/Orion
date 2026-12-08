@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "Alleen aanbevolen tonen"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "Beste keuze voor jouw machine"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "Download afbreken"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "Bezig met controleren welke modellen er zijn..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "{modelId} downloaden ({size})"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "Bezig met downloaden van {modelId}"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "Beschikbare modellen laden mislukt. Probeer het opnieuw."
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "Download starten mislukt. Probeer het opnieuw."
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "Andere maten verbergen"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "Bij lokale modellen blijft alles op je eigen machine, dus volledig privé. Hoe snel het is en hoe groot het contextvenster is, hangt af van je hardware en het model; dat kan minder zijn dan bij providers in de cloud."
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "Verbinding met de download verbroken. Probeer het opnieuw."
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "Model niet gevonden"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "Klaar"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "Kies een model"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "{count} andere maten tonen"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "Download wordt gestart..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "Opnieuw proberen"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "{modelId} gebruiken"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "Code kopiëren"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "De server is misschien aan het opstarten of even niet bereikbaar."
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Geen verbinding met de Orion-server"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "Opnieuw proberen"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "Je eigen AI-agent op deze machine. Verbind met een provider van AI-modellen om te beginnen."
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Welkom bij orion"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "Je kunt aan de slag met orion."
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "Verbonden met {providerName}"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "Aan de slag"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "Lokaal model klaar"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "Sluiten"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "Kies een API-formaat en een provider. Wij vullen de configuratie voor je in."
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "Er gaat een browservenster open waarin je kunt inloggen."
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "Bezig met instellen..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "Doorgaan"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "en vul in:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Kopiëren"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "Er gaat een browservenster open. De verificatiecode komt hier te staan, zodat je hem kunt invullen om het inloggen af te maken."
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Ga naar"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "Nog geen API-sleutel?"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "Inloggen met {providerName}"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "Bezig met inloggen..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "Voeg je API-sleutel(s) voor deze provider toe om hem in orion te gebruiken"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "logo van {providerName}"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "Een eigen provider toevoegen"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "Eigen provider toevoegen"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "Verbinden met een provider"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "Verbind met OpenAI, Anthropic, Google, enz."
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "Download een model en laat het op dit apparaat draaien. Geen API-sleutel of account nodig."
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "Kies een provider"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "Een lokaal model gebruiken"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "Providerconfiguratie"

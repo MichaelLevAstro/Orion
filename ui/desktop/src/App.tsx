@@ -12,7 +12,6 @@ import {
 } from './acp/errors';
 import { toast, ToastContainer } from 'react-toastify';
 import AnnouncementModal from './components/AnnouncementModal';
-import OnboardingGuard from './components/onboarding/OnboardingGuard';
 import { createSession } from './sessions';
 import { acpListSessions, acpDeleteSession, acpGetSessionListItem } from './acp/sessions';
 import { acpChatSessionStore } from './acp/chatSessionStore';
@@ -675,11 +674,9 @@ export function AppInner() {
             <Route
               path="/"
               element={
-                <OnboardingGuard>
-                  <ChatProvider chat={chat} setChat={setChat} contextKey="hub">
-                    <AppLayout activeSessions={activeSessions} liveVoice={liveVoice} />
-                  </ChatProvider>
-                </OnboardingGuard>
+                <ChatProvider chat={chat} setChat={setChat} contextKey="hub">
+                  <AppLayout activeSessions={activeSessions} liveVoice={liveVoice} />
+                </ChatProvider>
               }
             >
               <Route

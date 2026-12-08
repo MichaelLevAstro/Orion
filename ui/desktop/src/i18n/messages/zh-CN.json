@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "仅显示推荐"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "最适合你的机器"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "取消下载"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "正在检查可用模型…"
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "下载 {modelId}（{size}）"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "正在下载 {modelId}"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "加载可用模型失败，请重试。"
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "启动下载失败，请重试。"
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "隐藏其他规格"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "本地模型让一切都在你的机器上运行，完全保护隐私。性能和上下文窗口大小可能因硬件和模型规模而与云端提供商有差异。"
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "下载连接中断，请重试。"
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "未找到模型"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "就绪"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "选择一个模型"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "显示另外 {count} 个规格"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "开始下载…"
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "重试"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "使用 {modelId}"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "复制代码"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "服务器可能正在启动或暂时不可用。"
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "无法连接到 Orion 服务器"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "重试"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "你的本地 AI agent。连接 AI 模型提供商即可开始。"
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "欢迎使用 orion"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "一切就绪，可以开始使用 orion 了。"
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "已连接到 {providerName}"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "开始使用"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "本地模型就绪"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "关闭"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "选择 API 格式和提供商，我们会为你自动填充配置。"
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "将打开浏览器窗口，请完成登录。"
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "配置中…"
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "继续"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "并输入："
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "复制"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "将打开浏览器窗口。验证码会显示在此处，输入验证码即可完成登录。"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "访问"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "没有 API 密钥？"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "使用 {providerName} 登录"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "登录中…"
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "添加此提供商的 API 密钥以接入 orion"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "{providerName} 徽标"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "添加自定义提供商"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "添加自定义提供商"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "连接提供商"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "连接 OpenAI、Anthropic、Google 等"
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "下载模型并完全运行在你的机器上。无需 API 密钥，无需账号。"
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "选择提供商"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "使用本地模型"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "提供商配置项"

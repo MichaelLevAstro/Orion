@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "Show recommended only"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "Best for your machine"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "Cancel Download"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "Checking available models..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "Download {modelId} ({size})"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "Downloading {modelId}"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "Failed to load available models. Please try again."
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "Failed to start download. Please try again."
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "Hide other sizes"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "Local models keep everything on your machine for full privacy. Performance and context window size may vary compared to cloud providers depending on your hardware and model size."
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "Lost connection to download. Please try again."
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "Model not found"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "Ready"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "Select a model"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "Show {count} other sizes"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "Starting download..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "Try Again"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "Use {modelId}"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "Copy code"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "The server may be starting up or temporarily unavailable."
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Unable to connect to Orion server"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "Retry"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "Your local AI agent. Connect an AI model provider to get started."
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Welcome to orion"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "You're all set to start using orion."
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "Connected to {providerName}"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "Get Started"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "Local model ready"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "Close"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "Select an API format and provider. We'll auto-fill the configuration for you."
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "A browser window will open for you to complete the login."
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "Configuring..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "Continue"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "and enter:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Copy"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "A browser window will open. The verification code will appear here so you can enter it to complete sign-in."
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Visit"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "Don't have an API key?"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "Sign in with {providerName}"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "Signing in..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "Add your API key(s) for this provider to integrate into orion"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "{providerName} logo"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "Add a custom provider"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "Add Custom Provider"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "Connect to a Provider"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "Connect OpenAI, Anthropic, Google, etc"
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "Download a model and run it on this device. No API key or account needed."
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "Select a provider"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "Use a Local Model"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "Provider Configuration Settings"

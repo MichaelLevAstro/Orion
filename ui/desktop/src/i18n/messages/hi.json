@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "केवल अनुशंसित दिखाएं"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "आपकी मशीन के लिए सर्वोत्तम"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "डाउनलोड रद्द करें"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "उपलब्ध मॉडलों की जाँच की जा रही है..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "डाउनलोड करें {modelId} ({size})"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "डाउनलोड हो रहा है {modelId}"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "उपलब्ध मॉडल लोड करने में विफल. कृपया पुन: प्रयास करें।"
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "डाउनलोड प्रारंभ करने में विफल. कृपया पुन: प्रयास करें।"
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "अन्य आकार छिपाएँ"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "स्थानीय मॉडल पूरी गोपनीयता के लिए आपकी मशीन पर सब कुछ रखते हैं। आपके हार्डवेयर और मॉडल आकार के आधार पर क्लाउड प्रदाताओं की तुलना में प्रदर्शन और संदर्भ विंडो का आकार भिन्न हो सकता है।"
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "डाउनलोड करने के लिए कनेक्शन खो गया. कृपया पुन: प्रयास करें।"
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "मॉडल नहीं मिला"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "तैयार"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "एक मॉडल चुनें"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "{count} अन्य आकार दिखाएँ"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "डाउनलोड प्रारंभ हो रहा है..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "पुनः प्रयास करें"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "{modelId} का प्रयोग करें"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "कोड कॉपी करें"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "सर्वर चालू हो सकता है या अस्थायी रूप से अनुपलब्ध हो सकता है।"
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Orion सर्वर से कनेक्ट करने में असमर्थ"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "पुनः प्रयास करें"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "आपका स्थानीय एआई एजेंट। आरंभ करने के लिए किसी AI मॉडल प्रदाता से कनेक्ट करें।"
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "orion में आपका स्वागत है"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "आप orion का उपयोग शुरू करने के लिए पूरी तरह तैयार हैं।"
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "{providerName} से कनेक्टेड"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "आरंभ करें"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "स्थानीय मॉडल तैयार"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "बंद करें"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "एक API प्रारूप और प्रदाता चुनें। हम आपके लिए कॉन्फ़िगरेशन स्वतः भर देंगे."
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "लॉगिन पूरा करने के लिए आपके लिए एक ब्राउज़र विंडो खुलेगी।"
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "कॉन्फ़िगर किया जा रहा है..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "जारी रखें"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "और दर्ज करें:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "कॉपी करें"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "एक ब्राउज़र विंडो खुलेगी। सत्यापन कोड यहाँ दिखाई देगा, ताकि आप उसे दर्ज करके साइन-इन पूरा कर सकें।"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "जाएं"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "क्या आपके पास API कुंजी नहीं है?"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "{providerName} के साथ साइन इन करें"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "साइन इन किया जा रहा है..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "इस प्रदाता को orion में एकीकृत करने के लिए अपनी API कुंजी जोड़ें"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "{providerName} लोगो"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "एक कस्टम प्रदाता जोड़ें"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "कस्टम प्रदाता जोड़ें"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "किसी प्रदाता से कनेक्ट करें"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "OpenAI, Anthropic, Google, आदि से कनेक्ट करें"
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "एक मॉडल डाउनलोड करें और पूरी तरह से अपनी मशीन पर चलाएं। कोई API कुंजी नहीं, कोई खाता नहीं।"
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "एक प्रदाता चुनें"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "स्थानीय मॉडल का प्रयोग करें"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "प्रदाता कॉन्फ़िगरेशन Settings"

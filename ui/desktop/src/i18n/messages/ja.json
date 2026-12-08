@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "おすすめのみ表示"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "お使いのマシンに最適"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "ダウンロードをキャンセル"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "利用可能なモデルを確認中..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "{modelId}をダウンロード（{size}）"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "{modelId}をダウンロード中"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "利用可能なモデルの読み込みに失敗しました。もう一度お試しください。"
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "ダウンロードを開始できませんでした。もう一度お試しください。"
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "他のサイズを非表示"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "ローカルモデルではすべてがお使いのマシン上に保持され、プライバシーが保たれます。パフォーマンスとコンテキストウィンドウサイズは、ハードウェアやモデルサイズによってクラウドプロバイダーと異なる場合があります。"
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "ダウンロード接続が切断されました。もう一度お試しください。"
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "モデルが見つかりません"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "準備完了"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "モデルを選択"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "他のサイズを{count}件表示"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "ダウンロードを開始中..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "再試行"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "{modelId}を使用"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "コードをコピー"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "サーバーの起動中、または一時的に利用できない可能性があります。"
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "orionサーバーに接続できません"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "再試行"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "ローカルAIエージェントです。始めるにはAIモデルプロバイダーに接続してください。"
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "orionへようこそ"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "orionを使い始める準備ができました。"
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "{providerName}に接続しました"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "始める"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "ローカルモデルの準備ができました"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "閉じる"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "API形式とプロバイダーを選択してください。設定は自動入力されます。"
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "ログインを完了するためにブラウザーウィンドウが開きます。"
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "設定中..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "続行"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "コードを入力してください："
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "コピー"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "ブラウザーウィンドウが開きます。確認コードがここに表示されるので、入力してサインインを完了してください。"
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "次のURLにアクセスし、"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "APIキーをお持ちでないですか？"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "{providerName}でサインイン"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "サインイン中..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "orionと連携するには、このプロバイダーのAPIキーを追加してください"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "{providerName}のロゴ"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "カスタムプロバイダーを追加"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "カスタムプロバイダーを追加"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "プロバイダーに接続"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "OpenAI、Anthropic、Googleなどに接続"
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "モデルをダウンロードして、すべて自分のマシン上で実行します。APIキーもアカウントも不要です。"
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "プロバイダーを選択"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "ローカルモデルを使用"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "プロバイダー設定"

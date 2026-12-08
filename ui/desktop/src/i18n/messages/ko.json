@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "추천만 표시"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "이 기기에 가장 적합"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "다운로드 취소"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "사용 가능한 모델을 확인하는 중..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "{modelId} 다운로드 ({size})"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "{modelId} 다운로드 중"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "사용 가능한 모델을 로드하지 못했습니다. 다시 시도해 주세요."
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "다운로드를 시작하지 못했습니다. 다시 시도해 주세요."
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "다른 사이즈 숨기기"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "로컬 모델은 완전한 개인 정보 보호를 위해 모든 것을 컴퓨터에 보관합니다. 성능 및 컨텍스트 창 크기는 하드웨어 및 모델 크기에 따라 클라우드 제공업체와 다를 수 있습니다."
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "다운로드 연결이 끊겼습니다. 다시 시도해 주세요."
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "모델을 찾을 수 없습니다"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "준비됨"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "모델을 선택하세요"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "다른 사이즈 {count}개 보기"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "다운로드 시작 중..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "다시 시도"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "{modelId} 사용"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "코드 복사"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "서버가 시작 중이거나 일시적으로 사용할 수 없습니다."
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "orion 서버에 접속할 수 없습니다"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "다시 시도"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "로컬 AI 에이전트입니다. 시작하려면 AI 모델 제공업체를 연결하세요."
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "orion에 오신 것을 환영합니다"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "orion를 사용할 준비가 모두 완료되었습니다."
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "{providerName}에 연결됨"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "시작하기"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "로컬 모델 준비됨"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "닫기"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "API 형식과 제공업체를 선택하세요. 구성이 자동으로 채워집니다."
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "로그인을 완료할 수 있는 브라우저 창이 열립니다."
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "구성 중..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "계속"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "코드를 입력하세요:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "복사"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "브라우저 창이 열립니다. 인증 코드가 여기에 표시되면 입력하여 로그인을 완료하세요."
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "방문하여"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "API 키가 없나요?"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "{providerName}으로 로그인"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "로그인 중..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "이 제공업체를 orion에 연동하려면 API 키를 추가하세요."
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "{providerName} 로고"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "사용자 지정 제공업체 추가"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "사용자 지정 제공업체 추가"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "제공업체에 연결"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "OpenAI, Anthropic, Google 등을 연결합니다."
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "모델을 다운로드하여 이 기기에서 실행하세요. API 키나 계정이 필요하지 않습니다."
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "제공업체 선택"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "로컬 모델 사용"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "제공업체 구성 설정"

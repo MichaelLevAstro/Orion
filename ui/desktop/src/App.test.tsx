@@ -64,9 +64,9 @@ vi.mock('./acp/acpConnection', async (importOriginal) => ({
   reconnectAcpAfterSystemResume: vi.fn(),
 }));
 
-// Mock the ACP providers module used by OnboardingGuard so it doesn't try to
-// open a real ACP client connection during tests. Returning null defaults
-// keeps the app in the "brand new" (no provider configured) onboarding state.
+// Mock the ACP providers module so the app doesn't try to open a real ACP
+// client connection during tests. Returning null defaults keeps the app in the
+// "brand new" (no provider configured) state.
 vi.mock('./acp/providers', () => ({
   acpReadDefaults: vi.fn().mockResolvedValue({ providerId: null, modelId: null }),
   acpSaveDefaults: vi.fn().mockResolvedValue(undefined),
@@ -78,12 +78,18 @@ vi.mock('./components/ConfigContext', () => ({
   useConfig: () => ({
     read: vi.fn().mockResolvedValue(null),
     update: vi.fn(),
+    extensionsList: [],
     getExtensions: vi.fn().mockReturnValue([]),
     addExtension: vi.fn(),
     updateExtension: vi.fn(),
     createProviderDefaults: vi.fn(),
   }),
   ConfigProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+}));
+
+// The real layout pulls in most of the app; these tests only exercise App routing and IPC wiring.
+vi.mock('./components/Layout/AppLayout', () => ({
+  AppLayout: () => <div data-testid="app-layout" />,
 }));
 
 // Mock other components to simplify testing
@@ -278,7 +284,7 @@ describe('App Component - Brand New State', () => {
       expect(mockElectron.reactReady).toHaveBeenCalled();
     });
 
-    expect(screen.getByText(/^Welcome to orion/)).toBeInTheDocument();
+    expect(screen.getByTestId('app-layout')).toBeInTheDocument();
   });
 
   it('should not redirect when provider is configured', async () => {

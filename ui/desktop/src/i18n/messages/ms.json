@@ -1910,57 +1910,6 @@
   "localModelManager.showRecommendedOnly": {
     "defaultMessage": "Tunjukkan yang disyorkan sahaja"
   },
-  "localModelPicker.bestForMachine": {
-    "defaultMessage": "Terbaik untuk mesin anda"
-  },
-  "localModelPicker.cancelDownload": {
-    "defaultMessage": "Batalkan Muat Turun"
-  },
-  "localModelPicker.checkingModels": {
-    "defaultMessage": "Menyemak model tersedia..."
-  },
-  "localModelPicker.downloadModel": {
-    "defaultMessage": "Muat turun {modelId} ({size})"
-  },
-  "localModelPicker.downloading": {
-    "defaultMessage": "Memuat turun {modelId}"
-  },
-  "localModelPicker.failedToLoad": {
-    "defaultMessage": "Gagal memuatkan model tersedia. Sila cuba lagi."
-  },
-  "localModelPicker.failedToStartDownload": {
-    "defaultMessage": "Gagal memulakan muat turun. Sila cuba lagi."
-  },
-  "localModelPicker.hideOtherSizes": {
-    "defaultMessage": "Sembunyikan saiz lain"
-  },
-  "localModelPicker.localModelsNote": {
-    "defaultMessage": "Model tempatan menyimpan segala-galanya pada mesin anda untuk privasi penuh. Prestasi dan saiz tetingkap konteks mungkin berbeza berbanding penyedia awan bergantung pada perkakasan dan saiz model anda."
-  },
-  "localModelPicker.lostConnection": {
-    "defaultMessage": "Sambungan ke muat turun terputus. Sila cuba lagi."
-  },
-  "localModelPicker.modelNotFound": {
-    "defaultMessage": "Model tidak dijumpai"
-  },
-  "localModelPicker.ready": {
-    "defaultMessage": "Sedia"
-  },
-  "localModelPicker.selectModel": {
-    "defaultMessage": "Pilih model"
-  },
-  "localModelPicker.showOtherSizes": {
-    "defaultMessage": "Tunjukkan {count} saiz lain"
-  },
-  "localModelPicker.startingDownload": {
-    "defaultMessage": "Memulakan muat turun..."
-  },
-  "localModelPicker.tryAgain": {
-    "defaultMessage": "Cuba Lagi"
-  },
-  "localModelPicker.useModel": {
-    "defaultMessage": "Guna {modelId}"
-  },
   "markdownContent.copyCode": {
     "defaultMessage": "Salin kod"
   },
@@ -2594,33 +2543,6 @@
   "networkPanel.waiting": {
     "defaultMessage": "Waiting for response…"
   },
-  "onboardingGuard.checkProviderErrorDescription": {
-    "defaultMessage": "Pelayan mungkin sedang dimulakan atau tidak tersedia buat sementara waktu."
-  },
-  "onboardingGuard.checkProviderErrorTitle": {
-    "defaultMessage": "Tidak dapat menyambung ke pelayan Orion"
-  },
-  "onboardingGuard.retry": {
-    "defaultMessage": "Cuba Semula"
-  },
-  "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "Ejen AI tempatan anda. Sambungkan penyedia model AI untuk bermula."
-  },
-  "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Selamat datang ke orion"
-  },
-  "onboardingSuccess.allSet": {
-    "defaultMessage": "Anda sudah bersedia untuk mula menggunakan orion."
-  },
-  "onboardingSuccess.connectedTo": {
-    "defaultMessage": "Disambungkan ke {providerName}"
-  },
-  "onboardingSuccess.getStarted": {
-    "defaultMessage": "Mulakan"
-  },
-  "onboardingSuccess.localModelReady": {
-    "defaultMessage": "Model setempat sedia"
-  },
   "orionhintsModal.close": {
     "defaultMessage": "Tutup"
   },
@@ -2945,36 +2867,6 @@
   "providerCatalogPicker.selectFormatDescription": {
     "defaultMessage": "Pilih format API dan penyedia. Kami akan mengisi konfigurasi secara automatik untuk anda."
   },
-  "providerConfigForm.browserWindowOpen": {
-    "defaultMessage": "Tetingkap pelayar akan dibuka untuk anda melengkapkan log masuk."
-  },
-  "providerConfigForm.configuring": {
-    "defaultMessage": "Mengkonfigurasi..."
-  },
-  "providerConfigForm.continue": {
-    "defaultMessage": "Teruskan"
-  },
-  "providerConfigForm.deviceCodeAndEnter": {
-    "defaultMessage": "dan masukkan:"
-  },
-  "providerConfigForm.deviceCodeCopy": {
-    "defaultMessage": "Salin"
-  },
-  "providerConfigForm.deviceCodeFlowHint": {
-    "defaultMessage": "Tetingkap pelayar akan dibuka. Kod pengesahan akan dipaparkan di sini supaya anda boleh memasukkannya untuk melengkapkan log masuk."
-  },
-  "providerConfigForm.deviceCodeVisit": {
-    "defaultMessage": "Lawati"
-  },
-  "providerConfigForm.noApiKey": {
-    "defaultMessage": "Tidak mempunyai kunci API?"
-  },
-  "providerConfigForm.signInWith": {
-    "defaultMessage": "Log masuk dengan {providerName}"
-  },
-  "providerConfigForm.signingIn": {
-    "defaultMessage": "Sedang log masuk..."
-  },
   "providerConfigurationModal.addApiKeyDescription": {
     "defaultMessage": "Tambah kunci API anda untuk penyedia ini bagi disepadukan ke dalam orion"
   },
@@ -3079,27 +2971,6 @@
   },
   "providerLogo.alt": {
     "defaultMessage": "Logo {providerName}"
-  },
-  "providerSelector.addCustomProvider": {
-    "defaultMessage": "Tambah penyedia tersuai"
-  },
-  "providerSelector.addCustomProviderTitle": {
-    "defaultMessage": "Tambah Penyedia Tersuai"
-  },
-  "providerSelector.connectProvider": {
-    "defaultMessage": "Sambung ke Penyedia"
-  },
-  "providerSelector.connectProviderDescription": {
-    "defaultMessage": "Sambung OpenAI, Anthropic, Google, dll"
-  },
-  "providerSelector.localModelDescription": {
-    "defaultMessage": "Muat turun model dan jalankan sepenuhnya pada mesin anda. Tiada kunci API, tiada akaun."
-  },
-  "providerSelector.selectProvider": {
-    "defaultMessage": "Pilih penyedia"
-  },
-  "providerSelector.useLocalModel": {
-    "defaultMessage": "Guna Model Tempatan"
   },
   "providerSettings.configurationSettings": {
     "defaultMessage": "Tetapan Konfigurasi Penyedia"
