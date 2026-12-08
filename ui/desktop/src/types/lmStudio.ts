@@ -20,6 +20,7 @@ export interface LmStudioLoadOptions {
   modelKey: string;
   contextLength: number;
   gpu: string;
+  expertsOnCpu: string;
 }
 
 export interface LmStudioMemoryEstimate {

@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "LM Studio에서 모델을 로드하거나 언로드합니다. 언로드하면 GPU와 시스템 메모리가 해제되지만 진행 중인 응답은 중단됩니다."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "전문가를 CPU에 배치"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "CPU의 전문가 정보"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Mixture-of-Experts 모델 전용입니다. 어텐션은 GPU에서 실행하고 전문가 가중치는 시스템 RAM에 두는 레이어의 비율입니다. off는 배치를 GPU 오프로드에 맡기고, max는 모든 전문가를 RAM에 둡니다. GPU 오프로드를 max로 설정한 뒤 VRAM이 거의 찰 때까지 이 값을 낮추세요. GPU에 전문가가 많을수록 빠릅니다. 아래 메모리 추정치는 이 설정을 반영하지 않습니다."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "자동"
   },

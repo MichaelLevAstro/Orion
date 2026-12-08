@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Carica o scarica i modelli in LM Studio. Lo scaricamento libera memoria GPU e di sistema, ma interrompe qualsiasi risposta in corso."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Esperti su CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Informazioni su esperti su CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Solo per i modelli mixture-of-experts. Quota di livelli i cui pesi degli esperti restano nella RAM di sistema mentre l'attention gira sulla GPU. off lascia il posizionamento al GPU offload; max tiene tutti gli esperti in RAM. Imposta il GPU offload su max, poi abbassa questo valore finché la VRAM è quasi piena: più esperti sulla GPU significa più velocità. La stima della memoria qui sotto ignora questa impostazione."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

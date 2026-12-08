@@ -25,6 +25,7 @@ const LM_STUDIO_PROVIDER_ID = 'lmstudio';
 const DEFAULT_CONTEXT_LENGTH = 131072;
 const COMMON_CONTEXT_LENGTHS = [4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576];
 const DEFAULT_GPU = '0.64';
+const DEFAULT_EXPERTS_ON_CPU = 'off';
 const ESTIMATE_DEBOUNCE_MS = 400;
 const BYTES_PER_GB = 1024 ** 3;
 
@@ -86,6 +87,19 @@ const i18n = defineMessages({
   gpuOffloadAbout: {
     id: 'modelLoader.gpuOffloadAbout',
     defaultMessage: 'About GPU offload',
+  },
+  expertsOnCpu: {
+    id: 'modelLoader.expertsOnCpu',
+    defaultMessage: 'Experts on CPU',
+  },
+  expertsOnCpuHelp: {
+    id: 'modelLoader.expertsOnCpuHelp',
+    defaultMessage:
+      'For mixture-of-experts models only. Share of layers whose expert weights stay in system RAM while attention runs on the GPU. off leaves placement to GPU offload; max keeps all experts in RAM. Set GPU offload to max, then lower this value until VRAM is nearly full: more experts on the GPU is faster. The memory estimate below ignores this setting.',
+  },
+  expertsOnCpuAbout: {
+    id: 'modelLoader.expertsOnCpuAbout',
+    defaultMessage: 'About experts on CPU',
   },
   gpuAuto: {
     id: 'modelLoader.gpuAuto',
@@ -161,16 +175,26 @@ export function ModelLoader() {
   const [modelKey, setModelKey] = useState('');
   const [contextLength, setContextLength] = useState(DEFAULT_CONTEXT_LENGTH);
   const [gpu, setGpu] = useState(DEFAULT_GPU);
+  const [expertsOnCpu, setExpertsOnCpu] = useState(DEFAULT_EXPERTS_ON_CPU);
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
   const [memory, setMemory] = useState<LmStudioMemoryEstimate | null>(null);
 
   useEffect(() => {
     if (!open || !modelKey || busy !== null) return;
+    if (expertsOnCpu.trim() !== DEFAULT_EXPERTS_ON_CPU) {
+      setMemory(null);
+      return;
+    }
     let cancelled = false;
     const timer = setTimeout(() => {
       window.electron
-        .estimateLmStudioMemory({ modelKey, contextLength, gpu: gpu.trim() })
+        .estimateLmStudioMemory({
+          modelKey,
+          contextLength,
+          gpu: gpu.trim(),
+          expertsOnCpu: DEFAULT_EXPERTS_ON_CPU,
+        })
         .then((estimate) => {
           if (!cancelled) setMemory(estimate);
         })
@@ -182,7 +206,7 @@ export function ModelLoader() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [open, modelKey, contextLength, gpu, busy]);
+  }, [open, modelKey, contextLength, gpu, expertsOnCpu, busy]);
 
   useEffect(() => {
     if (!open) return;
@@ -228,6 +252,7 @@ export function ModelLoader() {
         modelKey,
         contextLength,
         gpu: gpu.trim(),
+        expertsOnCpu: expertsOnCpu.trim(),
       });
       const serverUrl = await window.electron.getLmStudioServerUrl();
       if (serverUrl) {
@@ -338,6 +363,32 @@ export function ModelLoader() {
               {intl.formatMessage(busy === 'estimating' ? i18n.gpuAutoCalculating : i18n.gpuAuto)}
             </Button>
           </div>
+        </div>
+
+        <div className="grid gap-1 text-sm">
+          <div className="flex items-center gap-1">
+            <label htmlFor="model-loader-experts">{intl.formatMessage(i18n.expertsOnCpu)}</label>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={intl.formatMessage(i18n.expertsOnCpuAbout)}
+                  className="text-text-secondary hover:text-text-primary"
+                >
+                  <Info className="h-3.5 w-3.5" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent className="max-w-72" sideOffset={4}>
+                {intl.formatMessage(i18n.expertsOnCpuHelp)}
+              </TooltipContent>
+            </Tooltip>
+          </div>
+          <Input
+            id="model-loader-experts"
+            value={expertsOnCpu}
+            onChange={(event) => setExpertsOnCpu(event.target.value)}
+            disabled={busy !== null}
+          />
         </div>
 
         {memory && (

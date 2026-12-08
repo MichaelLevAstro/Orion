@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "LM Studio में मॉडल लोड या अनलोड करें। अनलोड करने से GPU और सिस्टम मेमोरी खाली होती है, लेकिन चल रहा कोई भी उत्तर रुक जाता है।"
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "CPU पर विशेषज्ञ"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "CPU पर विशेषज्ञों के बारे में"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "केवल मिक्सचर-ऑफ-एक्सपर्ट्स मॉडल के लिए। उन लेयर्स का अनुपात जिनके एक्सपर्ट वेट सिस्टम RAM में रहते हैं, जबकि अटेंशन GPU पर चलता है। off होने पर स्थान GPU ऑफ़लोड तय करता है; max सभी एक्सपर्ट RAM में रखता है। GPU ऑफ़लोड को max पर सेट करें, फिर इस मान को तब तक घटाएँ जब तक VRAM लगभग भर न जाए: GPU पर ज़्यादा एक्सपर्ट का मतलब तेज़ गति है। नीचे का मेमोरी अनुमान इस सेटिंग को अनदेखा करता है।"
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "ऑटो"
   },

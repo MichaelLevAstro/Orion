@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "LM Studio のモデルをロード/アンロードします。アンロードすると GPU とシステムのメモリが解放されますが、進行中の応答は停止します。"
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "エキスパートをCPUに配置"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "CPU上のエキスパートについて"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Mixture-of-Experts モデル専用です。アテンションは GPU で実行したまま、エキスパートの重みをシステム RAM に置くレイヤーの割合を指定します。off は配置を GPU オフロードに任せ、max はすべてのエキスパートを RAM に置きます。GPU オフロードを max にし、VRAM がほぼ埋まるまでこの値を下げてください。GPU 上のエキスパートが多いほど高速です。下のメモリ見積もりはこの設定を考慮しません。"
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "自動"
   },

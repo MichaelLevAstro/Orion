@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Загружайте и выгружайте модели в LM Studio. Выгрузка освобождает память GPU и системы, но прерывает текущий ответ."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Эксперты на CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Об экспертах на CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Только для моделей со смесью экспертов. Доля слоёв, веса экспертов которых остаются в оперативной памяти, пока внимание считается на GPU. off оставляет размещение выгрузке на GPU; max держит всех экспертов в RAM. Установите выгрузку на GPU в max и снижайте это значение, пока видеопамять не заполнится почти полностью: чем больше экспертов на GPU, тем быстрее. Оценка памяти ниже не учитывает этот параметр."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Авто"
   },

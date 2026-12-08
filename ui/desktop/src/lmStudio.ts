@@ -1,3 +1,4 @@
+import { LMStudioClient } from '@lmstudio/sdk';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,7 +16,11 @@ const QUICK_TIMEOUT_MS = 10_000;
 const LOAD_TIMEOUT_MS = 10 * 60_000;
 const MIN_CONTEXT_LENGTH = 512;
 const MODEL_TTL_SECONDS = 24 * 60 * 60;
-const GPU_RATIO = /^(off|max|0(\.\d+)?|1(\.0+)?)$/;
+const OFFLOAD_RATIO = /^(off|max|0(\.\d+)?|1(\.0+)?)$/;
+
+function toRatio(value: string): 'off' | 'max' | number {
+  return value === 'off' || value === 'max' ? value : Number(value);
+}
 
 function parseJsonArray(stdout: string): Record<string, unknown>[] {
   try {
@@ -56,8 +61,11 @@ export function validateLoadOptions(
   if (!model) {
     return `Unknown model: ${options.modelKey}`;
   }
-  if (!GPU_RATIO.test(options.gpu)) {
+  if (!OFFLOAD_RATIO.test(options.gpu)) {
     return 'GPU offload must be "off", "max" or a number between 0 and 1';
+  }
+  if (!OFFLOAD_RATIO.test(options.expertsOnCpu)) {
+    return 'Experts on CPU must be "off", "max" or a number between 0 and 1';
   }
   const { contextLength } = options;
   if (!Number.isInteger(contextLength) || contextLength < MIN_CONTEXT_LENGTH) {
@@ -153,25 +161,27 @@ export async function loadLmStudioModel(options: LmStudioLoadOptions): Promise<v
     throw new Error(invalid);
   }
   await unloadAllLmStudioModels();
-  await runLms(
-    [
-      'load',
-      options.modelKey,
-      '--yes',
-      '--gpu',
-      options.gpu,
-      '--context-length',
-      String(options.contextLength),
-      '--parallel',
-      '1',
-      '--ttl',
-      String(MODEL_TTL_SECONDS),
-      '--identifier',
-      options.modelKey,
-    ],
-    LOAD_TIMEOUT_MS
-  );
   await runLms(['server', 'start'], QUICK_TIMEOUT_MS);
+  // `lms load` has no flag for keeping MoE expert weights in system RAM, so load through the SDK.
+  const client = new LMStudioClient();
+  try {
+    await client.llm.load(options.modelKey, {
+      identifier: options.modelKey,
+      ttl: MODEL_TTL_SECONDS,
+      verbose: false,
+      signal: AbortSignal.timeout(LOAD_TIMEOUT_MS),
+      config: {
+        contextLength: options.contextLength,
+        maxParallelPredictions: 1,
+        gpu: {
+          ratio: toRatio(options.gpu),
+          numCpuExpertLayersRatio: toRatio(options.expertsOnCpu),
+        },
+      },
+    });
+  } finally {
+    await client[Symbol.asyncDispose]();
+  }
 }
 
 export async function unloadAllLmStudioModels(): Promise<void> {
@@ -225,7 +235,10 @@ export async function estimateLmStudioMemory(
 // LM Studio's estimate runs slightly above real use, so fitting it inside the
 // currently free VRAM leaves headroom without a separate safety margin.
 export async function autoGpuOffload(options: LmStudioAutoGpuOptions): Promise<string> {
-  const invalid = validateLoadOptions({ ...options, gpu: 'max' }, await listLmStudioModels());
+  const invalid = validateLoadOptions(
+    { ...options, gpu: 'max', expertsOnCpu: 'off' },
+    await listLmStudioModels()
+  );
   if (invalid) {
     throw new Error(invalid);
   }

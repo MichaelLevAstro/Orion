@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Laad modellen in LM Studio of ontlaad ze. Ontladen maakt GPU- en systeemgeheugen vrij, maar stopt elk lopend antwoord."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Experts op CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Over experts op CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Alleen voor mixture-of-experts-modellen. Aandeel lagen waarvan de expertgewichten in het systeemgeheugen blijven terwijl attention op de GPU draait. off laat de plaatsing aan GPU-offload over; max houdt alle experts in RAM. Zet GPU-offload op max en verlaag deze waarde tot het VRAM bijna vol is: meer experts op de GPU is sneller. De geheugenschatting hieronder negeert deze instelling."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

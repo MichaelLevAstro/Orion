@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Load or unload models in LM Studio. Unloading frees GPU and system memory but stops any reply in progress."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Experts on CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "About experts on CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "For mixture-of-experts models only. Share of layers whose expert weights stay in system RAM while attention runs on the GPU. off leaves placement to GPU offload; max keeps all experts in RAM. Set GPU offload to max, then lower this value until VRAM is nearly full: more experts on the GPU is faster. The memory estimate below ignores this setting."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

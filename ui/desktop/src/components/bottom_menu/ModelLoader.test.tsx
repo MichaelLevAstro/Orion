@@ -93,6 +93,7 @@ describe('ModelLoader', () => {
         modelKey: 'qwen4-35b-a3b',
         contextLength: 131072,
         gpu: '0.64',
+        expertsOnCpu: 'off',
       })
     );
     await vi.waitFor(() =>
@@ -152,6 +153,7 @@ describe('ModelLoader', () => {
       modelKey: 'qwen4-35b-a3b',
       contextLength: 131072,
       gpu: '0.64',
+      expertsOnCpu: 'off',
     });
   });
 

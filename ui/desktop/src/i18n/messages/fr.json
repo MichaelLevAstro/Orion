@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Chargez ou déchargez des modèles dans LM Studio. Décharger libère la mémoire GPU et système, mais interrompt toute réponse en cours."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Experts sur CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "À propos des experts sur CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Pour les modèles à mélange d'experts uniquement. Part des couches dont les poids d'experts restent en RAM pendant que l'attention s'exécute sur le GPU. off laisse le placement au déchargement GPU ; max garde tous les experts en RAM. Réglez le déchargement GPU sur max, puis baissez cette valeur jusqu'à ce que la VRAM soit presque pleine : plus d'experts sur le GPU, c'est plus rapide. L'estimation de mémoire ci-dessous ignore ce réglage."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

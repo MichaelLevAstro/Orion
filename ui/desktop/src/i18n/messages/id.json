@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Muat atau bongkar model di LM Studio. Membongkar membebaskan memori GPU dan sistem, tetapi menghentikan balasan yang sedang berjalan."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Expert di CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Tentang expert di CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Hanya untuk model mixture-of-experts. Porsi layer yang bobot expert-nya tetap di RAM sistem sementara attention berjalan di GPU. off menyerahkan penempatan ke GPU offload; max menjaga semua expert di RAM. Atur GPU offload ke max, lalu turunkan nilai ini sampai VRAM hampir penuh: makin banyak expert di GPU makin cepat. Perkiraan memori di bawah mengabaikan pengaturan ini."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Otomatis"
   },

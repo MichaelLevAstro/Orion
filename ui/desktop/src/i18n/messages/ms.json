@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Muatkan atau nyahmuat model dalam LM Studio. Nyahmuat membebaskan memori GPU dan sistem tetapi menghentikan sebarang balasan yang sedang berjalan."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Pakar pada CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Tentang pakar pada CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Hanya untuk model mixture-of-experts. Bahagian lapisan yang berat pakarnya kekal dalam RAM sistem manakala attention berjalan pada GPU. off menyerahkan penempatan kepada GPU offload; max mengekalkan semua pakar dalam RAM. Tetapkan GPU offload kepada max, kemudian turunkan nilai ini sehingga VRAM hampir penuh: lebih banyak pakar pada GPU bermakna lebih pantas. Anggaran memori di bawah mengabaikan tetapan ini."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Tải hoặc gỡ mô hình trong LM Studio. Gỡ mô hình giải phóng bộ nhớ GPU và hệ thống nhưng sẽ dừng mọi phản hồi đang chạy."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Chuyên gia trên CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Giới thiệu chuyên gia trên CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Chỉ dành cho mô hình hỗn hợp chuyên gia. Tỷ lệ các lớp có trọng số chuyên gia nằm trong RAM hệ thống trong khi attention chạy trên GPU. off để việc sắp xếp cho GPU offload quyết định; max giữ toàn bộ chuyên gia trong RAM. Hãy đặt GPU offload là max, rồi giảm giá trị này cho đến khi VRAM gần đầy: càng nhiều chuyên gia trên GPU thì càng nhanh. Ước tính bộ nhớ bên dưới bỏ qua cài đặt này."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Tự động"
   },

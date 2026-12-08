@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Carga o descarga modelos en LM Studio. Descargar libera memoria de GPU y del sistema, pero detiene cualquier respuesta en curso."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Expertos en CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Acerca de expertos en CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Solo para modelos de mezcla de expertos. Proporción de capas cuyos pesos de expertos permanecen en la RAM mientras la atención se ejecuta en la GPU. off deja la ubicación al volcado a GPU; max mantiene todos los expertos en la RAM. Pon el volcado a GPU en max y baja este valor hasta que la VRAM esté casi llena: más expertos en la GPU es más rápido. La estimación de memoria de abajo ignora este ajuste."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

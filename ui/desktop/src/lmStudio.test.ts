@@ -62,13 +62,21 @@ describe('parseLmsLoaded', () => {
 });
 
 describe('validateLoadOptions', () => {
-  const valid = { modelKey: 'qwen4-35b-a3b', contextLength: 131072, gpu: '0.64' };
+  const valid = { modelKey: 'qwen4-35b-a3b', contextLength: 131072,
+    gpu: '0.64',
+    expertsOnCpu: 'off',
+  };
 
   it('accepts sane options', () => {
     expect(validateLoadOptions(valid, models)).toBeNull();
     expect(validateLoadOptions({ ...valid, gpu: 'max' }, models)).toBeNull();
     expect(validateLoadOptions({ ...valid, gpu: 'off' }, models)).toBeNull();
     expect(validateLoadOptions({ ...valid, gpu: '1' }, models)).toBeNull();
+  });
+
+  it('accepts expert placement ratios', () => {
+    expect(validateLoadOptions({ ...valid, expertsOnCpu: '0.35' }, models)).toBeNull();
+    expect(validateLoadOptions({ ...valid, expertsOnCpu: 'max' }, models)).toBeNull();
   });
 
   it('rejects unknown models, including flag lookalikes', () => {
@@ -78,6 +86,13 @@ describe('validateLoadOptions', () => {
   it('rejects bad GPU ratios', () => {
     expect(validateLoadOptions({ ...valid, gpu: '1.5' }, models)).toMatch(/GPU offload/);
     expect(validateLoadOptions({ ...valid, gpu: '--help' }, models)).toMatch(/GPU offload/);
+  });
+
+  it('rejects bad expert placement ratios', () => {
+    expect(validateLoadOptions({ ...valid, expertsOnCpu: '2' }, models)).toMatch(/Experts on CPU/);
+    expect(validateLoadOptions({ ...valid, expertsOnCpu: '--all' }, models)).toMatch(
+      /Experts on CPU/
+    );
   });
 
   it('rejects bad context lengths', () => {

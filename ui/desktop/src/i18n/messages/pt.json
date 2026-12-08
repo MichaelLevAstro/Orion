@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Carregue ou descarregue modelos no LM Studio. Descarregar libera memória da GPU e do sistema, mas interrompe qualquer resposta em andamento."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Especialistas na CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Sobre especialistas na CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Somente para modelos de mistura de especialistas. Fração das camadas cujos pesos de especialistas ficam na RAM do sistema enquanto a atenção roda na GPU. off deixa a colocação a cargo do descarregamento para GPU; max mantém todos os especialistas na RAM. Defina o descarregamento para GPU como max e reduza este valor até a VRAM ficar quase cheia: mais especialistas na GPU é mais rápido. A estimativa de memória abaixo ignora esta configuração."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

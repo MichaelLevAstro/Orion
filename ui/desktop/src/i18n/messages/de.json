@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "Modelle in LM Studio laden oder entladen. Entladen gibt GPU- und Arbeitsspeicher frei, stoppt aber jede laufende Antwort."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Experten auf CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "Über Experten auf CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Nur für Mixture-of-Experts-Modelle. Anteil der Schichten, deren Experten-Gewichte im Arbeitsspeicher bleiben, während die Attention auf der GPU läuft. off überlässt die Verteilung dem GPU-Offload; max hält alle Experten im RAM. Setze GPU-Offload auf max und senke diesen Wert, bis der VRAM fast voll ist: Mehr Experten auf der GPU sind schneller. Die Speicherschätzung unten ignoriert diese Einstellung."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Auto"
   },

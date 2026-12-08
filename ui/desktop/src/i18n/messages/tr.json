@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "LM Studio içinde modelleri yükleyin veya kaldırın. Kaldırma GPU ve sistem belleğini boşaltır, ancak sürmekte olan yanıtı durdurur."
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "Uzmanlar CPU'da"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "CPU'daki uzmanlar hakkında"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "Yalnızca uzman karışımı (MoE) modelleri içindir. Dikkat (attention) GPU'da çalışırken uzman ağırlıkları sistem RAM'inde kalan katmanların oranı. off yerleşimi GPU aktarımına bırakır; max tüm uzmanları RAM'de tutar. GPU aktarımını max yapın, sonra VRAM neredeyse dolana kadar bu değeri düşürün: GPU'daki uzman sayısı arttıkça hız artar. Aşağıdaki bellek tahmini bu ayarı dikkate almaz."
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "Otomatik"
   },

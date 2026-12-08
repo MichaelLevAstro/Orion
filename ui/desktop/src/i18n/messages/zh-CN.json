@@ -2165,6 +2165,15 @@
   "modelLoader.description": {
     "defaultMessage": "在 LM Studio 中加载或卸载模型。卸载会释放 GPU 和系统内存，但会中断正在进行的回复。"
   },
+  "modelLoader.expertsOnCpu": {
+    "defaultMessage": "专家层放在 CPU"
+  },
+  "modelLoader.expertsOnCpuAbout": {
+    "defaultMessage": "关于专家层放在 CPU"
+  },
+  "modelLoader.expertsOnCpuHelp": {
+    "defaultMessage": "仅适用于混合专家（MoE）模型。注意力在 GPU 上运行，而专家权重留在系统内存中的层所占比例。off 表示由 GPU 卸载设置决定放置位置；max 表示所有专家都放在内存中。请将 GPU 卸载设为 max，然后降低此值直到显存几乎用满：GPU 上的专家越多越快。下方的内存估算不考虑此设置。"
+  },
   "modelLoader.gpuAuto": {
     "defaultMessage": "自动"
   },
