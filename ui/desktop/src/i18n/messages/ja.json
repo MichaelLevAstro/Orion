@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "必須パラメータが不足しています"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "キャンセル"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Strata コマンド"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata が見つかりません。strata.exe、strata.cmd、または terminal/strata.py のパスを入力してください。"
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "コンテキスト長（トークン）"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "モデルフォルダ（任意）"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "ローカルの Strata エンジンを起動または停止します。初回起動はエンジンとモデルをダウンロードするため時間がかかります。2 回目以降は数分です。"
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "実行中: {name}（{context} トークン）"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "モデル"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata は実行されていません。"
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: オフ"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "起動"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "起動中…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "停止"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "停止中…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "{name}プロバイダーが設定されています"
   },

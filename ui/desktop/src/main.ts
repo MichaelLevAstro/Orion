@@ -55,6 +55,16 @@ import {
   unloadAllLmStudioModels,
 } from './lmStudio';
 import type { LmStudioAutoGpuOptions, LmStudioLoadOptions } from './types/lmStudio';
+import {
+  cancelStrataLoad,
+  findExistingModelFolder,
+  findStrataCli,
+  getStrataStatus,
+  loadStrata,
+  unloadStrata,
+  STRATA_URL,
+} from './strata';
+import type { StrataLoadOptions } from './types/strata';
 import './utils/gitBranchIpc';
 import './utils/recipeHash';
 import type { OrionApp } from './types/apps';
@@ -1928,6 +1938,21 @@ ipcMain.handle('lmstudio-estimate-memory', (_event, options: LmStudioLoadOptions
   estimateLmStudioMemory(options)
 );
 
+ipcMain.handle('strata-status', () => getStrataStatus());
+ipcMain.handle('strata-cli-found', () => findStrataCli(getSettings().strataCommand) !== null);
+ipcMain.handle('strata-set-command', (_event, cliPath: string) =>
+  updateSettings((settings) => {
+    settings.strataCommand = cliPath.trim();
+  })
+);
+ipcMain.handle('strata-load', async (_event, options: StrataLoadOptions) => {
+  await loadStrata(options, getSettings().strataCommand);
+  return STRATA_URL;
+});
+ipcMain.handle('strata-unload', () => unloadStrata(getSettings().strataCommand));
+ipcMain.handle('strata-cancel', () => cancelStrataLoad());
+ipcMain.handle('strata-model-folder', () => findExistingModelFolder());
+
 ipcMain.handle('list-git-worktree-dirs', async (_event, dir: string) => {
   return await listGitWorktreeDirs(dir);
 });
@@ -1955,6 +1980,7 @@ const validSettingKeys: Set<string> = new Set([
   'seenAnnouncementIds',
   'recentModels',
   'showThinking',
+  'strataCommand',
 ]);
 
 ipcMain.handle('set-setting', (_event, key: SettingKey, value: unknown) => {

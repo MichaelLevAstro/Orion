@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "Parameter yang diperlukan tidak ada"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "Batal"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Perintah Strata"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata tidak ditemukan. Masukkan path ke strata.exe, strata.cmd, atau terminal/strata.py."
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "Panjang konteks (token)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "Folder model (opsional)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "Mulai atau hentikan mesin Strata lokal. Awal pertama mengunduh mesin dan model dan bisa lama; awal berikutnya butuh beberapa menit."
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "Berjalan: {name} ({context} token)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata tidak berjalan."
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: mati"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "Mulai"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "Memulai…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "Hentikan"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "Menghentikan…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "Penyedia {name} telah dikonfigurasi"
   },

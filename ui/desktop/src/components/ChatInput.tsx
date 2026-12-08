@@ -23,6 +23,7 @@ import { COST_TRACKING_ENABLED } from '../updates';
 import { CostTracker } from './bottom_menu/CostTracker';
 import { ContextWindowIndicator } from './bottom_menu/ContextWindowIndicator';
 import { ModelLoader } from './bottom_menu/ModelLoader';
+import { StrataLoader } from './bottom_menu/StrataLoader';
 import { ContextXrayDialog } from './context_xray/ContextXrayDialog';
 import { DroppedFile, useFileDrop } from '../hooks/useFileDrop';
 import { Recipe } from '../recipe';
@@ -1711,6 +1712,7 @@ export default function ChatInput({
             )}
 
             <ModelLoader />
+            <StrataLoader />
 
             {/* Right: context window indicator */}
             <ContextWindowIndicator

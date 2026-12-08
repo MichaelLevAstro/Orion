@@ -5,6 +5,7 @@ import {
   acpEnableProvider,
   acpGetProviderDetails,
   acpListProviderDetails,
+  acpListProviderModels,
   acpListSettingsProviderDetails,
   acpListSetupProviderDetails,
   acpRefreshProviderDetails,
@@ -72,6 +73,53 @@ describe('ACP providers', () => {
     expect(refreshed.provider.metadata.known_models.map((model) => model.name)).toEqual([
       'glm-future',
     ]);
+  });
+
+  it('refreshes an empty model list once so a late-started local server is listed', async () => {
+    const empty = providerEntry({ providerId: 'strata', providerName: 'Strata' });
+    const loaded = {
+      ...empty,
+      models: [{ id: 'qwen4-35b-a3b-ultra', name: 'qwen4-35b-a3b-ultra' }],
+    };
+    const client = {
+      orion: {
+        providersList_unstable: vi
+          .fn()
+          .mockResolvedValueOnce({ entries: [empty] })
+          .mockResolvedValueOnce({ entries: [loaded] }),
+        providersInventoryRefresh_unstable: vi
+          .fn()
+          .mockResolvedValue({ refreshed: ['strata'], skipped: [] }),
+      },
+    };
+    vi.mocked(getAcpClient).mockResolvedValue(
+      client as unknown as Awaited<ReturnType<typeof getAcpClient>>
+    );
+
+    const models = await acpListProviderModels('strata');
+
+    expect(models.map((model) => model.id)).toEqual(['qwen4-35b-a3b-ultra']);
+    expect(client.orion.providersInventoryRefresh_unstable).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not refresh when models are already listed', async () => {
+    const listed = providerEntry({
+      providerId: 'strata',
+      models: [{ id: 'qwen4-35b-a3b-ultra', name: 'qwen4-35b-a3b-ultra' }],
+    });
+    const client = {
+      orion: {
+        providersList_unstable: vi.fn().mockResolvedValue({ entries: [listed] }),
+        providersInventoryRefresh_unstable: vi.fn(),
+      },
+    };
+    vi.mocked(getAcpClient).mockResolvedValue(
+      client as unknown as Awaited<ReturnType<typeof getAcpClient>>
+    );
+
+    await acpListProviderModels('strata');
+
+    expect(client.orion.providersInventoryRefresh_unstable).not.toHaveBeenCalled();
   });
 
   it('sets thinking effort after provider and model, then returns the final config response', async () => {

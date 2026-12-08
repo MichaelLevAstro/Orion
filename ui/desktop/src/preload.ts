@@ -12,6 +12,7 @@ import type {
   LmStudioMemoryEstimate,
   LmStudioModel,
 } from './types/lmStudio';
+import type { StrataLoadOptions, StrataStatus } from './types/strata';
 import type { Settings, SettingKey } from './utils/settings';
 import { defaultSettings } from './utils/settings';
 import type { OpenExternalUrlResult } from './utils/urlSecurity';
@@ -189,6 +190,13 @@ type ElectronAPI = {
   getLmStudioServerUrl: () => Promise<string | null>;
   autoLmStudioGpuOffload: (options: LmStudioAutoGpuOptions) => Promise<string>;
   estimateLmStudioMemory: (options: LmStudioLoadOptions) => Promise<LmStudioMemoryEstimate>;
+  getStrataStatus: () => Promise<StrataStatus>;
+  isStrataCliFound: () => Promise<boolean>;
+  setStrataCommand: (cliPath: string) => Promise<void>;
+  loadStrata: (options: StrataLoadOptions) => Promise<string>;
+  unloadStrata: () => Promise<void>;
+  cancelStrataLoad: () => Promise<boolean>;
+  findStrataModelFolder: () => Promise<string>;
   listGitWorktreeDirs: (dir: string) => Promise<string[]>;
   getGitBranchInfo: (dir: string) => Promise<{ branch: string } | null>;
   listGitBranches: (dir: string) => Promise<string[]>;
@@ -351,6 +359,13 @@ const electronAPI: ElectronAPI = {
     ipcRenderer.invoke('lmstudio-auto-gpu', options),
   estimateLmStudioMemory: (options: LmStudioLoadOptions) =>
     ipcRenderer.invoke('lmstudio-estimate-memory', options),
+  getStrataStatus: () => ipcRenderer.invoke('strata-status'),
+  isStrataCliFound: () => ipcRenderer.invoke('strata-cli-found'),
+  setStrataCommand: (cliPath: string) => ipcRenderer.invoke('strata-set-command', cliPath),
+  loadStrata: (options: StrataLoadOptions) => ipcRenderer.invoke('strata-load', options),
+  unloadStrata: () => ipcRenderer.invoke('strata-unload'),
+  cancelStrataLoad: () => ipcRenderer.invoke('strata-cancel'),
+  findStrataModelFolder: () => ipcRenderer.invoke('strata-model-folder'),
   listGitWorktreeDirs: (dir: string) => ipcRenderer.invoke('list-git-worktree-dirs', dir),
   getGitBranchInfo: (dir: string) => ipcRenderer.invoke('get-git-branch-info', dir),
   listGitBranches: (dir: string) => ipcRenderer.invoke('list-git-branches', dir),

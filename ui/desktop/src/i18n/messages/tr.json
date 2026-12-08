@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "Gerekli parametreler eksik"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "İptal"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Strata komutu"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata bulunamadı. strata.exe, strata.cmd veya terminal/strata.py yolunu girin."
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "Bağlam uzunluğu (token)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "Model klasörü (isteğe bağlı)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "Yerel Strata motorunu başlatır veya durdurur. İlk başlatma motoru ve modeli indirir ve uzun sürebilir; sonrakiler birkaç dakika sürer."
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "Çalışıyor: {name} ({context} jeton)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata çalışmıyor."
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: kapalı"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "Başlat"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "Başlatılıyor…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "Durdur"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "Durduruluyor…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "{name} sağlayıcısı yapılandırıldı"
   },

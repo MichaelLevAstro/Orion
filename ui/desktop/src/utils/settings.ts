@@ -57,6 +57,7 @@ export interface Settings {
   seenAnnouncementIds: string[];
   recentModels: RecentModel[];
   showThinking: ShowThinking;
+  strataCommand: string;
 }
 
 export type SettingKey = keyof Settings;
@@ -98,6 +99,7 @@ export const defaultSettings: Settings = {
   seenAnnouncementIds: [],
   recentModels: [],
   showThinking: 'collapsed',
+  strataCommand: '',
 };
 
 export function getKeyboardShortcuts(settings: Settings): KeyboardShortcuts {

@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "필수 매개변수가 누락되었습니다."
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "취소"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Strata 명령"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata를 찾을 수 없습니다. strata.exe, strata.cmd 또는 terminal/strata.py 경로를 입력하세요."
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "컨텍스트 길이(토큰)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "모델 폴더(선택)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "로컬 Strata 엔진을 시작하거나 중지합니다. 처음 시작할 때는 엔진과 모델을 내려받아 오래 걸릴 수 있고, 이후에는 몇 분 걸립니다."
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "실행 중: {name} ({context} 토큰)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "모델"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata가 실행 중이 아닙니다."
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: 꺼짐"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "시작"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "시작 중…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "중지"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "중지 중…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "{name} 제공업체가 구성되었습니다."
   },

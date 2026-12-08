@@ -1,0 +1,23 @@
+{
+  "name": "strata",
+  "engine": "openai",
+  "display_name": "Strata",
+  "description": "Run MoE models locally with the Strata engine, with hot experts cached in VRAM",
+  "api_key_env": "STRATA_API_KEY",
+  "base_url": "${STRATA_HOST}/v1/chat/completions",
+  "env_vars": [
+    {
+      "name": "STRATA_HOST",
+      "required": false,
+      "secret": false,
+      "primary": true,
+      "default": "http://127.0.0.1:8080",
+      "description": "Base URL of the local Strata server (default: http://127.0.0.1:8080)"
+    }
+  ],
+  "dynamic_models": true,
+  "models": [],
+  "supports_streaming": true,
+  "requires_auth": false,
+  "skip_canonical_filtering": true
+}

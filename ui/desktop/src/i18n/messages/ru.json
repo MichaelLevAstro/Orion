@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "Отсутствуют обязательные параметры"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "Отмена"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Команда Strata"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata не найден. Укажите путь к strata.exe, strata.cmd или terminal/strata.py."
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "Длина контекста (токены)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "Папка моделей (необязательно)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "Запуск или остановка локального движка Strata. Первый запуск скачивает движок и модель и может занять много времени; следующие занимают несколько минут."
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "Работает: {name} ({context} токенов)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "Модель"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata не запущен."
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: выкл."
+  },
+  "strataLoader.start": {
+    "defaultMessage": "Запустить"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "Запуск…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "Остановить"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "Остановка…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "Провайдер {name} настроен"
   },

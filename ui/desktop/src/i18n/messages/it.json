@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "Parametri richiesti mancanti"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "Annulla"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Comando Strata"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata non trovato. Inserisci il percorso di strata.exe, strata.cmd o terminal/strata.py."
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "Lunghezza del contesto (token)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "Cartella dei modelli (facoltativa)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "Avvia o ferma il motore Strata locale. Il primo avvio scarica motore e modello e può richiedere molto; i successivi richiedono alcuni minuti."
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "In esecuzione: {name} ({context} token)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "Modello"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata non è in esecuzione."
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: spento"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "Avvia"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "Avvio…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "Ferma"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "Arresto…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "Il provider {name} è configurato"
   },

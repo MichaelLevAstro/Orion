@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "Thiếu tham số bắt buộc"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "Hủy"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Lệnh Strata"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Không tìm thấy Strata. Nhập đường dẫn tới strata.exe, strata.cmd hoặc terminal/strata.py."
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "Độ dài ngữ cảnh (token)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "Thư mục mô hình (tùy chọn)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "Khởi động hoặc dừng engine Strata cục bộ. Lần khởi động đầu tải engine và mô hình nên có thể rất lâu; các lần sau mất vài phút."
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "Đang chạy: {name} ({context} token)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "Mô hình"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata đang không chạy."
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: tắt"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "Khởi động"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "Đang khởi động…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "Dừng"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "Đang dừng…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "Nhà cung cấp {name} đã được định cấu hình"
   },

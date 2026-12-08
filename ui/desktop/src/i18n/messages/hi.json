@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "आवश्यक पैरामीटर गुम हैं"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "रद्द करें"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Strata कमांड"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata नहीं मिला। strata.exe, strata.cmd या terminal/strata.py का पाथ दर्ज करें।"
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "संदर्भ लंबाई (टोकन)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "मॉडल फ़ोल्डर (वैकल्पिक)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "लोकल Strata इंजन शुरू या बंद करें। पहली बार शुरू करने पर इंजन और मॉडल डाउनलोड होते हैं और काफ़ी समय लग सकता है; बाद में कुछ मिनट लगते हैं।"
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "चालू: {name} ({context} टोकन)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "मॉडल"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata चालू नहीं है।"
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: बंद"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "शुरू करें"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "शुरू हो रहा है…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "बंद करें"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "बंद हो रहा है…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "{name} प्रदाता कॉन्फ़िगर किया गया है"
   },

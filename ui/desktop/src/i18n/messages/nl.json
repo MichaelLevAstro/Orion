@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "Er ontbreken verplichte parameters"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "Annuleren"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Strata-opdracht"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "Strata is niet gevonden. Voer het pad naar strata.exe, strata.cmd of terminal/strata.py in."
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "Contextlengte (tokens)"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "Modelmap (optioneel)"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "Start of stopt de lokale Strata-engine. De eerste start downloadt de engine en het model en kan lang duren; latere starts duren enkele minuten."
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "Actief: {name} ({context} tokens)"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "Model"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata draait niet."
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata: uit"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "Starten"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "Starten…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "Stoppen"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "Stoppen…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "De provider {name} is ingesteld"
   },

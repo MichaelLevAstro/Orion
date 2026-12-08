@@ -200,8 +200,17 @@ export async function acpRefreshProviderDetails(
 
 export async function acpListProviderModels(providerId: string) {
   const client = await getAcpClient();
-  const { entries } = await client.orion.providersList_unstable({ providerIds: [providerId] });
-  return entries.find((e) => e.providerId === providerId)?.models ?? [];
+  const find = async () => {
+    const { entries } = await client.orion.providersList_unstable({ providerIds: [providerId] });
+    return entries.find((e) => e.providerId === providerId);
+  };
+  const entry = await find();
+  if (!entry?.supportsRefresh || entry.models.length > 0) return entry?.models ?? [];
+
+  // Inventory only refreshes on config changes, so a local server started
+  // after Orion (Strata, LM Studio) would otherwise list no models.
+  await client.orion.providersInventoryRefresh_unstable({ providerIds: [providerId] });
+  return (await find())?.models ?? [];
 }
 
 export async function acpListProviderCatalogEntries(

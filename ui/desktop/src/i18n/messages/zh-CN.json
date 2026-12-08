@@ -4370,6 +4370,51 @@
   "standaloneAppView.missingParams": {
     "defaultMessage": "缺少必需参数"
   },
+  "strataLoader.cancel": {
+    "defaultMessage": "取消"
+  },
+  "strataLoader.command": {
+    "defaultMessage": "Strata 命令"
+  },
+  "strataLoader.commandMissing": {
+    "defaultMessage": "未找到 Strata。请输入 strata.exe、strata.cmd 或 terminal/strata.py 的路径。"
+  },
+  "strataLoader.contextLength": {
+    "defaultMessage": "上下文长度（token）"
+  },
+  "strataLoader.dataFolder": {
+    "defaultMessage": "模型文件夹（可选）"
+  },
+  "strataLoader.description": {
+    "defaultMessage": "启动或停止本地 Strata 引擎。首次启动会下载引擎和模型，可能耗时较长；之后只需几分钟。"
+  },
+  "strataLoader.loadedNow": {
+    "defaultMessage": "运行中：{name}（{context} 个词元）"
+  },
+  "strataLoader.model": {
+    "defaultMessage": "模型"
+  },
+  "strataLoader.notRunning": {
+    "defaultMessage": "Strata 未运行。"
+  },
+  "strataLoader.off": {
+    "defaultMessage": "Strata：已关闭"
+  },
+  "strataLoader.start": {
+    "defaultMessage": "启动"
+  },
+  "strataLoader.starting": {
+    "defaultMessage": "正在启动…"
+  },
+  "strataLoader.stop": {
+    "defaultMessage": "停止"
+  },
+  "strataLoader.stopping": {
+    "defaultMessage": "正在停止…"
+  },
+  "strataLoader.title": {
+    "defaultMessage": "Strata (local)"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "{name} 提供商已配置"
   },
