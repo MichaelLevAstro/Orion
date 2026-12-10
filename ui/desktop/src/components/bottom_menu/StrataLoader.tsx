@@ -3,6 +3,7 @@ import { Layers } from 'lucide-react';
 import { defineMessages, useIntl } from '../../i18n';
 import { acpRefreshProviderDetails, acpSaveProviderConfig } from '../../acp/providers';
 import type { StrataStatus } from '../../types/strata';
+import { useModelAndProvider } from '../ModelAndProviderContext';
 import { Button } from '../ui/button';
 import {
   Dialog,
@@ -130,8 +131,14 @@ function useStrataStatus() {
   return { status, refresh };
 }
 
-export function StrataLoader() {
+interface StrataLoaderProps {
+  sessionId: string | null;
+  onModelChanged: (selection: { model: string; provider: string }) => void;
+}
+
+export function StrataLoader({ sessionId, onModelChanged }: StrataLoaderProps) {
   const intl = useIntl();
+  const { changeModel } = useModelAndProvider();
   const { status, refresh } = useStrataStatus();
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState<Saved>(readSaved);
@@ -196,6 +203,14 @@ export function StrataLoader() {
       setCliFound(true);
       await acpSaveProviderConfig(STRATA_PROVIDER_ID, [{ key: 'STRATA_HOST', value: url }]);
       await acpRefreshProviderDetails(STRATA_PROVIDER_ID);
+      const { modelId } = await window.electron.getStrataStatus();
+      if (!modelId) return;
+      const switched = await changeModel(sessionId, {
+        name: modelId,
+        provider: STRATA_PROVIDER_ID,
+        subtext: intl.formatMessage(i18n.title),
+      });
+      if (switched) onModelChanged({ model: modelId, provider: STRATA_PROVIDER_ID });
     });
 
   const stop = () => run('stopping', () => window.electron.unloadStrata());

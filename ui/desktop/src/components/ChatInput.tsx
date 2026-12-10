@@ -1712,7 +1712,7 @@ export default function ChatInput({
             )}
 
             <ModelLoader />
-            <StrataLoader />
+            <StrataLoader sessionId={sessionId} onModelChanged={setModelOverride} />
 
             {/* Right: context window indicator */}
             <ContextWindowIndicator
