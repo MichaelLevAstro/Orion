@@ -4415,6 +4415,15 @@
   "strataLoader.title": {
     "defaultMessage": "Strata (local)"
   },
+  "strataLoader.vision": {
+    "defaultMessage": "Input gambar"
+  },
+  "strataLoader.visionOff": {
+    "defaultMessage": "Nonaktif"
+  },
+  "strataLoader.visionOn": {
+    "defaultMessage": "Aktif"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "Penyedia {name} telah dikonfigurasi"
   },

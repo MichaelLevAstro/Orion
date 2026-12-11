@@ -4415,6 +4415,15 @@
   "strataLoader.title": {
     "defaultMessage": "Strata (local)"
   },
+  "strataLoader.vision": {
+    "defaultMessage": "Ввод изображений"
+  },
+  "strataLoader.visionOff": {
+    "defaultMessage": "Выкл."
+  },
+  "strataLoader.visionOn": {
+    "defaultMessage": "Вкл."
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "Провайдер {name} настроен"
   },

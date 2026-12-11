@@ -16,7 +16,11 @@
     }
   ],
   "dynamic_models": true,
-  "models": [],
+  "models": [
+    { "name": "qwen4-35b-a3b-ultra", "supports_vision": true },
+    { "name": "qwen4-35b-a3b-balanced", "supports_vision": true },
+    { "name": "qwen4-35b-a3b-compact", "supports_vision": true }
+  ],
   "supports_streaming": true,
   "requires_auth": false,
   "skip_canonical_filtering": true

@@ -4415,6 +4415,15 @@
   "strataLoader.title": {
     "defaultMessage": "Strata (local)"
   },
+  "strataLoader.vision": {
+    "defaultMessage": "Entrada de imágenes"
+  },
+  "strataLoader.visionOff": {
+    "defaultMessage": "Desactivada"
+  },
+  "strataLoader.visionOn": {
+    "defaultMessage": "Activada"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "El proveedor {name} está configurado"
   },

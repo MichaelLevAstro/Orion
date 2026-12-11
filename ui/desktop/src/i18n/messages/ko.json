@@ -4415,6 +4415,15 @@
   "strataLoader.title": {
     "defaultMessage": "Strata (local)"
   },
+  "strataLoader.vision": {
+    "defaultMessage": "이미지 입력"
+  },
+  "strataLoader.visionOff": {
+    "defaultMessage": "끄기"
+  },
+  "strataLoader.visionOn": {
+    "defaultMessage": "켜기"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "{name} 제공업체가 구성되었습니다."
   },

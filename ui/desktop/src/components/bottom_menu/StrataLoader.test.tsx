@@ -74,6 +74,7 @@ describe('StrataLoader', () => {
         model: 'ultra',
         context: '128k',
         dataDir: 'D:/StrataData',
+        vision: 'on',
       })
     );
     await vi.waitFor(() =>

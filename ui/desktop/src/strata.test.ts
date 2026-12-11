@@ -10,7 +10,13 @@ import {
   validateStrataOptions,
 } from './strata';
 
-const options = { family: 'qwen4-35b-a3b', model: 'ultra', context: '128k', dataDir: '' };
+const options = {
+  family: 'qwen4-35b-a3b',
+  model: 'ultra',
+  context: '128k',
+  dataDir: '',
+  vision: 'on' as const,
+};
 
 describe('commandFromPath', () => {
   it('runs a source checkout through python', () => {
@@ -75,6 +81,7 @@ describe('validateStrataOptions', () => {
     expect(validateStrataOptions({ ...options, family: '-x' })).toMatch(/family/);
     expect(validateStrataOptions({ ...options, context: 'big' })).toMatch(/Context/);
     expect(validateStrataOptions({ ...options, dataDir: '--help' })).toMatch(/folder/);
+    expect(validateStrataOptions({ ...options, vision: 'auto' as never })).toMatch(/Image/);
   });
 });
 
@@ -90,10 +97,15 @@ describe('buildLaunchArgs', () => {
       '--context',
       '128k',
     ]);
+    expect(args.join(' ')).toContain('--vision on');
     expect(args).toContain('--yes');
     expect(args).toContain('--no-tui');
     expect(args.join(' ')).toContain('--access local --port 8080');
     expect(args).not.toContain('--data-dir');
+  });
+
+  it('turns image input off when asked', () => {
+    expect(buildLaunchArgs({ ...options, vision: 'off' }).join(' ')).toContain('--vision off');
   });
 
   it('passes the model folder when one is set', () => {

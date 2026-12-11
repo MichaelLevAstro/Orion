@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Layers } from 'lucide-react';
 import { defineMessages, useIntl } from '../../i18n';
 import { acpRefreshProviderDetails, acpSaveProviderConfig } from '../../acp/providers';
-import type { StrataStatus } from '../../types/strata';
+import type { StrataStatus, StrataVision } from '../../types/strata';
 import { useModelAndProvider } from '../ModelAndProviderContext';
 import { Button } from '../ui/button';
 import {
@@ -31,10 +31,11 @@ interface Saved {
   model: string;
   context: string;
   dataDir: string;
+  vision: StrataVision;
 }
 
 const readSaved = (): Saved => {
-  const fallback = { model: BUILDS[0].model, context: '128k', dataDir: '' };
+  const fallback = { model: BUILDS[0].model, context: '128k', dataDir: '', vision: 'on' as const };
   try {
     return { ...fallback, ...JSON.parse(localStorage.getItem(SAVED_KEY) ?? '{}') };
   } catch {
@@ -71,6 +72,18 @@ const i18n = defineMessages({
   contextLength: {
     id: 'strataLoader.contextLength',
     defaultMessage: 'Context length (tokens)',
+  },
+  vision: {
+    id: 'strataLoader.vision',
+    defaultMessage: 'Image input',
+  },
+  visionOn: {
+    id: 'strataLoader.visionOn',
+    defaultMessage: 'On',
+  },
+  visionOff: {
+    id: 'strataLoader.visionOff',
+    defaultMessage: 'Off',
   },
   dataFolder: {
     id: 'strataLoader.dataFolder',
@@ -199,6 +212,7 @@ export function StrataLoader({ sessionId, onModelChanged }: StrataLoaderProps) {
         model: saved.model,
         context: saved.context,
         dataDir: saved.dataDir.trim(),
+        vision: saved.vision,
       });
       setCliFound(true);
       await acpSaveProviderConfig(STRATA_PROVIDER_ID, [{ key: 'STRATA_HOST', value: url }]);
@@ -279,6 +293,19 @@ export function StrataLoader({ sessionId, onModelChanged }: StrataLoaderProps) {
                 {size.toUpperCase()}
               </option>
             ))}
+          </select>
+        </label>
+
+        <label className="grid gap-1 text-sm">
+          {intl.formatMessage(i18n.vision)}
+          <select
+            className="h-9 rounded-md border bg-background-primary px-2 text-sm"
+            value={saved.vision}
+            onChange={(event) => update({ vision: event.target.value as StrataVision })}
+            disabled={busy !== null}
+          >
+            <option value="on">{intl.formatMessage(i18n.visionOn)}</option>
+            <option value="off">{intl.formatMessage(i18n.visionOff)}</option>
           </select>
         </label>
 

@@ -4415,6 +4415,15 @@
   "strataLoader.title": {
     "defaultMessage": "Strata (local)"
   },
+  "strataLoader.vision": {
+    "defaultMessage": "Đầu vào hình ảnh"
+  },
+  "strataLoader.visionOff": {
+    "defaultMessage": "Tắt"
+  },
+  "strataLoader.visionOn": {
+    "defaultMessage": "Bật"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "Nhà cung cấp {name} đã được định cấu hình"
   },

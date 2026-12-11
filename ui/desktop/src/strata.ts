@@ -84,6 +84,7 @@ export function validateStrataOptions(options: StrataLoadOptions): string | null
   if (!NAME.test(options.family)) return 'Model family must be letters, digits, dots, dashes';
   if (!NAME.test(options.model)) return 'Model must be letters, digits, dots, dashes';
   if (!CONTEXT.test(options.context)) return 'Context must look like 128k';
+  if (options.vision !== 'on' && options.vision !== 'off') return 'Image input must be on or off';
   if (options.dataDir.startsWith('-')) return 'Data folder is not a valid path';
   return null;
 }
@@ -98,7 +99,7 @@ export function buildLaunchArgs(options: StrataLoadOptions): string[] {
     '--context',
     options.context,
     '--vision',
-    'off',
+    options.vision,
     '--tune',
     'skip',
     '--access',

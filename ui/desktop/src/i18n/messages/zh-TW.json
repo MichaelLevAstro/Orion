@@ -4415,6 +4415,15 @@
   "strataLoader.title": {
     "defaultMessage": "Strata (local)"
   },
+  "strataLoader.vision": {
+    "defaultMessage": "圖片輸入"
+  },
+  "strataLoader.visionOff": {
+    "defaultMessage": "關"
+  },
+  "strataLoader.visionOn": {
+    "defaultMessage": "開"
+  },
   "stringUtils.configuredProvider": {
     "defaultMessage": "已設定 {name} 提供者"
   },
