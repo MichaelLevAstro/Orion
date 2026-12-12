@@ -35,6 +35,18 @@ describe('parseLmsModels', () => {
     ]);
   });
 
+  it('adds the quantization so quants of one model can be told apart', () => {
+    const stdout = JSON.stringify([
+      {
+        type: 'llm',
+        modelKey: 'qwen4-35b-a3b@q4_k_m',
+        displayName: 'Qwen4 35B A3B',
+        quantization: { name: 'Q4_K_M', bits: 4 },
+      },
+    ]);
+    expect(parseLmsModels(stdout)[0].displayName).toBe('Qwen4 35B A3B (Q4_K_M)');
+  });
+
   it('returns an empty list for non-JSON output', () => {
     expect(parseLmsModels('No models')).toEqual([]);
   });
@@ -62,7 +74,9 @@ describe('parseLmsLoaded', () => {
 });
 
 describe('validateLoadOptions', () => {
-  const valid = { modelKey: 'qwen4-35b-a3b', contextLength: 131072,
+  const valid = {
+    modelKey: 'qwen4-35b-a3b',
+    contextLength: 131072,
     gpu: '0.64',
     expertsOnCpu: 'off',
   };

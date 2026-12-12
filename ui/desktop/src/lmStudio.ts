@@ -31,13 +31,19 @@ function parseJsonArray(stdout: string): Record<string, unknown>[] {
   }
 }
 
+function labelWithQuantization(entry: Record<string, unknown>): string {
+  const name =
+    typeof entry.displayName === 'string' ? entry.displayName : (entry.modelKey as string);
+  const quantization = (entry.quantization as { name?: unknown } | undefined)?.name;
+  return typeof quantization === 'string' ? `${name} (${quantization})` : name;
+}
+
 export function parseLmsModels(stdout: string): LmStudioModel[] {
   return parseJsonArray(stdout)
     .filter((entry) => entry.type === 'llm' && typeof entry.modelKey === 'string')
     .map((entry) => ({
       modelKey: entry.modelKey as string,
-      displayName:
-        typeof entry.displayName === 'string' ? entry.displayName : (entry.modelKey as string),
+      displayName: labelWithQuantization(entry),
       sizeBytes: typeof entry.sizeBytes === 'number' ? entry.sizeBytes : 0,
       maxContextLength: typeof entry.maxContextLength === 'number' ? entry.maxContextLength : 0,
     }));
