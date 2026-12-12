@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Message } from '../../types/message';
 import { ChatState } from '../../types/chatState';
 import type { Session } from '../../types/session';
@@ -8,6 +8,7 @@ import {
   acpChatSessionStore,
   type AcpChatSessionSnapshot,
 } from '../chatSessionStore';
+import { waitForAcpReconnect } from '../acpConnection';
 import { acpCancelPrompt, acpPromptSession } from '../prompt';
 import {
   acpLoadSession,
@@ -50,6 +51,10 @@ vi.mock('../sessions', () => ({
   sessionInfoToSession: vi.fn(),
   acpForkSession: vi.fn(),
   acpTruncateSessionConversation: vi.fn(),
+}));
+
+vi.mock('../acpConnection', () => ({
+  waitForAcpReconnect: vi.fn().mockResolvedValue(false),
 }));
 
 vi.mock('../prompt', () => ({
@@ -343,6 +348,53 @@ describe('acpChatSessionController.submitMessage', () => {
     });
 
     expect(onFinish).toHaveBeenCalledWith({ status: 'failed', message: 'Session not found' });
+  });
+
+  describe('when the connection drops mid-run', () => {
+    beforeEach(() => {
+      vi.mocked(waitForAcpReconnect).mockResolvedValue(true);
+      vi.mocked(acpLoadSession).mockResolvedValue(mockLoadResult());
+      vi.mocked(sessionInfoToSession).mockReturnValue(loadedSession());
+      vi.mocked(acpPromptSession).mockRejectedValueOnce(
+        new Error('Cannot establish WebSocket connection because the transport has been disposed.')
+      );
+    });
+
+    afterEach(() => {
+      vi.mocked(waitForAcpReconnect).mockResolvedValue(false);
+    });
+
+    it('sends continue after reconnecting when the server run is gone', async () => {
+      vi.mocked(acpChatSessionStore.getSnapshot).mockReturnValue(snapshotWithActivePrompt(null));
+      const onFinish = vi.fn();
+
+      await acpChatSessionController.submitMessage(SESSION_ID, userMessage(), {
+        getCurrentSnapshot: () => snapshotWithActivePrompt(null),
+        onFinish,
+      });
+
+      expect(acpPromptSession).toHaveBeenCalledTimes(2);
+      expect(vi.mocked(acpPromptSession).mock.calls[1][1].content).toEqual([
+        { type: 'text', text: 'continue' },
+      ]);
+      expect(onFinish).toHaveBeenCalledTimes(1);
+      expect(onFinish).toHaveBeenCalledWith({ status: 'completed' });
+    });
+
+    it('does not send continue when the server is still running the turn', async () => {
+      vi.mocked(acpChatSessionStore.getSnapshot)
+        .mockReturnValueOnce(snapshotWithActivePrompt(null))
+        .mockReturnValue({ ...snapshotWithActivePrompt(null), activeRunId: 'run-1' });
+      const onFinish = vi.fn();
+
+      await acpChatSessionController.submitMessage(SESSION_ID, userMessage(), {
+        getCurrentSnapshot: () => snapshotWithActivePrompt(null),
+        onFinish,
+      });
+
+      expect(acpPromptSession).toHaveBeenCalledTimes(1);
+      expect(onFinish).not.toHaveBeenCalled();
+    });
   });
 });
 

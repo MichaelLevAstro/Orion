@@ -62,6 +62,21 @@ export function subscribeToAcpRecovery(listener: AcpRecoveryListener): () => voi
   };
 }
 
+export async function waitForAcpReconnect(): Promise<boolean> {
+  // The close handler runs in the same tick that rejects in-flight requests.
+  await delay(0);
+  if (!recovering || !pendingConnection) {
+    return false;
+  }
+
+  try {
+    await pendingConnection;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function setRecovering(nextRecovering: boolean): void {
   if (recovering === nextRecovering) {
     return;

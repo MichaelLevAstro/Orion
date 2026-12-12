@@ -2,6 +2,8 @@ import React from 'react';
 import { Button } from './ui/button';
 import { AlertTriangle } from 'lucide-react';
 import { errorMessage, formatErrorForLogging } from '../utils/conversionUtils';
+import { isTransientConnectionError } from '../utils/connectionErrors';
+import { reconnectAcpAfterSystemResume } from '../acp/acpConnection';
 import { defineMessages, useIntl } from '../i18n';
 
 const i18n = defineMessages({
@@ -21,6 +23,10 @@ const i18n = defineMessages({
     id: 'errorBoundary.reload',
     defaultMessage: 'Reload',
   },
+  dismiss: {
+    id: 'errorBoundary.dismiss',
+    defaultMessage: 'Dismiss',
+  },
 });
 
 // Capture unhandled promise rejections
@@ -36,7 +42,7 @@ window.addEventListener('error', (event) => {
   );
 });
 
-export function ErrorUI({ error }: { error: string }) {
+export function ErrorUI({ error, onDismiss }: { error: string; onDismiss?: () => void }) {
   const intl = useIntl();
   const handleReload = () => {
     window.electron.reloadApp();
@@ -45,7 +51,7 @@ export function ErrorUI({ error }: { error: string }) {
   const version = window?.appConfig?.get('ORION_VERSION') as string | undefined;
 
   return (
-    <div className="fixed inset-0 w-full h-full flex flex-col items-center justify-center gap-6 bg-background">
+    <div className="fixed inset-0 z-[10000] w-full h-full flex flex-col items-center justify-center gap-6 bg-background/70 backdrop-blur-sm">
       <div className="flex flex-col items-center gap-4 max-w-[600px] text-center px-6">
         <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mb-2">
           <AlertTriangle className="w-8 h-8 text-destructive" />
@@ -65,7 +71,14 @@ export function ErrorUI({ error }: { error: string }) {
           {error}
         </pre>
 
-        <Button onClick={handleReload}>{intl.formatMessage(i18n.reload)}</Button>
+        <div className="flex gap-3">
+          {onDismiss && (
+            <Button variant="outline" onClick={onDismiss}>
+              {intl.formatMessage(i18n.dismiss)}
+            </Button>
+          )}
+          <Button onClick={handleReload}>{intl.formatMessage(i18n.reload)}</Button>
+        </div>
       </div>
     </div>
   );
@@ -87,11 +100,17 @@ export class ErrorBoundary extends React.Component<
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Send error to main process
     window.electron.logInfo(`[ERROR] ${error.toString()}\n${errorInfo.componentStack}`);
+
+    if (isTransientConnectionError(errorMessage(error))) {
+      reconnectAcpAfterSystemResume();
+      setTimeout(() => this.setState({ hasError: false, error: null }), 1000);
+    }
   }
 
   render() {
     if (this.state.hasError) {
-      return <ErrorUI error={errorMessage(this.state.error || 'Unknown error')} />;
+      const message = errorMessage(this.state.error || 'Unknown error');
+      return isTransientConnectionError(message) ? null : <ErrorUI error={message} />;
     }
     return this.props.children;
   }

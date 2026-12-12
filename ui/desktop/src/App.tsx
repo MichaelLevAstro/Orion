@@ -49,6 +49,7 @@ import { View, ViewOptions } from './utils/navigationUtils';
 
 import { useNavigation } from './hooks/useNavigation';
 import { errorMessage } from './utils/conversionUtils';
+import { isTransientConnectionError } from './utils/connectionErrors';
 import { getEffectiveWorkingDir, getInitialWorkingDir } from './utils/workingDir';
 import { AppEvents } from './constants/events';
 import { registerPlatformEventHandlers } from './utils/platform_events';
@@ -504,6 +505,10 @@ export function AppInner() {
     const handleFatalError = (_event: IpcRendererEvent, ...args: unknown[]) => {
       const errorMessage = args[0] as string;
       console.error('Encountered a fatal error:', errorMessage);
+      if (isTransientConnectionError(errorMessage)) {
+        reconnectAcpAfterSystemResume();
+        return;
+      }
       setFatalError(errorMessage);
     };
     window.electron.on('fatal-error', handleFatalError);
@@ -639,12 +644,11 @@ export function AppInner() {
     return registerPlatformEventHandlers();
   }, []);
 
-  if (fatalError) {
-    return <ErrorUI error={errorMessage(fatalError)} />;
-  }
-
   return (
     <>
+      {fatalError && (
+        <ErrorUI error={errorMessage(fatalError)} onDismiss={() => setFatalError(null)} />
+      )}
       <PageViewTracker />
       <ToastContainer
         aria-label="Toast notifications"

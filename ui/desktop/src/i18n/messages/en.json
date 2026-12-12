@@ -1064,6 +1064,9 @@
   "environmentBadge.dev": {
     "defaultMessage": "Dev"
   },
+  "errorBoundary.dismiss": {
+    "defaultMessage": "Dismiss"
+  },
   "errorBoundary.errorGeneric": {
     "defaultMessage": "An error occurred."
   },

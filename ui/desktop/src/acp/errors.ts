@@ -62,6 +62,10 @@ export function isAcpTurnError(error: unknown): boolean {
   return asAcpJsonRpcError(error)?.data?.reason === TURN_FAILED_REASON;
 }
 
+export function isAcpConnectionLostError(error: unknown): boolean {
+  return error instanceof Error && !(error instanceof RequestError);
+}
+
 export function formatAcpError(error: unknown): string {
   if (error instanceof RequestError && error.code === AUTH_REQUIRED_CODE) {
     return 'Sign in to your provider, then try again.';

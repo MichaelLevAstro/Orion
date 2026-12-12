@@ -16,8 +16,10 @@ import {
   type AcpChatSessionSnapshot,
 } from './chatSessionStore';
 import { cancelAcpElicitationRequestsForSession } from './elicitationRequests';
+import { waitForAcpReconnect } from './acpConnection';
 import {
   formatAcpError,
+  isAcpConnectionLostError,
   isAcpTurnError,
   parseAcpCreditsExhaustedError,
   type AcpCreditsExhaustedError,
@@ -88,6 +90,9 @@ function createAcpCreditsExhaustedMessage(error: AcpCreditsExhaustedError): Mess
     metadata: { userVisible: true, agentVisible: false },
   };
 }
+
+const MAX_AUTO_RESUME_ATTEMPTS = 3;
+const autoResumeAttempts = new Map<string, number>();
 
 function assertNoPendingPromptCancellation(sessionId: string): void {
   const snapshot = acpChatSessionStore.getSnapshot(sessionId);
@@ -193,6 +198,7 @@ async function submitMessage(
       return;
     }
     if (acpChatSessionActions.finishPromptAttemptIfCurrent(sessionId, promptAttemptId)) {
+      autoResumeAttempts.delete(sessionId);
       void options.onFinish({ status: 'completed' });
     }
   } catch (error) {
@@ -219,9 +225,37 @@ async function submitMessage(
 
     const message = isAcpTurnError(error) ? undefined : formatAcpError(error);
     if (acpChatSessionActions.finishPromptAttemptIfCurrent(sessionId, promptAttemptId)) {
+      if (isAcpConnectionLostError(error) && (await resumeAfterReconnect(sessionId, options))) {
+        return;
+      }
       void options.onFinish({ status: 'failed', message });
     }
   }
+}
+
+async function resumeAfterReconnect(
+  sessionId: string,
+  options: AcpSubmitMessageOptions
+): Promise<boolean> {
+  const attempts = autoResumeAttempts.get(sessionId) ?? 0;
+  if (attempts >= MAX_AUTO_RESUME_ATTEMPTS || !(await waitForAcpReconnect())) {
+    return false;
+  }
+
+  await restoreSession(sessionId);
+  // The server kept running the interrupted turn; its updates continue to arrive.
+  if (acpChatSessionStore.getSnapshot(sessionId)?.activeRunId) {
+    return true;
+  }
+
+  autoResumeAttempts.set(sessionId, attempts + 1);
+  const continueMessage = createUserMessage('continue', []);
+  acpChatSessionActions.setMessages(sessionId, [
+    ...(acpChatSessionStore.getSnapshot(sessionId)?.messages ?? []),
+    continueMessage,
+  ]);
+  await submitMessage(sessionId, continueMessage, options);
+  return true;
 }
 
 function stop(sessionId: string): void {
